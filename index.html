@@ -2400,7 +2400,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
 
   <section class="section" id="gallery"><div class="container">
   <div class="section-header"><span class="section-tag">Beyond Engineering</span><h2 class="section-title">Leadership, Volunteering &amp; Gallery</h2><p class="section-desc">Student leadership, community engagement and moments from engineering events and labs.</p></div>
-  <div class="role-pills-row"><span class="role-pill-btn" title="Leadership certificate not uploaded yet">🎖️ Vice President — Automation &amp; Robotics Dept</span><button type="button" class="role-pill-btn" onclick="openPages(['assets/gallery/IMPETUS 2K23.jpg','assets/gallery/IMPETUS 2K24.jpg','assets/gallery/INNOVATION 2K25.jpg','assets/gallery/PLACE_MASTER.jpg','assets/gallery/VOLKSFEST .jpg'],'Event volunteering certificates')">👥 Lead Event Organizer — Impetus &amp; Innovation</button><button type="button" class="role-pill-btn" onclick="openImageModal('assets/gallery/BLOOD_DONATION.jpg','Community Volunteering')">🌱 Community Volunteering — Blood Donation &amp; Tree Plantation</button></div>
+  <div class="role-pills-row"><span class="role-pill-btn" title="Leadership certificate not uploaded yet">🎖️ Vice President — Automation &amp; Robotics Dept</span><button type="button" class="role-pill-btn" onclick="openSourcePreviews(['1lMe7ADOqpgIt9dzpdRfAo7oiu2dD7KqR','1_sbtR6CEWFMpApN-9597FklR0qIYj0z0','1xGP8vNiWKR63N8Gk_VvddT0vgGSPB_K8','1h8gvZbF4VqZFg-EvsO_-gq2zHKb0Y_pN','1Y_9CYunUMdnTkxoJBgbBl0hYX_yZcUxt'],['IMPETUS 2K23.jpg','IMPETUS 2K24.jpg','INNOVATION 2K25.jpg','PLACE_MASTER.jpg','VOLKSFEST .jpg'],'Event volunteering certificates')">👥 Lead Event Organizer — Impetus &amp; Innovation</button><button type="button" class="role-pill-btn" onclick="openSourcePreviews(['19m2a1DdWcp8AeV8OgyyVmr6yCT5W1iu_'],['BLOOD_DONATION.jpg'],'Community Volunteering')">🌱 Community Volunteering — Blood Donation &amp; Tree Plantation</button></div>
   <div class="gallery-showcase-card"><div class="gallery-subhead"><h3>Event &amp; Lab Media Gallery</h3><span class="tag" id="galleryCountTag" aria-live="polite"></span></div><div class="gallery-vertical-scroll" id="dynamicGalleryGrid" aria-label="Photo, video and certificate gallery" tabindex="0"></div></div>
   </div></section>
   <!-- Contact / Let's Connect Section -->
@@ -2774,7 +2774,10 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
     const modalImg = document.getElementById('modalImg'), modalVideo = document.getElementById('modalVideo'), modalTitle = document.getElementById('modalTitle'), modalFallback = document.getElementById('modalFallbackNotice');
     const modalPageNav = document.getElementById('modalPageNav'), modalPrev = document.getElementById('modalPrev'), modalNext = document.getElementById('modalNext'), modalPageCount = document.getElementById('modalPageCount');
     let previewPages=[], previewIndex=0, lastFocus=null, previousOverflow='';
-    const safePath=p=>{const encoded=p.split('/').map(encodeURIComponent).join('/');return p.startsWith('assets/gallery/')&&!initialGallery.includes(p.slice('assets/gallery/'.length))?'https://raw.githubusercontent.com/Shreyas1305/Shreyas1305.github.io/main/'+encoded:encoded;};
+    let galleryMetadata=new Map(),gallerySources=null, galleryRemote=false;
+    const safePath=p=>{const encoded=p.split('/').map(encodeURIComponent).join('/');if(!p.startsWith('assets/gallery/'))return encoded;const name=p.slice('assets/gallery/'.length),item=galleryMetadata.get(name);return galleryRemote||!initialGallery.includes(name)?'https://raw.githubusercontent.com/Shreyas1305/Shreyas1305.github.io/main/'+encoded+(item?.sha256?'?v='+item.sha256:''):encoded;};
+    function openSourcePreviews(ids,fallback,title){const names=gallerySources?ids.flatMap(id=>gallerySources[id]||[]):fallback;const paths=[...new Set(names)].map(n=>'assets/gallery/'+n);if(paths.length)openPages(paths,title);else {showModal(title);resetMedia();modalPageNav.hidden=true;modalFallback.style.display='block';}}
+
     const imageViewer=document.getElementById('imageViewer'),zoomToolbar=document.getElementById('imageZoomToolbar');
     const zoomIn=document.getElementById('imageZoomIn'),zoomOut=document.getElementById('imageZoomOut'),zoomReset=document.getElementById('imageZoomReset'),zoomLevel=document.getElementById('imageZoomLevel');
     const MAX_IMAGE_ZOOM=5;
@@ -2877,7 +2880,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
       const entries=files.map(n=>{
         const page=n.match(documentPagePattern);
         const title=page?(page[1]==='CERTIFICATIONS_OF_PATICIPATE'?'Participation certificate':page[1].replace(/_/g,' '))+' — Page '+Number(page[2]):n.replace(/\.[^.]+$/,'');
-        return {name:n,title,pages:[n],doc:docs.has(n)||!!page,video:videoExtensions.test(n)};
+        return {name:n,title,pages:[n],doc:galleryMetadata.get(n)?.category==='certificate'||docs.has(n)||!!page,video:videoExtensions.test(n)};
       });
       entries.sort((a,b)=>Number(a.doc)-Number(b.doc)||(a.doc&&b.doc?a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'}):0));
       const oldScroll=grid.scrollTop;grid.replaceChildren();count.textContent=entries.length+' media items';
@@ -2891,7 +2894,17 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
       }grid.scrollTop=oldScroll;
     }
     renderGallery(initialGallery);
-    (async()=>{let names=initialGallery;try{const r=await fetch('assets/gallery/manifest.json',{cache:'no-store'});if(r.ok){const data=await r.json();if(Array.isArray(data))names=[...names,...data];}}catch(_){}try{const r=await fetch('https://raw.githubusercontent.com/Shreyas1305/Shreyas1305.github.io/main/assets/gallery/manifest.json',{cache:'no-store'});if(r.ok){const data=await r.json();if(Array.isArray(data))names=[...names,...data];}}catch(_){}try{const r=await fetch('https://api.github.com/repos/Shreyas1305/Shreyas1305.github.io/contents/assets/gallery?ref=main',{cache:'no-store'});if(r.ok){const data=await r.json();if(Array.isArray(data))names=[...names,...data.filter(f=>f.type==='file').map(f=>f.name)];}}catch(_){}if(new Set(names).size!==initialGallery.length)renderGallery(names);})();
+    // The latest manifest is authoritative, including removals; never union stale filenames.
+    function applyGalleryManifest(data,remote){
+      if(Array.isArray(data)){galleryMetadata=new Map();gallerySources=null;galleryRemote=remote;renderGallery(data);return true;}
+      if(data?.version!==2||!Array.isArray(data.items)||!data.sources||!data.items.every(x=>typeof x.name==='string'&&typeof x.sha256==='string'))return false;
+      galleryMetadata=new Map(data.items.map(x=>[x.name,x]));gallerySources=data.sources;galleryRemote=remote;
+      renderGallery(data.items.map(x=>x.name));return true;
+    }
+    (async()=>{
+      try{const r=await fetch('https://raw.githubusercontent.com/Shreyas1305/Shreyas1305.github.io/main/assets/gallery/manifest.json?t='+Date.now(),{cache:'no-store'});if(r.ok&&applyGalleryManifest(await r.json(),true))return;}catch(_){}
+      try{const r=await fetch('assets/gallery/manifest.json',{cache:'no-store'});if(r.ok)applyGalleryManifest(await r.json(),false);}catch(_){}
+    })();
     window.addEventListener('scroll', () => {
       const scrollPos = window.scrollY + 180;
       document.querySelectorAll('section[id]').forEach(section => {

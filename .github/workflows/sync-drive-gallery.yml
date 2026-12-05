@@ -1,6 +1,11 @@
 name: Sync public Drive gallery
 on:
   workflow_dispatch:
+    inputs:
+      allow_mass_delete:
+        description: 'Allow confirmed large or empty-folder removals (still requires two successful scans)'
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths:
@@ -16,7 +21,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,10 +31,17 @@ jobs:
         run: |
           python -m pip install 'gdown==6.1.0' 'PyMuPDF>=1.24,<2' 'Pillow>=11,<13' 'pillow-heif>=0.20,<2'
           sudo apt-get update -qq
-          sudo apt-get install -y ffmpeg
-      - name: Import new Drive files
-        run: python .github/scripts/sync_drive_gallery.py
-      - name: Commit gallery additions
+          sudo apt-get install -y ffmpeg tesseract-ocr tesseract-ocr-osd
+      - name: Test synchronization safety
+        run: python .github/scripts/sync_drive_gallery.py --self-test
+      - name: Synchronize Drive files
+        env:
+          ALLOW_MASS_DELETE: ${{ inputs.allow_mass_delete || false }}
+        run: |
+          args=()
+          if [ "$ALLOW_MASS_DELETE" = true ]; then args+=(--allow-mass-delete); fi
+          python .github/scripts/sync_drive_gallery.py "${args[@]}"
+      - name: Commit gallery updates
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
