@@ -1409,7 +1409,20 @@
       color: var(--text-main);
       margin-bottom: 0.5rem;
     }
-  </style>
+  
+.role-pills-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-bottom:2rem}
+.role-pill-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.15rem;border:1px solid var(--border-color);border-radius:var(--radius-full);background:var(--bg-surface);color:var(--text-main);font:600 .88rem var(--font-body);box-shadow:var(--shadow-sm);text-align:center}
+button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(--primary);color:var(--primary)}
+.gallery-showcase-card{background:var(--bg-surface-translucent);border:1px solid var(--border-color);border-radius:var(--radius-xl);padding:1.5rem;box-shadow:var(--shadow-card)}
+.gallery-subhead{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}.gallery-subhead h3{font-family:var(--font-display);font-size:1.3rem}
+.gallery-vertical-scroll{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:1rem;max-height:480px;overflow-y:auto;padding:.2rem .5rem .2rem .2rem;scrollbar-width:thin;scrollbar-color:var(--primary-light) transparent;overscroll-behavior:contain}
+.gallery-tile{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:var(--radius-md);border:1px solid var(--border-color);background:var(--bg-tag);cursor:pointer;color:var(--text-main);width:100%;padding:0}
+.gallery-tile img,.gallery-tile video{width:100%;height:100%;object-fit:cover;display:block}.gallery-tile.document img{object-fit:contain;background:#fff}.gallery-tile:hover{border-color:var(--primary)}.gallery-tile:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.media-badge{position:absolute;bottom:.5rem;right:.5rem;padding:.3rem .65rem;border-radius:999px;background:rgba(15,23,42,.8);color:white;font-size:.8rem;pointer-events:none}
+.modal-content{max-width:min(1100px,96vw);max-height:94vh;display:flex;flex-direction:column}.modal-body{overflow:auto;min-height:0}.modal-preview-img,.modal-preview-video{display:block;max-width:100%;max-height:72vh;object-fit:contain;width:auto;height:auto;margin:auto}.modal-preview-video{background:#000}
+.modal-page-nav{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1rem}.modal-page-nav[hidden]{display:none}.filter-btn:disabled{opacity:.55;cursor:default}.modal-close{flex-shrink:0}.gallery-tile .media-error{display:grid;place-items:center;height:100%;padding:1rem}
+@media(max-width:600px){.gallery-showcase-card{padding:.85rem}.gallery-vertical-scroll{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}.modal-overlay{padding:.5rem}.modal-body{padding:.6rem}.modal-header{padding:.8rem}}
+</style>
 </head>
 <body>
 
@@ -1439,6 +1452,7 @@
         <li><a href="#skills" class="nav-link">Skills</a></li>
         <li><a href="#achievements" class="nav-link">Awards</a></li>
         <li><a href="#certifications" class="nav-link">Certifications</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
         <li><a href="#contact" class="nav-link nav-cta">Let's Connect</a></li>
       </ul>
 
@@ -2048,7 +2062,7 @@
       <div class="section-header">
         <span class="section-tag">Recognition</span>
         <h2 class="section-title">Honors &amp; Competition Wins</h2>
-        <p class="section-desc">National-level hackathons, engineering design challenges, and leadership milestones.</p>
+        <p class="section-desc">National-level hackathons and engineering design challenges.</p>
       </div>
 
       <div class="achieve-grid">
@@ -2202,55 +2216,7 @@
           </div>
         </article>
 
-        <!-- Award 7 -->
-        <article class="achieve-card data-tilt">
-          <div class="project-media achieve-media grad-card-7">
-            <img src="assets/awards/award-vp.jpg" alt="Vice President - Automation and Robotics Department" class="project-img" onerror="this.style.display='none'" />
-            <div class="project-fallback-art">
-              <div class="art-badge-icon" style="color: #4f46e5;">🎖️</div>
-              <span class="art-title">Department Leadership</span>
-            </div>
-          </div>
-          <div class="achieve-body">
-            <div class="project-tags">
-              <span class="achieve-badge">Student Leadership</span>
-              <span class="tag">Robotics Dept</span>
-            </div>
-            <div class="achieve-content">
-              <h4>Vice President</h4>
-              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.1rem; flex-grow: 1;">Automation &amp; Robotics Department Student Association</p>
-              <div class="project-footer">
-                <span style="font-size: 0.82rem; font-weight: 600; color: var(--primary);">Appointment Badge</span>
-                <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openImageModal('assets/awards/award-vp.jpg', 'Vice President – Automation & Robotics Department')">Preview</button>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Award 8 -->
-        <article class="achieve-card data-tilt">
-          <div class="project-media achieve-media grad-card-8">
-            <img src="assets/awards/award-organizer.jpg" alt="Lead Event Organizer" class="project-img" onerror="this.style.display='none'" />
-            <div class="project-fallback-art">
-              <div class="art-badge-icon" style="color: #334155;">👥</div>
-              <span class="art-title">National Symposiums</span>
-            </div>
-          </div>
-          <div class="achieve-body">
-            <div class="project-tags">
-              <span class="achieve-badge">Event Coordination</span>
-              <span class="tag">2024 – 2025</span>
-            </div>
-            <div class="achieve-content">
-              <h4>Lead Event Organizer</h4>
-              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.1rem; flex-grow: 1;">Impetus 2024, Innovation 2024 &amp; 2025 National Events</p>
-              <div class="project-footer">
-                <span style="font-size: 0.82rem; font-weight: 600; color: var(--primary);">Event Highlights</span>
-                <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openImageModal('assets/awards/award-organizer.jpg', 'Lead Event Organizer – Impetus & Innovation')">Preview</button>
-              </div>
-            </div>
-          </div>
-        </article>
+        
       </div>
     </div>
   </section>
@@ -2294,7 +2260,7 @@
         <!-- Cert 2 -->
         <article class="achieve-card data-tilt">
           <div class="project-media achieve-media grad-card-7">
-            <img src="assets/certs/cert-autodesk.jpg" alt="Autodesk Certified Associate" class="project-img" onerror="this.style.display='none'" />
+            
             <div class="project-fallback-art">
               <div class="art-badge-icon">📐</div>
               <span class="art-title">Autodesk Mechanical CAD</span>
@@ -2310,7 +2276,7 @@
               <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.1rem; flex-grow: 1;">Autodesk Certified Curriculum</p>
               <div class="project-footer">
                 <span style="font-size: 0.82rem; font-weight: 600; color: var(--primary);">Verified Certificate</span>
-                <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openImageModal('assets/certs/cert-autodesk.jpg', 'Autodesk Certified: CAD for Mechanical Design')">Preview</button>
+                <button type="button" class="filter-btn" style="padding:0.3rem 0.8rem;font-size:0.75rem;" disabled title="Certificate image not available yet">Preview unavailable</button>
               </div>
             </div>
           </div>
@@ -2344,7 +2310,7 @@
         <!-- Cert 4 -->
         <article class="achieve-card data-tilt">
           <div class="project-media achieve-media grad-card-4">
-            <img src="assets/certs/cert-siemens.jpg" alt="Siemens TecnoMatix Plant Simulation" class="project-img" onerror="this.style.display='none'" />
+            
             <div class="project-fallback-art">
               <div class="art-badge-icon">🏭</div>
               <span class="art-title">Siemens Tecnomatix</span>
@@ -2360,7 +2326,7 @@
               <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.1rem; flex-grow: 1;">Digital Factory &amp; Throughput Optimization</p>
               <div class="project-footer">
                 <span style="font-size: 0.82rem; font-weight: 600; color: var(--primary);">Verified Certificate</span>
-                <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openImageModal('assets/certs/cert-siemens.jpg', 'Siemens TecnoMatix Plant Simulation VAP')">Preview</button>
+                <button type="button" class="filter-btn" style="padding:0.3rem 0.8rem;font-size:0.75rem;" disabled title="Certificate image not available yet">Preview unavailable</button>
               </div>
             </div>
           </div>
@@ -2385,7 +2351,7 @@
               <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.1rem; flex-grow: 1;">Electrical Schematics &amp; Control Engineering</p>
               <div class="project-footer">
                 <span style="font-size: 0.82rem; font-weight: 600; color: var(--primary);">Verified Certificate</span>
-                <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openImageModal('assets/certs/cert-eplan.jpg', 'E-PLAN Professional V8 & PLC SCADA VAP')">Preview</button>
+                <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openPages(['assets/certs/cert-eplan.jpg','assets/certs/cert-plc-scada.jpg'], 'E-PLAN &amp; PLC SCADA')">Preview</button>
               </div>
             </div>
           </div>
@@ -2416,10 +2382,15 @@
           </div>
         </article>
 
-      </div>
+      <article class="achieve-card data-tilt"><div class="project-media achieve-media grad-card-4"><img src="assets/certs/cert-machine-learning.jpg" alt="Machine Learning" class="project-img" loading="lazy" onerror="this.style.display='none'"><div class="project-fallback-art"><div class="art-badge-icon">📜</div><span class="art-title">Machine Learning</span></div></div><div class="achieve-body"><div class="project-tags"><span class="achieve-badge">Training Certificate</span><span class="tag">AI</span></div><div class="achieve-content"><h4>Machine Learning</h4><p style="font-size:.9rem;color:var(--text-muted);margin-bottom:1.1rem;flex-grow:1;">Value-added training program</p><div class="project-footer"><span style="font-size:.82rem;font-weight:600;color:var(--primary);">Certificate</span><button class="filter-btn" style="padding:.3rem .8rem;font-size:.75rem;" onclick="openImageModal('assets/certs/cert-machine-learning.jpg','Machine Learning')">Preview</button></div></div></div></article><article class="achieve-card data-tilt"><div class="project-media achieve-media grad-card-4"><img src="assets/certs/cert-python-arduino.jpg" alt="Python Programming and Basic Arduino" class="project-img" loading="lazy" onerror="this.style.display='none'"><div class="project-fallback-art"><div class="art-badge-icon">📜</div><span class="art-title">Python Programming and Basic Arduino</span></div></div><div class="achieve-body"><div class="project-tags"><span class="achieve-badge">Training Certificate</span><span class="tag">Embedded</span></div><div class="achieve-content"><h4>Python Programming and Basic Arduino</h4><p style="font-size:.9rem;color:var(--text-muted);margin-bottom:1.1rem;flex-grow:1;">Hands-on training program</p><div class="project-footer"><span style="font-size:.82rem;font-weight:600;color:var(--primary);">Certificate</span><button class="filter-btn" style="padding:.3rem .8rem;font-size:.75rem;" onclick="openImageModal('assets/certs/cert-python-arduino.jpg','Python Programming and Basic Arduino')">Preview</button></div></div></div></article></div>
     </div>
   </section>
 
+  <section class="section" id="gallery"><div class="container">
+  <div class="section-header"><span class="section-tag">Beyond Engineering</span><h2 class="section-title">Leadership, Volunteering &amp; Gallery</h2><p class="section-desc">Student leadership, community engagement and moments from engineering events and labs.</p></div>
+  <div class="role-pills-row"><span class="role-pill-btn" title="Leadership certificate not uploaded yet">🎖️ Vice President — Automation &amp; Robotics Dept</span><button type="button" class="role-pill-btn" onclick="openPages(['assets/gallery/IMPETUS 2K23.jpg','assets/gallery/IMPETUS 2K24.jpg','assets/gallery/INNOVATION 2K25.jpg','assets/gallery/PLACE_MASTER.jpg','assets/gallery/VOLKSFEST .jpg'],'Event volunteering certificates')">👥 Lead Event Organizer — Impetus &amp; Innovation</button><button type="button" class="role-pill-btn" onclick="openImageModal('assets/gallery/BLOOD_DONATION.jpg','Community Volunteering')">🌱 Community Volunteering — Blood Donation &amp; Tree Plantation</button></div>
+  <div class="gallery-showcase-card"><div class="gallery-subhead"><h3>Event &amp; Lab Media Gallery</h3><span class="tag" id="galleryCountTag" aria-live="polite"></span></div><div class="gallery-vertical-scroll" id="dynamicGalleryGrid" aria-label="Photo, video and certificate gallery" tabindex="0"></div></div>
+  </div></section>
   <!-- Contact / Let's Connect Section -->
   <section class="section" id="contact">
     <div class="container">
@@ -2467,14 +2438,14 @@
     <div class="modal-content" onclick="event.stopPropagation()">
       <div class="modal-header">
         <h4 id="modalTitle" style="font-family: var(--font-display); font-size: 1.1rem;">Media Preview</h4>
-        <button class="modal-close" onclick="closeImageModal(null)">✕</button>
+        <button class="modal-close" aria-label="Close preview" onclick="closeImageModal(null)">✕</button>
       </div>
       <div class="modal-body">
-        <img id="modalImg" alt="Preview" class="modal-preview-img" style="display: none;" />
+        <img id="modalImg" alt="Preview" class="modal-preview-img" style="display:none;" /><video id="modalVideo" controls playsinline preload="metadata" class="modal-preview-video" style="display:none"></video><div id="modalPageNav" class="modal-page-nav" hidden><button type="button" class="filter-btn" id="modalPrev">Previous</button><span id="modalPageCount" aria-live="polite"></span><button type="button" class="filter-btn" id="modalNext">Next</button></div>
         <div id="modalFallbackNotice" style="display: none; padding: 2rem; color: var(--text-muted);">
           <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📁</div>
-          <p><strong>Image placeholder ready!</strong></p>
-          <p style="font-size: 0.85rem; margin-top: 0.25rem;">Drop your screenshot/certificate file into the designated repository folder to display it here instantly.</p>
+          <p><strong>Preview unavailable</strong></p>
+          <p style="font-size: 0.85rem; margin-top: 0.25rem;">This media could not be loaded. Please close the preview and try again.</p>
         </div>
       </div>
     </div>
@@ -2779,38 +2750,44 @@
     }
 
     const imageModal = document.getElementById('imageModal');
-    const modalImg = document.getElementById('modalImg');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalFallback = document.getElementById('modalFallbackNotice');
-
-    if (modalImg) {
-      modalImg.onerror = function() {
-        this.style.display = 'none';
-        if (modalFallback) modalFallback.style.display = 'block';
-      };
-      modalImg.onload = function() {
-        if (this.getAttribute('src')) {
-          this.style.display = 'block';
-          if (modalFallback) modalFallback.style.display = 'none';
-        }
-      };
+    const modalImg = document.getElementById('modalImg'), modalVideo = document.getElementById('modalVideo'), modalTitle = document.getElementById('modalTitle'), modalFallback = document.getElementById('modalFallbackNotice');
+    const modalPageNav = document.getElementById('modalPageNav'), modalPrev = document.getElementById('modalPrev'), modalNext = document.getElementById('modalNext'), modalPageCount = document.getElementById('modalPageCount');
+    let previewPages=[], previewIndex=0, lastFocus=null, previousOverflow='';
+    const safePath=p=>p.split('/').map(encodeURIComponent).join('/');
+    function resetMedia(){modalImg.removeAttribute('src');modalImg.style.display='none';modalVideo.pause();modalVideo.removeAttribute('src');modalVideo.load();modalVideo.style.display='none';modalFallback.style.display='none';}
+    modalImg.onload=()=>{if(modalImg.hasAttribute('src')&&imageModal.classList.contains('active')){modalImg.style.display='block';modalFallback.style.display='none';}};
+    modalImg.onerror=()=>{if(modalImg.hasAttribute('src')){modalImg.style.display='none';modalFallback.style.display='block';}};
+    modalVideo.onerror=()=>{if(modalVideo.hasAttribute('src')){modalVideo.style.display='none';modalFallback.style.display='block';}};
+    function showModal(title){if(!imageModal.classList.contains('active')){lastFocus=document.activeElement;previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';}modalTitle.textContent=title||'Media preview';imageModal.setAttribute('role','dialog');imageModal.setAttribute('aria-modal','true');imageModal.setAttribute('aria-labelledby','modalTitle');imageModal.classList.add('active');imageModal.querySelector('.modal-close').focus();}
+    function showPage(){resetMedia();modalPageNav.hidden=previewPages.length<2;modalPageCount.textContent=(previewIndex+1)+' / '+previewPages.length;modalPrev.disabled=previewIndex===0;modalNext.disabled=previewIndex===previewPages.length-1;modalImg.alt=modalTitle.textContent+' — page '+(previewIndex+1);modalImg.src=safePath(previewPages[previewIndex]);}
+    function openPages(pages,title){if(!pages.length)return;previewPages=pages;previewIndex=0;showModal(title);showPage();}
+    function openImageModal(src,title){openPages([src],title);}
+    function openMediaModal(src,title,type){if(type!=='video'){openImageModal(src,title);return;}previewPages=[];resetMedia();modalPageNav.hidden=true;showModal(title);modalVideo.style.display='block';modalVideo.src=safePath(src);modalVideo.play().catch(()=>{});}
+    modalPrev.onclick=()=>{if(previewIndex>0){previewIndex--;showPage();}};modalNext.onclick=()=>{if(previewIndex<previewPages.length-1){previewIndex++;showPage();}};
+    function closeImageModal(e){if(e&&e.target!==imageModal&&!e.target.classList.contains('modal-close'))return;if(!imageModal.classList.contains('active'))return;imageModal.classList.remove('active');resetMedia();document.body.style.overflow=previousOverflow;previewPages=[];if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});}
+    document.addEventListener('keydown',e=>{if(!imageModal.classList.contains('active'))return;if(e.key==='Escape')closeImageModal(null);else if(e.key==='ArrowLeft'&&previewPages.length>1)modalPrev.click();else if(e.key==='ArrowRight'&&previewPages.length>1)modalNext.click();});
+    const initialGallery=["IMPETUS 2K23.jpg","IMPETUS 2K24.jpg","PLACE_MASTER.jpg","INNOVATION 2K25.jpg","VOLKSFEST .jpg","BLOOD_DONATION.jpg","DIPEX.jpg","CERTIFICATIONS_OF_PATICIPATE-page-1.jpg","CERTIFICATIONS_OF_PATICIPATE-page-2.jpg","CERTIFICATIONS_OF_PATICIPATE-page-3.jpg","CERTIFICATIONS_OF_PATICIPATE-page-4.jpg","CERTIFICATIONS_OF_PATICIPATE-page-5.jpg","CERTIFICATIONS_OF_PATICIPATE-page-6.jpg","CERTIFICATIONS_OF_PATICIPATE-page-7.jpg","20250409_174046.jpg","IMG_20260513_161232.jpg","IMG-20260414-WA0002.jpg","20241017_124811.jpg","IMG-20250328-WA0024.jpg","20250329_160159.jpg","IMG_2268.JPG","20250428_200307.jpg","285A7399.JPG","IMG-20250925-WA0005.jpg","20251001_153036.jpg","20251001_153254.jpg","20251001_153910.jpg","IMG_20260513_114937.jpg","VN20250413_200518.mp4"];
+    const imageExtensions=/\.(jpe?g|png|webp|gif)$/i,videoExtensions=/\.(mp4|webm|ogg)$/i;
+    const participationPattern=/^CERTIFICATIONS_OF_PATICIPATE-page-(\d+)\.jpg$/i;
+    function renderGallery(names){
+      const grid=document.getElementById('dynamicGalleryGrid'),count=document.getElementById('galleryCountTag');
+      const files=[...new Set(names)].filter(n=>typeof n==='string'&&!n.includes('/')&&!n.includes('\\')&&(imageExtensions.test(n)||videoExtensions.test(n)));
+      const group=files.filter(n=>participationPattern.test(n)).sort((a,b)=>Number(a.match(participationPattern)[1])-Number(b.match(participationPattern)[1]));
+      const docs=new Set(['IMPETUS 2K23.jpg','IMPETUS 2K24.jpg','PLACE_MASTER.jpg','INNOVATION 2K25.jpg','VOLKSFEST .jpg','BLOOD_DONATION.jpg','DIPEX.jpg']);
+      const entries=files.filter(n=>!participationPattern.test(n)).sort((a,b)=>Number(docs.has(a))-Number(docs.has(b))).map(n=>({name:n,pages:[n],doc:docs.has(n),video:videoExtensions.test(n)}));
+      if(group.length)entries.push({name:'Participation certificates',pages:group,doc:true,video:false});
+      const oldScroll=grid.scrollTop;grid.replaceChildren();count.textContent=files.length+' media files';
+      for(const item of entries){const tile=document.createElement('button');tile.type='button';tile.className='gallery-tile'+(item.doc?' document':'');tile.setAttribute('aria-label','Preview '+item.name+(item.pages.length>1?', '+item.pages.length+' pages':''));
+        const src='assets/gallery/'+item.pages[0],media=document.createElement(item.video?'video':'img');media.src=safePath(src);
+        if(item.video){media.preload='metadata';media.muted=true;media.playsInline=true;}else{media.loading='lazy';media.decoding='async';media.alt=item.name;}
+        media.onerror=()=>{media.remove();const fallback=document.createElement('span');fallback.className='media-error';fallback.textContent='Preview unavailable';tile.prepend(fallback);};
+        tile.appendChild(media);
+        if(item.video||item.pages.length>1){const badge=document.createElement('span');badge.className='media-badge';badge.textContent=item.video?'▶':item.pages.length+' pages';tile.appendChild(badge);}
+        tile.onclick=()=>item.video?openMediaModal(src,item.name,'video'):openPages(item.pages.map(n=>'assets/gallery/'+n),item.name.replace(/\.[^.]+$/,''));grid.appendChild(tile);
+      }grid.scrollTop=oldScroll;
     }
-
-    function openImageModal(imgSrc, title) {
-      modalTitle.textContent = title || 'Media Showcase';
-      modalFallback.style.display = 'none';
-      modalImg.style.display = 'none';
-      modalImg.src = imgSrc;
-      imageModal.classList.add('active');
-    }
-
-    function closeImageModal(e) {
-      if (!e || e.target === imageModal || e.target.classList.contains('modal-close')) {
-        imageModal.classList.remove('active');
-        modalImg.removeAttribute('src');
-      }
-    }
-
+    renderGallery(initialGallery);
+    (async()=>{let names=initialGallery;try{const r=await fetch('assets/gallery/manifest.json',{cache:'no-store'});if(r.ok){const data=await r.json();if(Array.isArray(data))names=[...names,...data];}}catch(_){}try{const r=await fetch('https://api.github.com/repos/Shreyas1305/Shreyas1305.github.io/contents/assets/gallery?ref=main',{cache:'no-store'});if(r.ok){const data=await r.json();if(Array.isArray(data))names=[...names,...data.filter(f=>f.type==='file').map(f=>f.name)];}}catch(_){}if(new Set(names).size!==initialGallery.length)renderGallery(names);})();
     window.addEventListener('scroll', () => {
       const scrollPos = window.scrollY + 180;
       document.querySelectorAll('section[id]').forEach(section => {
