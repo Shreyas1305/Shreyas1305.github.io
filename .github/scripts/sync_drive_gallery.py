@@ -35,6 +35,11 @@ VIDEO_EXTS = {".mp4", ".mov", ".webm", ".m4v", ".avi", ".mkv", ".ogg", ".3gp"}
 PUBLIC_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".mp4", ".webm", ".ogg"}
 SUPPORTED = IMAGE_EXTS | VIDEO_EXTS | {".pdf"}
 DOCUMENT_RENDER_VERSION = 3
+# Visually verified clockwise rotation of the original DIPEX scan.
+# Key by source bytes and page number, so a replacement PDF is not blindly rotated.
+MANUAL_PAGE_ROTATIONS = {
+    "d8d6102a4d3c53db35626c7c544c73ade5b8700fc4c01d588013d92d917ae645": {1: 90},
+}
 OCR_LANGUAGES = 'eng+mar+kan+san'
 ANGLES = (0, 90, 180, 270)
 
@@ -88,6 +93,8 @@ def download(key, dest):
 
 def document_version(rec):
     suffix = Path(rec["name"]).suffix.lower()
+    if suffix == ".pdf" and rec.get("sha256") in MANUAL_PAGE_ROTATIONS:
+        return DOCUMENT_RENDER_VERSION + 1
     return DOCUMENT_RENDER_VERSION if suffix == ".pdf" or (suffix in IMAGE_EXTS and rec["category"] != "photos") else 0
 
 CERTIFICATE_WORDS = {
@@ -169,7 +176,12 @@ def convert(src, rec, work):
                 scale = min(2400 / max(page.rect.width, page.rect.height), 3)
                 pix = page.get_pixmap(matrix=fitz.Matrix(scale, scale), alpha=False)
                 img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
-                img = orient_certificate(img, work)
+                manual_angle = MANUAL_PAGE_ROTATIONS.get(rec.get("sha256"), {}).get(i)
+                if manual_angle is not None:
+                    img = img.rotate(-manual_angle, expand=True)
+                    print("Verified manual rotation:", rec["name"], "page", i, "clockwise:", manual_angle)
+                else:
+                    img = orient_certificate(img, work)
                 p = work / f"render-{i}.jpg"
                 img.save(p, quality=90, optimize=True)
                 results.append(p)
@@ -397,6 +409,8 @@ def self_test():
         else: raise AssertionError("empty folder guard failed")
         assert (GALLERY/"manifest.json").read_bytes()==before
         sync(True);sync(True);assert not any(n.startswith("proof") for n in names())
+        assert document_version({"name":"DIPEX.pdf","category":"participation","sha256":next(iter(MANUAL_PAGE_ROTATIONS))}) == DOCUMENT_RENDER_VERSION + 1
+        assert document_version({"name":"DIPEX.pdf","category":"participation","sha256":"replacement"}) == DOCUMENT_RENDER_VERSION
         assert choose_rotation({0:(4,2),90:(65,10),180:(5,3),270:(8,4)})==90
         assert choose_rotation({0:(12,5),90:(13,5),180:(4,2),270:(3,2)})==0
         print("PASS: add, replace, rename, PDF shrink, dedup, reupload, guarded delete, manual collision, OCR threshold")

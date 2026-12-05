@@ -9,3 +9,6 @@ Deletion requires two successful scans except for same-folder same-name replacem
 The authoritative manifest contains per-file content hashes and source IDs. The page reads the latest remote manifest, not a union of stale filenames, and uses cache-versioned raw media URLs. If GitHub is unreachable, the deployed local manifest is a fallback and may be stale. Raw GitHub caching, scheduled workflow delays, Drive limits or revoked sharing can delay updates. No credentials are stored. Public Drive files are read only.
 
 The workflow runs synthetic safety tests before syncing. Check the Actions tab for failures and the latest sync result. The initial migration requires all formerly tracked sources to be visible; contact the maintainer if it is blocked. Large files must convert below 95 MiB.
+
+### Verified orientation exception
+The current DIPEX PDF (identified by its SHA-256 content hash) requires an explicit 90-degree clockwise rotation of page 1. The sync re-renders that certificate once and keeps its verified orientation on subsequent runs. A changed source PDF falls back to text-based orientation detection, so a correctly rotated replacement is not forced sideways. Other certificates and media are unaffected.
