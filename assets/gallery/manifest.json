@@ -112,6 +112,11 @@
       "category": "photo"
     },
     {
+      "name": "IMG-20251014-WA0006.jpg",
+      "sha256": "ed0a0b2445115544cd5dcdc8775f4db8f8b2b2ef32302da6dd16b812bb5e119d",
+      "category": "photo"
+    },
+    {
       "name": "IMG-20260414-WA0002.jpg",
       "sha256": "888e112c1c1d6f457aed2f8f9c4fee42e8e0d8d3ad8f5a570fa708be9438f10f",
       "category": "photo"
@@ -208,6 +213,9 @@
     ],
     "1PvAecPnnCl-ztfGmgnvC8WGAgmBSRaK-": [
       "VN20250413_200518.mp4"
+    ],
+    "1Qlh9ZuXhaAV4F3pBtA_bQKs3XklJBn_w": [
+      "IMG-20251014-WA0006.jpg"
     ],
     "1X2pW8B7RzXjQ7UGN2c0_5LWAC2HGIVuA": [
       "20250428_200307.jpg"
