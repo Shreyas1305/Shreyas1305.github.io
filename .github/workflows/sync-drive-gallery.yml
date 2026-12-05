@@ -21,7 +21,7 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,7 +31,7 @@ jobs:
         run: |
           python -m pip install 'gdown==6.1.0' 'PyMuPDF>=1.24,<2' 'Pillow>=11,<13' 'pillow-heif>=0.20,<2'
           sudo apt-get update -qq
-          sudo apt-get install -y ffmpeg tesseract-ocr tesseract-ocr-osd
+          sudo apt-get install -y ffmpeg tesseract-ocr tesseract-ocr-osd tesseract-ocr-eng tesseract-ocr-mar tesseract-ocr-kan tesseract-ocr-san
       - name: Test synchronization safety
         run: python .github/scripts/sync_drive_gallery.py --self-test
       - name: Synchronize Drive files

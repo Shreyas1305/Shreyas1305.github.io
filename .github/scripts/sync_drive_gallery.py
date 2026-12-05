@@ -1,5 +1,8 @@
 """Mirror public gallery folders and explicitly approved school certificates."""
 import argparse
+import csv
+import io
+import os
 import hashlib
 import json
 import re
@@ -31,6 +34,9 @@ IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".heic", ".heif", ".bmp"
 VIDEO_EXTS = {".mp4", ".mov", ".webm", ".m4v", ".avi", ".mkv", ".ogg", ".3gp"}
 PUBLIC_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".mp4", ".webm", ".ogg"}
 SUPPORTED = IMAGE_EXTS | VIDEO_EXTS | {".pdf"}
+DOCUMENT_RENDER_VERSION = 3
+OCR_LANGUAGES = 'eng+mar+kan+san'
+ANGLES = (0, 90, 180, 270)
 
 def digest(path):
     with path.open("rb") as f:
@@ -80,31 +86,77 @@ def download(key, dest):
     if not gdown.download(id=key, output=str(dest), quiet=True, use_cookies=False):
         raise RuntimeError("Cannot download " + key)
 
-def rotation_angle(osd):
-    rotate = re.search(r"(?m)^Rotate:\s*(\d+)", osd)
-    confidence = re.search(r"(?m)^Orientation confidence:\s*([\d.]+)", osd)
-    if rotate and confidence and float(confidence[1]) >= 15 and int(rotate[1]) in (90, 180, 270):
-        return int(rotate[1])
+def document_version(rec):
+    suffix = Path(rec["name"]).suffix.lower()
+    return DOCUMENT_RENDER_VERSION if suffix == ".pdf" or (suffix in IMAGE_EXTS and rec["category"] != "photos") else 0
+
+CERTIFICATE_WORDS = {
+    "certificate", "certification", "achievement", "participation", "appreciation",
+    "awarded", "presented", "successfully", "completed", "engineering", "college",
+    "university", "institute", "department", "student", "competition", "organized",
+    "event", "workshop", "training", "course", "principal", "coordinator",
+    "volunteer", "congratulations", "secured", "this", "certify", "participated",
+    "during", "innovation", "school", "national", "technology", "recognition",
+}
+
+def text_score(tsv):
+    # Rank coherent words with high OCR confidence, not aspect ratio or logo positions.
+    score, words = 0.0, 0
+    for row in csv.DictReader(io.StringIO(tsv), delimiter="\t"):
+        try:
+            conf = float(row.get("conf", "-1"))
+        except (TypeError, ValueError):
+            continue
+        word = (row.get("text") or "").strip()
+        letters = sum(c.isalpha() for c in word)
+        if conf < 35 or letters < 2 or letters / max(1, len(word)) < .4:
+            continue
+        words += 1
+        weight = (conf / 100.0) ** 2
+        score += min(letters, 16) * weight
+        if word.strip(".,:;!?()[]").casefold() in CERTIFICATE_WORDS:
+            score += 5 * weight
+    return score, words
+
+def choose_rotation(scores):
+    # Keep the original when the readable-text evidence is genuinely ambiguous.
+    ordered = sorted(ANGLES, key=lambda angle: (-scores[angle][0], angle))
+    best, second = ordered[:2]
+    score, words = scores[best]
+    runner = scores[second][0]
+    if best == 0 or words < 3 or score < 10:
+        return 0
+    if score >= runner * 1.10 and score - runner >= 3:
+        return best
     return 0
 
 def orient_certificate(img, work):
-    # Conservative OCR orientation detection; never rotate an uncertain page.
     sample = img.copy()
-    sample.thumbnail((1800, 1800))
+    sample.thumbnail((1500, 1500))
     path = work / "orientation.png"
-    sample.save(path, dpi=(300, 300))
+    scores = {}
+    env = dict(os.environ, OMP_THREAD_LIMIT="1")
     try:
-        result = subprocess.run(["tesseract", str(path), "stdout", "--psm", "0", "-l", "osd"],
-                                capture_output=True, text=True, timeout=30)
-        angle = rotation_angle(result.stdout) if result.returncode == 0 else 0
-        if angle:
-            print("OCR orientation: rotated clockwise", angle)
-            return img.rotate(-angle, expand=True)
-    except subprocess.TimeoutExpired:
-        print("OCR orientation timed out; retained original orientation")
+        for angle in ANGLES:
+            sample.rotate(-angle, expand=True).save(path, dpi=(300, 300))
+            try:
+                result = subprocess.run(
+                    ["tesseract", str(path), "stdout", "-l", OCR_LANGUAGES,
+                     "--psm", "11", "tsv"],
+                    capture_output=True, text=True, timeout=60, env=env)
+                if result.returncode != 0:
+                    print("OCR failed at", angle, "degrees; retaining source orientation")
+                    return img
+                scores[angle] = text_score(result.stdout)
+            except subprocess.TimeoutExpired:
+                print("OCR orientation timed out; retaining source orientation")
+                return img
+        angle = choose_rotation(scores)
+        print("Text orientation:", {a: round(v[0], 1) for a,v in scores.items()},
+              "clockwise:", angle)
+        return img.rotate(-angle, expand=True) if angle else img
     finally:
         path.unlink(missing_ok=True)
-    return img
 
 def convert(src, rec, work):
     suffix = Path(rec["name"]).suffix.lower()
@@ -230,6 +282,7 @@ def sync(allow_mass_delete=False):
             same_name = prior.get("name", rec["name"]) == rec["name"]
             previous_outputs = prior.get("outputs", []) if same_name else []
             reusable = (prior.get("sha256") == sha and prior.get("category") == rec["category"] and same_name
+                        and prior.get("render_version", 0) == document_version(rec)
                         and prior.get("canonical") == key and bool(previous_outputs)
                         and all((GALLERY/n).is_file() for n in previous_outputs))
             if reusable:
@@ -241,7 +294,8 @@ def sync(allow_mass_delete=False):
                 if file != GALLERY/name:
                     shutil.copyfile(file, staged/name)
             for member in keys:
-                new[member] = {**current[member], "canonical": key, "outputs": names}
+                new[member] = {**current[member], "canonical": key, "outputs": names,
+                               "render_version": document_version(rec)}
             hash_outputs[sha] = names
             if not reusable or len(keys)>1:
                 print("Synced:", rec["name"], "->", ", ".join(names), "sources:", len(keys))
@@ -278,6 +332,27 @@ def self_test():
     global GALLERY, STATE, list_sources, download, orient_certificate
     with tempfile.TemporaryDirectory() as tmp:
         root=Path(tmp)
+        # Exercise real OCR against a deliberately rotated, text-rich document.
+        with fitz.open() as doc:
+            page=doc.new_page(width=750,height=480)
+            for i,line in enumerate([
+                "CERTIFICATE OF ACHIEVEMENT",
+                "This is to certify that the student has successfully completed",
+                "the engineering workshop organized by the department.",
+                "The university recognizes outstanding participation",
+                "in the national technology competition.",
+                "Presented with appreciation and congratulations.",
+                "Principal and program coordinator",
+            ]):
+                page.insert_text((35,55+i*55),line,fontsize=17)
+            pix=page.get_pixmap(matrix=fitz.Matrix(2,2),alpha=False)
+            upright=Image.frombytes("RGB",(pix.width,pix.height),pix.samples)
+        for angle in (90,180,270):
+            rotated=upright.rotate(-angle,expand=True)
+            corrected=orient_certificate(rotated,root)
+            assert corrected.size==upright.size and corrected.tobytes()==upright.tobytes(), "OCR failed to correct synthetic rotation "+str(angle)
+        assert orient_certificate(upright,root).tobytes()==upright.tobytes(), "Upright document incorrectly rotated"
+        print("PASS: real OCR corrects all three rotated orientations and preserves upright text")
         GALLERY=root/"gallery"; GALLERY.mkdir()
         STATE=root/"state.json"
         fixture=root/"fixtures";fixture.mkdir()
@@ -322,8 +397,8 @@ def self_test():
         else: raise AssertionError("empty folder guard failed")
         assert (GALLERY/"manifest.json").read_bytes()==before
         sync(True);sync(True);assert not any(n.startswith("proof") for n in names())
-        assert rotation_angle("Rotate: 90\nOrientation confidence: 16.0\n")==90
-        assert rotation_angle("Rotate: 180\nOrientation confidence: 3.0\n")==0
+        assert choose_rotation({0:(4,2),90:(65,10),180:(5,3),270:(8,4)})==90
+        assert choose_rotation({0:(12,5),90:(13,5),180:(4,2),270:(3,2)})==0
         print("PASS: add, replace, rename, PDF shrink, dedup, reupload, guarded delete, manual collision, OCR threshold")
 
 if __name__ == "__main__":
