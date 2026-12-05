@@ -2789,7 +2789,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
       }grid.scrollTop=oldScroll;
     }
     renderGallery(initialGallery);
-    (async()=>{let names=initialGallery;try{const r=await fetch('assets/gallery/manifest.json',{cache:'no-store'});if(r.ok){const data=await r.json();if(Array.isArray(data))names=[...names,...data];}}catch(_){}try{const r=await fetch('https://api.github.com/repos/Shreyas1305/Shreyas1305.github.io/contents/assets/gallery?ref=main',{cache:'no-store'});if(r.ok){const data=await r.json();if(Array.isArray(data))names=[...names,...data.filter(f=>f.type==='file').map(f=>f.name)];}}catch(_){}if(new Set(names).size!==initialGallery.length)renderGallery(names);})();
+    (async()=>{let names=initialGallery;try{const r=await fetch('assets/gallery/manifest.json',{cache:'no-store'});if(r.ok){const data=await r.json();if(Array.isArray(data))names=[...names,...data];}}catch(_){}try{const r=await fetch('https://raw.githubusercontent.com/Shreyas1305/Shreyas1305.github.io/main/assets/gallery/manifest.json',{cache:'no-store'});if(r.ok){const data=await r.json();if(Array.isArray(data))names=[...names,...data];}}catch(_){}try{const r=await fetch('https://api.github.com/repos/Shreyas1305/Shreyas1305.github.io/contents/assets/gallery?ref=main',{cache:'no-store'});if(r.ok){const data=await r.json();if(Array.isArray(data))names=[...names,...data.filter(f=>f.type==='file').map(f=>f.name)];}}catch(_){}if(new Set(names).size!==initialGallery.length)renderGallery(names);})();
     window.addEventListener('scroll', () => {
       const scrollPos = window.scrollY + 180;
       document.querySelectorAll('section[id]').forEach(section => {

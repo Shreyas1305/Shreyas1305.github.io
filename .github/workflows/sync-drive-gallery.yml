@@ -1,6 +1,11 @@
 name: Sync public Drive gallery
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync-drive-gallery.yml'
+      - '.github/scripts/sync_drive_gallery.py'
   schedule:
     - cron: '23 * * * *'
 permissions:
