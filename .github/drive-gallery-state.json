@@ -10,6 +10,16 @@
       ],
       "sha256": "28631fba1157e6e2760ce6c334c1151b858375a504ac4519c5686aeedf825516"
     },
+    "11LVyDv-C2dASNYYZd_-x5_8ksY5xQ5fk": {
+      "canonical": "11LVyDv-C2dASNYYZd_-x5_8ksY5xQ5fk",
+      "category": "school",
+      "missing": 0,
+      "name": "Sanskrit_2018.pdf",
+      "outputs": [
+        "Sanskrit_2018.jpg"
+      ],
+      "sha256": "5f8aa848566d74ab526727244909ee5f2a1c7c9f1f4bfb403b1121bc6772cdcd"
+    },
     "12hfg3PLucOKjpuUTX9KyF7dD0nO33o97": {
       "canonical": "12hfg3PLucOKjpuUTX9KyF7dD0nO33o97",
       "category": "photos",
@@ -191,6 +201,26 @@
       ],
       "sha256": "653e07145172661590b092455b87d1e02329a266856ec896fcaaf956cf642976"
     },
+    "1m-Znc71OCF5S_kN5JhpD7UnSoV9o2unY": {
+      "canonical": "1m-Znc71OCF5S_kN5JhpD7UnSoV9o2unY",
+      "category": "school",
+      "missing": 0,
+      "name": "Sanskrit_2017.pdf",
+      "outputs": [
+        "Sanskrit_2017.jpg"
+      ],
+      "sha256": "17e968b8155681a50f567213681bcc7f927c6368a20a5a1b3ea30131e4310997"
+    },
+    "1m-iJkwXjabS1gklpgbG-laVudIdHJjnl": {
+      "canonical": "1m-iJkwXjabS1gklpgbG-laVudIdHJjnl",
+      "category": "school",
+      "missing": 0,
+      "name": "Pudhari.pdf",
+      "outputs": [
+        "Pudhari.jpg"
+      ],
+      "sha256": "17c23113fa560f15e84b93ec773851d2f1b251cbf0b3a8d8ee49c3e4de6ed178"
+    },
     "1mnS0DfuzjkqjgJY8_aDZ1CUv2k7dFG40": {
       "canonical": "1mnS0DfuzjkqjgJY8_aDZ1CUv2k7dFG40",
       "category": "photos",
@@ -210,6 +240,16 @@
         "DIPEX.jpg"
       ],
       "sha256": "d8d6102a4d3c53db35626c7c544c73ade5b8700fc4c01d588013d92d917ae645"
+    },
+    "1ty2xl93-_vvAx9OTmkKgCYhb0gIKjjOP": {
+      "canonical": "1ty2xl93-_vvAx9OTmkKgCYhb0gIKjjOP",
+      "category": "school",
+      "missing": 0,
+      "name": "chate.pdf",
+      "outputs": [
+        "chate.jpg"
+      ],
+      "sha256": "7722a324c03c300f7725731fcb3a95c928b4987c2a2389998c695ce1914cc045"
     },
     "1xGP8vNiWKR63N8Gk_VvddT0vgGSPB_K8": {
       "canonical": "1xGP8vNiWKR63N8Gk_VvddT0vgGSPB_K8",

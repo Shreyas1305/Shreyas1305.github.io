@@ -82,6 +82,11 @@
       "category": "certificate"
     },
     {
+      "name": "chate.jpg",
+      "sha256": "57b360b6cb0dd2f823d5a83125c21a59e75e7ba33a0c88ca9e2113993ecd93a1",
+      "category": "certificate"
+    },
+    {
       "name": "DIPEX.jpg",
       "sha256": "6853d4948a9af49e0a4bf4831c64809d7ccaac38597710f85aa6aa4fce320680",
       "category": "certificate"
@@ -147,6 +152,21 @@
       "category": "certificate"
     },
     {
+      "name": "Pudhari.jpg",
+      "sha256": "23678d993f94e1ba84dd4cd60c6117bfe7ab4819a3472248aefb5ab735c1107b",
+      "category": "certificate"
+    },
+    {
+      "name": "Sanskrit_2017.jpg",
+      "sha256": "d98bcc72b036e4282817dd35a9c059f614813470fa0f136b4a38d5e77a6d98f1",
+      "category": "certificate"
+    },
+    {
+      "name": "Sanskrit_2018.jpg",
+      "sha256": "b482500aced0b14e017240c624dcacda4f4fd20dec0d9811a17b0d85aa346176",
+      "category": "certificate"
+    },
+    {
       "name": "VN20250413_200518.mp4",
       "sha256": "7a5b1a453cc59f8de7aacb3d05e0684cefc27f6f4a0f89e9b631f31e9140a58c",
       "category": "photo"
@@ -160,6 +180,9 @@
   "sources": {
     "10OgN78w76dOFJqQAahZ11UP-zN-bm6DG": [
       "IMG-20250328-WA0024.jpg"
+    ],
+    "11LVyDv-C2dASNYYZd_-x5_8ksY5xQ5fk": [
+      "Sanskrit_2018.jpg"
     ],
     "12hfg3PLucOKjpuUTX9KyF7dD0nO33o97": [
       "285A7399.JPG"
@@ -216,11 +239,20 @@
     "1lMe7ADOqpgIt9dzpdRfAo7oiu2dD7KqR": [
       "IMPETUS 2K23.jpg"
     ],
+    "1m-Znc71OCF5S_kN5JhpD7UnSoV9o2unY": [
+      "Sanskrit_2017.jpg"
+    ],
+    "1m-iJkwXjabS1gklpgbG-laVudIdHJjnl": [
+      "Pudhari.jpg"
+    ],
     "1mnS0DfuzjkqjgJY8_aDZ1CUv2k7dFG40": [
       "20250329_160159.jpg"
     ],
     "1ruOt-clWtG2LGh8vmqzQccY2H3n386XU": [
       "DIPEX.jpg"
+    ],
+    "1ty2xl93-_vvAx9OTmkKgCYhb0gIKjjOP": [
+      "chate.jpg"
     ],
     "1xGP8vNiWKR63N8Gk_VvddT0vgGSPB_K8": [
       "INNOVATION 2K25.jpg"
