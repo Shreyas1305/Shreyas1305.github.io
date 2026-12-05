@@ -1424,10 +1424,10 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
 @media(max-width:600px){.gallery-showcase-card{padding:.85rem}.gallery-vertical-scroll{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}.modal-overlay{padding:.5rem}.modal-body{padding:.6rem}.modal-header{padding:.8rem}}
     /* Image viewer: fit, zoom and constrained panning (videos unaffected). */
     .image-viewer[hidden],.image-zoom-toolbar[hidden]{display:none!important}
-    .image-viewer{display:grid;place-items:center;position:relative;width:100%;height:min(65vh,680px);height:min(65dvh,680px);min-height:100px;overflow:hidden;touch-action:none;user-select:none;overscroll-behavior:contain;border-radius:var(--radius-md);background:var(--bg-chip);cursor:zoom-in}
+    .image-viewer{display:block;position:relative;width:100%;height:clamp(100px,calc(94vh - 210px),680px);height:clamp(100px,calc(94dvh - 210px),680px);min-height:100px;overflow:hidden;touch-action:none;user-select:none;overscroll-behavior:contain;border-radius:var(--radius-md);background:var(--bg-chip);cursor:zoom-in}
     .image-viewer.is-zoomed{cursor:grab}
     .image-viewer.is-dragging{cursor:grabbing}
-    .image-viewer .modal-preview-img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;margin:0;object-fit:contain;transform-origin:center center;pointer-events:none;box-shadow:none;border-radius:0;will-change:transform}
+    .image-viewer .modal-preview-img{display:block;position:absolute;left:50%;top:50%;max-width:none;max-height:none;width:auto;height:auto;margin:0;object-fit:contain;transform:translate(-50%,-50%);transform-origin:center center;pointer-events:none;box-shadow:none;border-radius:0;will-change:transform}
     .image-zoom-toolbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:.65rem}
     .image-zoom-toolbar button{min-width:42px;min-height:42px;padding:.35rem .75rem;touch-action:manipulation}
     .image-zoom-level{font-variant-numeric:tabular-nums;min-width:4.25rem;font-weight:700;font-size:.9rem}
@@ -2461,7 +2461,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
           <span id="imageZoomLevel" class="image-zoom-level" aria-live="polite">100%</span>
           <button type="button" class="filter-btn" id="imageZoomIn" aria-label="Zoom in" title="Zoom in (+)">+</button>
           <button type="button" class="filter-btn" id="imageZoomReset" title="Reset image to fit">Fit / Reset</button>
-          <p class="image-zoom-hint" style="flex-basis:100%">Scroll or pinch to zoom · Drag to move · Double-click to zoom / reset</p>
+          <p class="image-zoom-hint" style="flex-basis:100%">Use + / −, Ctrl + scroll or pinch to zoom · Drag to move · Double-click to zoom / reset</p>
         </div><video id="modalVideo" controls playsinline preload="metadata" class="modal-preview-video" style="display:none"></video><div id="modalPageNav" class="modal-page-nav" hidden><button type="button" class="filter-btn" id="modalPrev">Previous</button><span id="modalPageCount" aria-live="polite"></span><button type="button" class="filter-btn" id="modalNext">Next</button></div>
         <div id="modalFallbackNotice" style="display: none; padding: 2rem; color: var(--text-muted);">
           <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📁</div>
@@ -2781,11 +2781,22 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
     let imageScale=1,panX=0,panY=0;
     const imagePointers=new Map();
     const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+    // Calculate the fitted image from its intrinsic dimensions, not grid track sizing.
+    function fitImageSize(nw,nh,vw,vh){
+      if(!(nw>0&&nh>0&&vw>0&&vh>0))return {width:0,height:0};
+      const fit=Math.min(vw/nw,vh/nh,1);
+      return {width:nw*fit,height:nh*fit};
+    }
     function paintImageZoom(){
-      const maxX=Math.max(0,(modalImg.offsetWidth*imageScale-imageViewer.clientWidth)/2);
-      const maxY=Math.max(0,(modalImg.offsetHeight*imageScale-imageViewer.clientHeight)/2);
+      const vw=imageViewer.clientWidth,vh=imageViewer.clientHeight;
+      const fit=fitImageSize(modalImg.naturalWidth,modalImg.naturalHeight,vw,vh);
+      if(fit.width>0){
+        modalImg.style.width=fit.width+'px';modalImg.style.height=fit.height+'px';
+      }
+      const maxX=Math.max(0,(fit.width*imageScale-vw)/2);
+      const maxY=Math.max(0,(fit.height*imageScale-vh)/2);
       panX=clamp(panX,-maxX,maxX);panY=clamp(panY,-maxY,maxY);
-      modalImg.style.transform='translate('+panX+'px,'+panY+'px) scale('+imageScale+')';
+      modalImg.style.transform='translate(-50%,-50%) translate('+panX+'px,'+panY+'px) scale('+imageScale+')';
       zoomLevel.textContent=Math.round(imageScale*100)+'%';
       zoomOut.disabled=imageScale<=1;zoomIn.disabled=imageScale>=MAX_IMAGE_ZOOM;
       imageViewer.classList.toggle('is-zoomed',imageScale>1);
@@ -2806,7 +2817,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
     zoomOut.onclick=()=>changeImageZoom(imageScale/1.25);
     zoomReset.onclick=resetImageZoom;
     imageViewer.addEventListener('wheel',e=>{
-      if(!imageIsVisible())return;
+      if(!imageIsVisible()||(!e.ctrlKey&&!e.metaKey&&imageScale===1))return;
       e.preventDefault();const p=viewerPoint(e),delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?imageViewer.clientHeight:1);
       changeImageZoom(imageScale*Math.exp(clamp(-delta*.002,-1,1)),p.x,p.y);
     },{passive:false});
@@ -2842,7 +2853,8 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
       }
     });
     window.addEventListener('resize',()=>{if(imageIsVisible())paintImageZoom();});
-    function resetMedia(){resetImageZoom();imageViewer.hidden=true;zoomToolbar.hidden=true;modalImg.removeAttribute('src');modalImg.style.display='none';modalVideo.pause();modalVideo.removeAttribute('src');modalVideo.load();modalVideo.style.display='none';modalFallback.style.display='none';}
+    if(typeof ResizeObserver==='function')new ResizeObserver(()=>{if(imageIsVisible())paintImageZoom();}).observe(imageViewer);
+    function resetMedia(){resetImageZoom();imageViewer.hidden=true;zoomToolbar.hidden=true;modalImg.removeAttribute('src');modalImg.style.width='';modalImg.style.height='';modalImg.style.display='none';modalVideo.pause();modalVideo.removeAttribute('src');modalVideo.load();modalVideo.style.display='none';modalFallback.style.display='none';}
     modalImg.onload=()=>{if(modalImg.hasAttribute('src')&&imageModal.classList.contains('active')){modalImg.style.display='block';modalFallback.style.display='none';imageViewer.hidden=false;zoomToolbar.hidden=false;resetImageZoom();}};
     modalImg.onerror=()=>{if(modalImg.hasAttribute('src')){modalImg.style.display='none';imageViewer.hidden=true;zoomToolbar.hidden=true;resetImageZoom();modalFallback.style.display='block';}};
     modalVideo.onerror=()=>{if(modalVideo.hasAttribute('src')){modalVideo.style.display='none';modalFallback.style.display='block';}};
