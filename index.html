@@ -1420,7 +1420,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
 .gallery-tile img,.gallery-tile video{width:100%;height:100%;object-fit:cover;display:block}.gallery-tile.document img{object-fit:contain;background:#fff}.gallery-tile:hover{border-color:var(--primary)}.gallery-tile:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
 .media-badge{position:absolute;bottom:.5rem;right:.5rem;padding:.3rem .65rem;border-radius:999px;background:rgba(15,23,42,.8);color:white;font-size:.8rem;pointer-events:none}
 .modal-content{max-width:min(1100px,96vw);max-height:94vh;display:flex;flex-direction:column}.modal-body{overflow:auto;min-height:0}.modal-preview-img,.modal-preview-video{display:block;max-width:100%;max-height:72vh;object-fit:contain;width:auto;height:auto;margin:auto}.modal-preview-video{background:#000}
-.modal-page-nav{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1rem}.modal-page-nav[hidden]{display:none}.modal-page-nav button{min-height:44px;min-width:98px;white-space:nowrap;touch-action:manipulation}.modal-page-nav button span{font-size:1.25em;line-height:1}.modal-page-nav #modalPageCount{font-variant-numeric:tabular-nums;min-width:3.5rem;text-align:center}@media(max-width:420px){.modal-page-nav{gap:.45rem}.modal-page-nav button{min-width:0;padding:.45rem .65rem}}.filter-btn:disabled{opacity:.55;cursor:default}.modal-close{flex-shrink:0}.gallery-tile .media-error{display:grid;place-items:center;height:100%;padding:1rem}
+.filter-btn:disabled{opacity:.55;cursor:default}.modal-close{flex-shrink:0}.gallery-tile .media-error{display:grid;place-items:center;height:100%;padding:1rem}
 @media(max-width:600px){.gallery-showcase-card{padding:.85rem}.gallery-vertical-scroll{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}.modal-overlay{padding:.5rem}.modal-body{padding:.6rem}.modal-header{padding:.8rem}}
     /* Image viewer: fit, zoom and constrained panning (videos unaffected). */
     .image-viewer[hidden],.image-zoom-toolbar[hidden]{display:none!important}
@@ -1433,7 +1433,22 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
     .image-zoom-level{font-variant-numeric:tabular-nums;min-width:4.25rem;font-weight:700;font-size:.9rem}
     .image-zoom-hint{font-size:.78rem;color:var(--text-muted);margin:.35rem 0 0}
     .image-viewer:focus-visible,.image-zoom-toolbar button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
-    @media(max-height:500px){.image-viewer{height:48vh;height:48dvh}}
+    /* Side arrows are independent of the scrollable zoom toolbar. */
+    .modal-body{padding:.8rem 1rem;min-width:0}
+    .modal-media-stage{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:100px;box-sizing:border-box;width:100%}
+    .modal-media-stage:has(.modal-page-nav:not([hidden])){padding-inline:54px}
+    .modal-page-nav{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;pointer-events:none;z-index:3}
+    .modal-page-nav[hidden]{display:none}
+    .modal-side-arrow{display:grid;place-items:center;width:44px;height:44px;flex-shrink:0;border-radius:50%;background:var(--bg-tag);border:1px solid var(--border-color);color:var(--text-main);box-shadow:var(--shadow-sm);cursor:pointer;pointer-events:auto;touch-action:manipulation}
+    .modal-side-arrow:hover:not(:disabled){color:var(--primary);border-color:var(--primary)}
+    .modal-side-arrow:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+    .modal-side-arrow:disabled{opacity:.3;cursor:default}
+    .modal-media-stage .image-viewer{height:clamp(100px,calc(94vh - 180px),680px);height:clamp(100px,calc(94dvh - 180px),680px)}
+    .modal-media-stage .modal-preview-video{max-height:calc(94vh - 115px);max-height:calc(94dvh - 115px);min-width:0}
+    .image-zoom-toolbar{margin-top:.45rem;gap:.35rem}
+    .image-zoom-hint{font-size:.72rem;margin:.15rem 0 0}
+    @media(max-width:600px){.modal-body{padding:.5rem}.modal-media-stage:has(.modal-page-nav:not([hidden])){padding-inline:44px}.modal-side-arrow{width:40px;height:44px}.modal-side-arrow svg{width:22px;height:22px}}
+    @media(max-height:500px){.modal-media-stage .image-viewer{height:clamp(80px,calc(94vh - 120px),680px);height:clamp(80px,calc(94dvh - 120px),680px);min-height:80px}.image-zoom-hint{display:none}.modal-header{padding:.5rem .8rem}}
   </style>
 </head>
 <body>
@@ -2453,20 +2468,27 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
         <button class="modal-close" aria-label="Close preview" onclick="closeImageModal(null)">✕</button>
       </div>
       <div class="modal-body">
-        <div id="imageViewer" class="image-viewer" hidden tabindex="0" aria-label="Image preview. Use plus and minus to zoom, arrow keys to move, or drag and pinch.">
+        <div id="modalMediaStage" class="modal-media-stage">
+        <div id="imageViewer" class="image-viewer" hidden tabindex="0" aria-label="Image preview. Use plus and minus to zoom, drag or pinch, and left or right arrows to browse.">
           <img id="modalImg" alt="Preview" class="modal-preview-img" draggable="false" style="display:none;" />
+        </div>
+<video id="modalVideo" controls playsinline preload="metadata" class="modal-preview-video" style="display:none"></video>
+        <div id="modalFallbackNotice" style="display: none; padding: 2rem; color: var(--text-muted);">
+          <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📁</div>
+          <p><strong>Preview unavailable</strong></p>
+          <p style="font-size: 0.85rem; margin-top: 0.25rem;">This media could not be loaded. Please close the preview and try again.</p>
+        </div>
+        <div id="modalPageNav" class="modal-page-nav" role="group" aria-label="Preview navigation" hidden>
+          <button type="button" class="modal-side-arrow" id="modalPrev" aria-label="Previous preview (left arrow)" title="Previous (←)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button type="button" class="modal-side-arrow" id="modalNext" aria-label="Next preview (right arrow)" title="Next (→)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
         </div>
         <div id="imageZoomToolbar" class="image-zoom-toolbar" role="group" aria-label="Image zoom controls" hidden>
           <button type="button" class="filter-btn" id="imageZoomOut" aria-label="Zoom out" title="Zoom out (−)">−</button>
           <span id="imageZoomLevel" class="image-zoom-level" aria-live="polite">100%</span>
           <button type="button" class="filter-btn" id="imageZoomIn" aria-label="Zoom in" title="Zoom in (+)">+</button>
           <button type="button" class="filter-btn" id="imageZoomReset" title="Reset image to fit">Fit / Reset</button>
-          <p class="image-zoom-hint" style="flex-basis:100%">Use + / −, Ctrl + scroll or pinch to zoom · Drag to move · Double-click to zoom / reset</p>
-        </div><video id="modalVideo" controls playsinline preload="metadata" class="modal-preview-video" style="display:none"></video><div id="modalPageNav" class="modal-page-nav" hidden><button type="button" class="filter-btn" id="modalPrev" aria-label="Previous preview"><span aria-hidden="true">‹</span> Previous</button><span id="modalPageCount" aria-live="polite"></span><button type="button" class="filter-btn" id="modalNext" aria-label="Next preview">Next <span aria-hidden="true">›</span></button></div>
-        <div id="modalFallbackNotice" style="display: none; padding: 2rem; color: var(--text-muted);">
-          <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📁</div>
-          <p><strong>Preview unavailable</strong></p>
-          <p style="font-size: 0.85rem; margin-top: 0.25rem;">This media could not be loaded. Please close the preview and try again.</p>
+          <p class="image-zoom-hint" style="flex-basis:100%">Zoom: + / −, Ctrl + scroll or pinch · Drag to move · ← / → to browse</p>
         </div>
       </div>
     </div>
@@ -2772,7 +2794,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
 
     const imageModal = document.getElementById('imageModal');
     const modalImg = document.getElementById('modalImg'), modalVideo = document.getElementById('modalVideo'), modalTitle = document.getElementById('modalTitle'), modalFallback = document.getElementById('modalFallbackNotice');
-    const modalPageNav = document.getElementById('modalPageNav'), modalPrev = document.getElementById('modalPrev'), modalNext = document.getElementById('modalNext'), modalPageCount = document.getElementById('modalPageCount');
+    const modalPageNav = document.getElementById('modalPageNav'), modalPrev = document.getElementById('modalPrev'), modalNext = document.getElementById('modalNext');
     let previewPages=[], previewIndex=0, galleryPreview=null, lastFocus=null, previousOverflow='';
     let galleryMetadata=new Map(),gallerySources=null, galleryRemote=false;
     const safePath=p=>{const encoded=p.split('/').map(encodeURIComponent).join('/');if(!p.startsWith('assets/gallery/'))return encoded;const name=p.slice('assets/gallery/'.length),item=galleryMetadata.get(name);return galleryRemote||!initialGallery.includes(name)?'https://raw.githubusercontent.com/Shreyas1305/Shreyas1305.github.io/main/'+encoded+(item?.sha256?'?v='+item.sha256:''):encoded;};
@@ -2849,7 +2871,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
       if(e.key==='+'||e.key==='='){e.preventDefault();changeImageZoom(imageScale*1.25);}
       else if(e.key==='-'){e.preventDefault();changeImageZoom(imageScale/1.25);}
       else if(e.key==='0'||e.key==='Home'){e.preventDefault();resetImageZoom();}
-      else if(imageScale>1&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){
+      else if(imageScale>1&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)&&(!galleryPreview||e.shiftKey||e.key==='ArrowUp'||e.key==='ArrowDown')){
         e.preventDefault();e.stopPropagation();const step=45;
         if(e.key==='ArrowLeft')panX+=step;if(e.key==='ArrowRight')panX-=step;
         if(e.key==='ArrowUp')panY+=step;if(e.key==='ArrowDown')panY-=step;paintImageZoom();
@@ -2864,7 +2886,6 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
     function showModal(title){if(!imageModal.classList.contains('active')){lastFocus=document.activeElement;previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';}modalTitle.textContent=title||'Media preview';imageModal.setAttribute('role','dialog');imageModal.setAttribute('aria-modal','true');imageModal.setAttribute('aria-labelledby','modalTitle');imageModal.classList.add('active');imageModal.querySelector('.modal-close').focus();}
     function updatePreviewNav(total,index){
       modalPageNav.hidden=total<2;
-      modalPageCount.textContent=(index+1)+' / '+total;
       modalPrev.disabled=index<=0;modalNext.disabled=index>=total-1;
     }
     function showPage(){
@@ -2911,13 +2932,19 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
     }
     modalPrev.onclick=()=>movePreview(-1);modalNext.onclick=()=>movePreview(1);
     function closeImageModal(e){if(e&&e.target!==imageModal&&!e.target.classList.contains('modal-close'))return;if(!imageModal.classList.contains('active'))return;imageModal.classList.remove('active');resetMedia();document.body.style.overflow=previousOverflow;previewPages=[];galleryPreview=null;if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});}
+    // Capture plain arrows for gallery browsing even when the video player or zoomed image has focus.
+    document.addEventListener('keydown',e=>{
+      if(!imageModal.classList.contains('active')||!galleryPreview||galleryPreview.items.length<2||e.shiftKey||e.altKey||e.ctrlKey||e.metaKey)return;
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+        e.preventDefault();e.stopPropagation();
+        movePreview(e.key==='ArrowLeft'?-1:1);
+      }
+    },true);
     document.addEventListener('keydown',e=>{
       if(!imageModal.classList.contains('active'))return;
       if(e.key==='Escape'){closeImageModal(null);return;}
-      // Native video controls keep their own arrow-key seeking/volume behavior.
-      if(e.defaultPrevented||e.target===modalVideo||modalVideo.contains(e.target))return;
-      const total=galleryPreview?galleryPreview.items.length:previewPages.length;
-      if(total>1&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();movePreview(e.key==='ArrowLeft'?-1:1);}
+      if(galleryPreview||e.defaultPrevented||e.target===modalVideo||modalVideo.contains(e.target))return;
+      if(previewPages.length>1&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();movePreview(e.key==='ArrowLeft'?-1:1);}
     });
     const initialGallery=["IMPETUS 2K23.jpg","IMPETUS 2K24.jpg","PLACE_MASTER.jpg","INNOVATION 2K25.jpg","VOLKSFEST .jpg","BLOOD_DONATION.jpg","DIPEX.jpg","CERTIFICATIONS_OF_PATICIPATE-page-1.jpg","CERTIFICATIONS_OF_PATICIPATE-page-2.jpg","CERTIFICATIONS_OF_PATICIPATE-page-3.jpg","CERTIFICATIONS_OF_PATICIPATE-page-4.jpg","CERTIFICATIONS_OF_PATICIPATE-page-5.jpg","CERTIFICATIONS_OF_PATICIPATE-page-6.jpg","CERTIFICATIONS_OF_PATICIPATE-page-7.jpg","20250409_174046.jpg","IMG_20260513_161232.jpg","IMG-20260414-WA0002.jpg","20241017_124811.jpg","IMG-20250328-WA0024.jpg","20250329_160159.jpg","IMG_2268.JPG","20250428_200307.jpg","285A7399.JPG","IMG-20250925-WA0005.jpg","20251001_153036.jpg","20251001_153254.jpg","20251001_153910.jpg","IMG_20260513_114937.jpg","VN20250413_200518.mp4"];
     const imageExtensions=/\.(jpe?g|png|webp|gif)$/i,videoExtensions=/\.(mp4|webm|ogg)$/i;
