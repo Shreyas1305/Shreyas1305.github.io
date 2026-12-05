@@ -1,81 +1,252 @@
 {
-  "10OgN78w76dOFJqQAahZ11UP-zN-bm6DG": [
-    "IMG-20250328-WA0024.jpg"
-  ],
-  "12hfg3PLucOKjpuUTX9KyF7dD0nO33o97": [
-    "285A7399.JPG"
-  ],
-  "12pNBt84qFt761JqIAFMnJPg0blyogquW": [
-    "20251001_153036.jpg"
-  ],
-  "138XfHb8ykmQ-r3ZtahWKNzRrlEcQUHzV": [
-    "IMG_2268.JPG"
-  ],
-  "18WSqsjWqNg2Qs2NeQaicw2i9NLBInILF": [
-    "GREEN_SRUSHTI-page-1.jpg",
-    "GREEN_SRUSHTI-page-2.jpg"
-  ],
-  "19m2a1DdWcp8AeV8OgyyVmr6yCT5W1iu_": [
-    "BLOOD_DONATION.jpg"
-  ],
-  "1EYw0E-hW-3DB_TYnM2NUaFtbcNZ4KMIr": [
-    "20251001_153254.jpg"
-  ],
-  "1Mk6JFfVpcvXxe7ejk_f0KGAVfQwoMnXP": [
-    "20251001_153910.jpg"
-  ],
-  "1PvAecPnnCl-ztfGmgnvC8WGAgmBSRaK-": [
-    "VN20250413_200518.mp4"
-  ],
-  "1X2pW8B7RzXjQ7UGN2c0_5LWAC2HGIVuA": [
-    "20250428_200307.jpg"
-  ],
-  "1Y_9CYunUMdnTkxoJBgbBl0hYX_yZcUxt": [
-    "VOLKSFEST .jpg"
-  ],
-  "1_sbtR6CEWFMpApN-9597FklR0qIYj0z0": [
-    "IMPETUS 2K24.jpg"
-  ],
-  "1b-vHJI_FUnxzaoX8ijZD62xGgeAlyisQ": [
-    "IMG-20260414-WA0002.jpg"
-  ],
-  "1dwZcBrTPBHaNxOPppRemebspeq8yX04D": [
-    "IMG_20260513_161232.jpg"
-  ],
-  "1fkUWjjUASbA5WnV_TS4fcsUZYV4JcJX6": [
-    "IMG_20260513_114937.jpg"
-  ],
-  "1ft1J0THCBXbyFA7ddCLu2y3OQ4ogfF-V": [
-    "20241017_124811.jpg"
-  ],
-  "1h8gvZbF4VqZFg-EvsO_-gq2zHKb0Y_pN": [
-    "PLACE_MASTER.jpg"
-  ],
-  "1jOJBaGvbQ2SUlQTFiEYyqDI1DYh8K2UX": [
-    "IMG-20250925-WA0005.jpg"
-  ],
-  "1lMe7ADOqpgIt9dzpdRfAo7oiu2dD7KqR": [
-    "IMPETUS 2K23.jpg"
-  ],
-  "1mnS0DfuzjkqjgJY8_aDZ1CUv2k7dFG40": [
-    "20250329_160159.jpg"
-  ],
-  "1ruOt-clWtG2LGh8vmqzQccY2H3n386XU": [
-    "DIPEX.jpg"
-  ],
-  "1xGP8vNiWKR63N8Gk_VvddT0vgGSPB_K8": [
-    "INNOVATION 2K25.jpg"
-  ],
-  "1xlT6l4HvpjAFMk8PWBIg8pksls0WJft5": [
-    "20250409_174046.jpg"
-  ],
-  "1xuzhwf4qmMAumnx_TC-nNJQqlKqDHcj_": [
-    "CERTIFICATIONS_OF_PATICIPATE-page-1.jpg",
-    "CERTIFICATIONS_OF_PATICIPATE-page-2.jpg",
-    "CERTIFICATIONS_OF_PATICIPATE-page-3.jpg",
-    "CERTIFICATIONS_OF_PATICIPATE-page-4.jpg",
-    "CERTIFICATIONS_OF_PATICIPATE-page-5.jpg",
-    "CERTIFICATIONS_OF_PATICIPATE-page-6.jpg",
-    "CERTIFICATIONS_OF_PATICIPATE-page-7.jpg"
-  ]
+  "sources": {
+    "10OgN78w76dOFJqQAahZ11UP-zN-bm6DG": {
+      "canonical": "10OgN78w76dOFJqQAahZ11UP-zN-bm6DG",
+      "category": "photos",
+      "missing": 0,
+      "name": "IMG-20250328-WA0024.jpg",
+      "outputs": [
+        "IMG-20250328-WA0024.jpg"
+      ],
+      "sha256": "28631fba1157e6e2760ce6c334c1151b858375a504ac4519c5686aeedf825516"
+    },
+    "12hfg3PLucOKjpuUTX9KyF7dD0nO33o97": {
+      "canonical": "12hfg3PLucOKjpuUTX9KyF7dD0nO33o97",
+      "category": "photos",
+      "missing": 0,
+      "name": "285A7399.JPG",
+      "outputs": [
+        "285A7399.JPG"
+      ],
+      "sha256": "f775e8e425cf4eff5e0f35e481638917dcd4e2f2dcb954fe2cbb79502d2eb2fc"
+    },
+    "12pNBt84qFt761JqIAFMnJPg0blyogquW": {
+      "canonical": "12pNBt84qFt761JqIAFMnJPg0blyogquW",
+      "category": "photos",
+      "missing": 0,
+      "name": "20251001_153036.jpg",
+      "outputs": [
+        "20251001_153036.jpg"
+      ],
+      "sha256": "ffa5c1f5e45ee49b42d99eadd427478a624f8fd9af7f37be05487f8aa93e807b"
+    },
+    "138XfHb8ykmQ-r3ZtahWKNzRrlEcQUHzV": {
+      "canonical": "138XfHb8ykmQ-r3ZtahWKNzRrlEcQUHzV",
+      "category": "photos",
+      "missing": 0,
+      "name": "IMG_2268.JPG",
+      "outputs": [
+        "IMG_2268.JPG"
+      ],
+      "sha256": "e3f913a785556c2565f13a9002d0980520a795c1609526f245aa21bc51973495"
+    },
+    "18WSqsjWqNg2Qs2NeQaicw2i9NLBInILF": {
+      "canonical": "18WSqsjWqNg2Qs2NeQaicw2i9NLBInILF",
+      "category": "volunteering",
+      "missing": 0,
+      "name": "GREEN_SRUSHTI.pdf",
+      "outputs": [
+        "GREEN_SRUSHTI-page-1.jpg",
+        "GREEN_SRUSHTI-page-2.jpg"
+      ],
+      "sha256": "8b1128c628015999767c59e59fa55deb2d3ce8987eb760b1a74f002be8ba074b"
+    },
+    "19m2a1DdWcp8AeV8OgyyVmr6yCT5W1iu_": {
+      "canonical": "19m2a1DdWcp8AeV8OgyyVmr6yCT5W1iu_",
+      "category": "volunteering",
+      "missing": 0,
+      "name": "BLOOD_DONATION.pdf",
+      "outputs": [
+        "BLOOD_DONATION.jpg"
+      ],
+      "sha256": "8f89b01c23356cf1fd6aaba9a0c581f2f77972cd87fb2ce2563ae2b4e348e1d1"
+    },
+    "1EYw0E-hW-3DB_TYnM2NUaFtbcNZ4KMIr": {
+      "canonical": "1EYw0E-hW-3DB_TYnM2NUaFtbcNZ4KMIr",
+      "category": "photos",
+      "missing": 0,
+      "name": "20251001_153254.jpg",
+      "outputs": [
+        "20251001_153254.jpg"
+      ],
+      "sha256": "8015840673be2a802845154d2f42073710e8251aeba7f5842eeb6881e7fa4b81"
+    },
+    "1Mk6JFfVpcvXxe7ejk_f0KGAVfQwoMnXP": {
+      "canonical": "1Mk6JFfVpcvXxe7ejk_f0KGAVfQwoMnXP",
+      "category": "photos",
+      "missing": 0,
+      "name": "20251001_153910.jpg",
+      "outputs": [
+        "20251001_153910.jpg"
+      ],
+      "sha256": "ddf7390aa1c7ef1a74800e0480c74789874b600b6bebc40b9b3e04a450c70ba5"
+    },
+    "1PvAecPnnCl-ztfGmgnvC8WGAgmBSRaK-": {
+      "canonical": "1PvAecPnnCl-ztfGmgnvC8WGAgmBSRaK-",
+      "category": "photos",
+      "missing": 0,
+      "name": "VN20250413_200518.mp4",
+      "outputs": [
+        "VN20250413_200518.mp4"
+      ],
+      "sha256": "c2f265d643439f01226375feee1bd9ef046299217a65d24e38453491dd12c554"
+    },
+    "1X2pW8B7RzXjQ7UGN2c0_5LWAC2HGIVuA": {
+      "canonical": "1X2pW8B7RzXjQ7UGN2c0_5LWAC2HGIVuA",
+      "category": "photos",
+      "missing": 0,
+      "name": "20250428_200307.jpg",
+      "outputs": [
+        "20250428_200307.jpg"
+      ],
+      "sha256": "e47e1d8fe2c35ca6b85ac7b265014c234da64c7d017faa5e5c3a8b48ba547346"
+    },
+    "1Y_9CYunUMdnTkxoJBgbBl0hYX_yZcUxt": {
+      "canonical": "1Y_9CYunUMdnTkxoJBgbBl0hYX_yZcUxt",
+      "category": "volunteering",
+      "missing": 0,
+      "name": "VOLKSFEST .pdf",
+      "outputs": [
+        "VOLKSFEST .jpg"
+      ],
+      "sha256": "0cf6499f75fd2b1207d75f913f9b9755aeef6b6b02c292fb05880c54331d91f9"
+    },
+    "1_sbtR6CEWFMpApN-9597FklR0qIYj0z0": {
+      "canonical": "1_sbtR6CEWFMpApN-9597FklR0qIYj0z0",
+      "category": "volunteering",
+      "missing": 0,
+      "name": "IMPETUS 2K24.pdf",
+      "outputs": [
+        "IMPETUS 2K24.jpg"
+      ],
+      "sha256": "043dba199e888cb25e714c184fe08dff438ae4301cf3f70987bc8ddf49694ea5"
+    },
+    "1b-vHJI_FUnxzaoX8ijZD62xGgeAlyisQ": {
+      "canonical": "1b-vHJI_FUnxzaoX8ijZD62xGgeAlyisQ",
+      "category": "photos",
+      "missing": 0,
+      "name": "IMG-20260414-WA0002.jpg",
+      "outputs": [
+        "IMG-20260414-WA0002.jpg"
+      ],
+      "sha256": "534f71ff4d5451827b24e7747676cd211a2f54760b9287651bff481a50272f9b"
+    },
+    "1dwZcBrTPBHaNxOPppRemebspeq8yX04D": {
+      "canonical": "1dwZcBrTPBHaNxOPppRemebspeq8yX04D",
+      "category": "photos",
+      "missing": 0,
+      "name": "IMG_20260513_161232.jpg",
+      "outputs": [
+        "IMG_20260513_161232.jpg"
+      ],
+      "sha256": "663a2ab44b1e6d8dc68eefb2c555e2b7168738eef7f3aae59eca837ec8c4e3e0"
+    },
+    "1fkUWjjUASbA5WnV_TS4fcsUZYV4JcJX6": {
+      "canonical": "1fkUWjjUASbA5WnV_TS4fcsUZYV4JcJX6",
+      "category": "photos",
+      "missing": 0,
+      "name": "IMG_20260513_114937.jpg",
+      "outputs": [
+        "IMG_20260513_114937.jpg"
+      ],
+      "sha256": "b2b03cc3409f9e45ea667083164845100db80c29e14c7fa75a556271802799af"
+    },
+    "1ft1J0THCBXbyFA7ddCLu2y3OQ4ogfF-V": {
+      "canonical": "1ft1J0THCBXbyFA7ddCLu2y3OQ4ogfF-V",
+      "category": "photos",
+      "missing": 0,
+      "name": "20241017_124811.jpg",
+      "outputs": [
+        "20241017_124811.jpg"
+      ],
+      "sha256": "b237c6f3e0aea171071b731b937f315cbc37c54e66b49f96f57be2a5e6d92813"
+    },
+    "1h8gvZbF4VqZFg-EvsO_-gq2zHKb0Y_pN": {
+      "canonical": "1h8gvZbF4VqZFg-EvsO_-gq2zHKb0Y_pN",
+      "category": "volunteering",
+      "missing": 0,
+      "name": "PLACE_MASTER.pdf",
+      "outputs": [
+        "PLACE_MASTER.jpg"
+      ],
+      "sha256": "183d5c3acc1dcab2b5104d6dcd34ddbc37ba0180d76085fdd136d94d025eb493"
+    },
+    "1jOJBaGvbQ2SUlQTFiEYyqDI1DYh8K2UX": {
+      "canonical": "1jOJBaGvbQ2SUlQTFiEYyqDI1DYh8K2UX",
+      "category": "photos",
+      "missing": 0,
+      "name": "IMG-20250925-WA0005.jpg",
+      "outputs": [
+        "IMG-20250925-WA0005.jpg"
+      ],
+      "sha256": "0cdd52c08a0dbf8bc8a56e07858acb2b9b138a9d6c2bd1fcf68d4e06d4329982"
+    },
+    "1lMe7ADOqpgIt9dzpdRfAo7oiu2dD7KqR": {
+      "canonical": "1lMe7ADOqpgIt9dzpdRfAo7oiu2dD7KqR",
+      "category": "volunteering",
+      "missing": 0,
+      "name": "IMPETUS 2K23.pdf",
+      "outputs": [
+        "IMPETUS 2K23.jpg"
+      ],
+      "sha256": "653e07145172661590b092455b87d1e02329a266856ec896fcaaf956cf642976"
+    },
+    "1mnS0DfuzjkqjgJY8_aDZ1CUv2k7dFG40": {
+      "canonical": "1mnS0DfuzjkqjgJY8_aDZ1CUv2k7dFG40",
+      "category": "photos",
+      "missing": 0,
+      "name": "20250329_160159.jpg",
+      "outputs": [
+        "20250329_160159.jpg"
+      ],
+      "sha256": "25d0c2e4f2d832969afdb7d91920a2ac5dd26aee22a27134a6ccf04cefb7486d"
+    },
+    "1ruOt-clWtG2LGh8vmqzQccY2H3n386XU": {
+      "canonical": "1ruOt-clWtG2LGh8vmqzQccY2H3n386XU",
+      "category": "participation",
+      "missing": 0,
+      "name": "DIPEX.pdf",
+      "outputs": [
+        "DIPEX.jpg"
+      ],
+      "sha256": "d8d6102a4d3c53db35626c7c544c73ade5b8700fc4c01d588013d92d917ae645"
+    },
+    "1xGP8vNiWKR63N8Gk_VvddT0vgGSPB_K8": {
+      "canonical": "1xGP8vNiWKR63N8Gk_VvddT0vgGSPB_K8",
+      "category": "volunteering",
+      "missing": 0,
+      "name": "INNOVATION 2K25.pdf",
+      "outputs": [
+        "INNOVATION 2K25.jpg"
+      ],
+      "sha256": "12b4db82f22dacc5afd202d17cdbc28f58ee83f20cf3e3cfb41580fe7e22bb53"
+    },
+    "1xlT6l4HvpjAFMk8PWBIg8pksls0WJft5": {
+      "canonical": "1xlT6l4HvpjAFMk8PWBIg8pksls0WJft5",
+      "category": "photos",
+      "missing": 0,
+      "name": "20250409_174046.jpg",
+      "outputs": [
+        "20250409_174046.jpg"
+      ],
+      "sha256": "c3d8d74edfdf9d17f1d39ee9dfe1eaa1967891e2acc133f8ffa972e26abf4267"
+    },
+    "1xuzhwf4qmMAumnx_TC-nNJQqlKqDHcj_": {
+      "canonical": "1xuzhwf4qmMAumnx_TC-nNJQqlKqDHcj_",
+      "category": "participation",
+      "missing": 0,
+      "name": "CERTIFICATIONS_OF_PATICIPATE.pdf",
+      "outputs": [
+        "CERTIFICATIONS_OF_PATICIPATE-page-1.jpg",
+        "CERTIFICATIONS_OF_PATICIPATE-page-2.jpg",
+        "CERTIFICATIONS_OF_PATICIPATE-page-3.jpg",
+        "CERTIFICATIONS_OF_PATICIPATE-page-4.jpg",
+        "CERTIFICATIONS_OF_PATICIPATE-page-5.jpg",
+        "CERTIFICATIONS_OF_PATICIPATE-page-6.jpg",
+        "CERTIFICATIONS_OF_PATICIPATE-page-7.jpg"
+      ],
+      "sha256": "01454a9bff54a78784d9944fee8f76d8748998573ac65943bb58e7305ece1ae2"
+    }
+  },
+  "version": 2
 }
