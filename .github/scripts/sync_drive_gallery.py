@@ -1,4 +1,4 @@
-"""Mirror the three public gallery folders, with guarded deletion and content hashes."""
+"""Mirror public gallery folders and explicitly approved school certificates."""
 import argparse
 import hashlib
 import json
@@ -18,6 +18,14 @@ FOLDERS = {
     "photos": "12xU2Z4NKj_XxoQZUZyfYQpoZlhwYsSQP",
     "volunteering": "1ROdsZwDNwDLD0pcJJtfRstpkrhKSbVh8",
     "participation": "1CfNheiw-goTefQiq8pYM2R3Q6Fz0Dimz",
+}
+# Only these explicitly approved files may be imported from the certification root.
+SCHOOL_ROOT = "1mURC3fam_6uSUlm87t9bzAC2Uh6aCWR3"
+SCHOOL_IDS = {
+    "1ty2xl93-_vvAx9OTmkKgCYhb0gIKjjOP",
+    "1m-iJkwXjabS1gklpgbG-laVudIdHJjnl",
+    "1m-Znc71OCF5S_kN5JhpD7UnSoV9o2unY",
+    "11LVyDv-C2dASNYYZd_-x5_8ksY5xQ5fk",
 }
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".heic", ".heif", ".bmp", ".tiff", ".tif"}
 VIDEO_EXTS = {".mp4", ".mov", ".webm", ".m4v", ".avi", ".mkv", ".ogg", ".3gp"}
@@ -56,6 +64,16 @@ def list_sources():
             if item.id in sources:
                 raise RuntimeError("Source appears in multiple folders: " + item.id)
             sources[item.id] = {"name": name, "category": category}
+    # List the root only to locate the four approved IDs; never download other root files.
+    entries = gdown.download_folder(id=SCHOOL_ROOT, skip_download=True, quiet=True, use_cookies=False)
+    if entries is None:
+        raise RuntimeError("Cannot list approved school certificates")
+    for item in entries:
+        if item.id not in SCHOOL_IDS or item.id in sources:
+            continue
+        name = clean_name(Path(item.path).name)
+        if Path(name).suffix.lower() == ".pdf" and not name.startswith("."):
+            sources[item.id] = {"name": name, "category": "school"}
     return sources
 
 def download(key, dest):
@@ -156,7 +174,7 @@ def sync(allow_mass_delete=False):
     missing = set(old) - set(current)
     if legacy and missing:
         raise RuntimeError("Migration requires every previously tracked source to be visible; missing: " + ", ".join(sorted(missing)))
-    for category in FOLDERS:
+    for category in [*FOLDERS, 'school']:
         previous = [k for k,v in old.items() if v.get("category") == category]
         absent = [k for k in previous if k not in current]
         if previous and (len(absent) == len(previous) or len(absent) > max(3, len(previous)//2)) and not allow_mass_delete:
