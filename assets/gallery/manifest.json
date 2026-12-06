@@ -7,6 +7,16 @@
       "category": "photo"
     },
     {
+      "name": "20241023_084610.jpg",
+      "sha256": "80aff8e5609399b918a8d1bf69a9ed434359f19647af315412578de67f1c20ea",
+      "category": "photo"
+    },
+    {
+      "name": "20241209_140454.jpg",
+      "sha256": "8351fd6248fbf45ad1af8b2fcaf32f451b84a406b3195e91dcd17700e88a3ab8",
+      "category": "photo"
+    },
+    {
       "name": "20250329_160159.jpg",
       "sha256": "eea98c49d7afecb3046370652f5bc9379ee227d05e784e3e7ce59b5f9f1b1343",
       "category": "photo"
@@ -19,6 +29,26 @@
     {
       "name": "20250428_200307.jpg",
       "sha256": "89bae8da180cc8498944224e4206d71e384c2c3df7a29d20386bd20ffce24cb1",
+      "category": "photo"
+    },
+    {
+      "name": "20250709_222022.gif",
+      "sha256": "fb2c3a30174609b5b3212d1fad912ab56a54ce8d9aa6409adea981446bffda1d",
+      "category": "photo"
+    },
+    {
+      "name": "20250710_101351.mp4",
+      "sha256": "fbdd69cb8c378e69f8be4ee48248218a933952c20be46eb9ab6abfa009168c1e",
+      "category": "photo"
+    },
+    {
+      "name": "20250710_101739.mp4",
+      "sha256": "d2421d3ff9d6e6db16a26773d9daf4412a4165e45db0c980e73a46875741ba7e",
+      "category": "photo"
+    },
+    {
+      "name": "20250925_153322.jpg",
+      "sha256": "6c27cf24fedaad781ed79d71e9b53121f4b2984dabde651af87efe2c97788e8d",
       "category": "photo"
     },
     {
@@ -102,8 +132,73 @@
       "category": "certificate"
     },
     {
+      "name": "IMG-20240412-WA0007.jpg",
+      "sha256": "a72deb4aa2947beeb36f6797829f5300df83d01b945c964e3c71a58ba1a86a10",
+      "category": "photo"
+    },
+    {
+      "name": "IMG-20240905-WA0007.jpg",
+      "sha256": "90dee8a966e3166b95d29f2efa93604f786b3adb07fec834e581ad5e90e223f5",
+      "category": "photo"
+    },
+    {
+      "name": "IMG-20240905-WA0011.jpg",
+      "sha256": "bcb63820a1f3cbebcd6aa20480bddfa576c3ef0b9152368c1575a4af55cbc4d4",
+      "category": "photo"
+    },
+    {
+      "name": "IMG-20240911-WA0006.jpg",
+      "sha256": "ccad5460e682e5703fd03d027f5bff81404b0e1da3a2a660f2ac61ecf222c92a",
+      "category": "photo"
+    },
+    {
+      "name": "IMG-20240920-WA0011.jpg",
+      "sha256": "6c15d689da0dc0bc897824106fed989fd35ac013cf5fa1fad20945934b279d8d",
+      "category": "photo"
+    },
+    {
+      "name": "IMG-20240925-WA0029.jpg",
+      "sha256": "75e5fe55e77ba92f635a2ba6d9f9c1e028cddd63d7b5fffc140ae5c4f4ee2d4c",
+      "category": "photo"
+    },
+    {
       "name": "IMG-20250328-WA0024.jpg",
       "sha256": "c43baa330c606d15978908501251b3bbcba559894d038bd8d0f8441d4bff7888",
+      "category": "photo"
+    },
+    {
+      "name": "IMG-20250409-WA0028.jpg",
+      "sha256": "0c6f2cc57fddec647cb6f6bee29ccaa45b849caf0dcc1b08661fe4ac9a8da83f",
+      "category": "photo"
+    },
+    {
+      "name": "IMG-20250409-WA0037.jpg",
+      "sha256": "4a468cb8eaf485f1b7c879041549c75d4617b493972de37c5e79577ede1ee593",
+      "category": "photo"
+    },
+    {
+      "name": "IMG-20250409-WA0039.jpg",
+      "sha256": "53217292a281660f8a8a7cab6877f84f93ded4bc9ec5ad2e73949dabdafc9325",
+      "category": "photo"
+    },
+    {
+      "name": "IMG-20250814-WA0014.jpg",
+      "sha256": "6ed71af3f56d445bb0e5f6bdc0d1455e7e088e4baf32394f8c9d967d7f108a22",
+      "category": "photo"
+    },
+    {
+      "name": "IMG-20250904-WA0034.jpg",
+      "sha256": "ff2de8ff1a225fb159bf10ba51d9ba1494173a3351cb2dcb45f0bde1e9431cf2",
+      "category": "photo"
+    },
+    {
+      "name": "IMG-20250904-WA0037.jpg",
+      "sha256": "d8688662b01119a3b68d12a12aa91514e81a94c4891ef48059e0d18864332441",
+      "category": "photo"
+    },
+    {
+      "name": "IMG-20250904-WA0042.jpg",
+      "sha256": "4efdbe4ba6d82c9b3a428602c6b1647aaa714c08260b280772cdd6a3efb55baa",
       "category": "photo"
     },
     {
@@ -119,6 +214,11 @@
     {
       "name": "IMG-20260414-WA0002.jpg",
       "sha256": "888e112c1c1d6f457aed2f8f9c4fee42e8e0d8d3ad8f5a570fa708be9438f10f",
+      "category": "photo"
+    },
+    {
+      "name": "IMG_1272.jpg",
+      "sha256": "c67493c2b6982b741059867ad08039cec79f23457dd7bf88372a0ec47511de4c",
       "category": "photo"
     },
     {
@@ -157,6 +257,11 @@
       "category": "certificate"
     },
     {
+      "name": "Pragati Automation.jpg",
+      "sha256": "8ccb9c10a5ab55b9687a7afad05de7c92b586e817a25e50a0b02ec6546f3b553",
+      "category": "photo"
+    },
+    {
       "name": "Pudhari.jpg",
       "sha256": "d7e0e373a1a9a797d63f04b1a775ce3e0709b7e64525545898a27cbf831f996b",
       "category": "certificate"
@@ -170,6 +275,11 @@
       "name": "Sanskrit_2018.jpg",
       "sha256": "7998516c0acc195845196bde8f743bbf797a31c1df65dabe019b5beb801cbe12",
       "category": "certificate"
+    },
+    {
+      "name": "Sound Casting (2).jpg",
+      "sha256": "18d0b19e4f04e063d43888125ce1603f92a4958ec9c0c9ea71e70b1cd547ff88",
+      "category": "photo"
     },
     {
       "name": "VN20250413_200518.mp4",
@@ -195,8 +305,17 @@
     "12pNBt84qFt761JqIAFMnJPg0blyogquW": [
       "20251001_153036.jpg"
     ],
+    "130c3gc0MnrGaQsrZxnMgFnyk8l-TW6BQ": [
+      "IMG-20250904-WA0037.jpg"
+    ],
     "138XfHb8ykmQ-r3ZtahWKNzRrlEcQUHzV": [
       "IMG_2268.JPG"
+    ],
+    "16CLg2GPxvx6j_x_8e2ZBYkvdv5F_fUX_": [
+      "IMG-20240911-WA0006.jpg"
+    ],
+    "17X0s2vAW9JhT72K7u9TGOjFnKr8t-vUE": [
+      "20241209_140454.jpg"
     ],
     "18WSqsjWqNg2Qs2NeQaicw2i9NLBInILF": [
       "GREEN_SRUSHTI-page-1.jpg",
@@ -205,8 +324,29 @@
     "19m2a1DdWcp8AeV8OgyyVmr6yCT5W1iu_": [
       "BLOOD_DONATION.jpg"
     ],
+    "1AQKqZzrhJcly-Qu4_MVtKVJX4iXdcZbY": [
+      "Sound Casting (2).jpg"
+    ],
+    "1Bb0tIvtW-KFmIKOSy7EfGF2yYlwCBn9h": [
+      "IMG-20240905-WA0007.jpg"
+    ],
+    "1C2jkrGrtvbq9UTD3QeiKVB1rSwR2uDax": [
+      "IMG-20240925-WA0029.jpg"
+    ],
+    "1CHGKgl5mMd_1S15lyBN4sPD7Q5rw4nKt": [
+      "IMG_1272.jpg"
+    ],
     "1EYw0E-hW-3DB_TYnM2NUaFtbcNZ4KMIr": [
       "20251001_153254.jpg"
+    ],
+    "1Fa4FW2vqSoivD91RZoyCUXmrU2iMx2YL": [
+      "IMG-20250904-WA0034.jpg"
+    ],
+    "1FxtAf2d_bOggpx36HNVDJVnf-_DApKS4": [
+      "IMG-20250904-WA0042.jpg"
+    ],
+    "1L9UFco-hrNJwE9OXRL5ai_JP9XPb1jTs": [
+      "IMG-20250814-WA0014.jpg"
     ],
     "1Mk6JFfVpcvXxe7ejk_f0KGAVfQwoMnXP": [
       "20251001_153910.jpg"
@@ -214,8 +354,20 @@
     "1PvAecPnnCl-ztfGmgnvC8WGAgmBSRaK-": [
       "VN20250413_200518.mp4"
     ],
+    "1Q0dTyTQP9DaD36L5RusX2Op4llEw1dDn": [
+      "IMG-20250409-WA0037.jpg"
+    ],
+    "1QRvUvciR-VLM83vDV_7uXAYtP0XRNzT0": [
+      "20250710_101739.mp4"
+    ],
     "1Qlh9ZuXhaAV4F3pBtA_bQKs3XklJBn_w": [
       "IMG-20251014-WA0006.jpg"
+    ],
+    "1SVwlG5rRJ9Rx468EqAO1tmh-wbYNi8vN": [
+      "IMG-20240905-WA0011.jpg"
+    ],
+    "1VTPmzTsHK6fenbaQvszTcJxk2fI_wRcw": [
+      "20250709_222022.gif"
     ],
     "1X2pW8B7RzXjQ7UGN2c0_5LWAC2HGIVuA": [
       "20250428_200307.jpg"
@@ -229,8 +381,14 @@
     "1b-vHJI_FUnxzaoX8ijZD62xGgeAlyisQ": [
       "IMG-20260414-WA0002.jpg"
     ],
+    "1br7b88dXjExm2zbScy7eKgHlJ40und_n": [
+      "IMG-20250409-WA0039.jpg"
+    ],
     "1dwZcBrTPBHaNxOPppRemebspeq8yX04D": [
       "IMG_20260513_161232.jpg"
+    ],
+    "1eeMxyc9_3_3QbiLt1Z2FjM-yODyl8l5j": [
+      "IMG-20240920-WA0011.jpg"
     ],
     "1fkUWjjUASbA5WnV_TS4fcsUZYV4JcJX6": [
       "IMG_20260513_114937.jpg"
@@ -244,6 +402,9 @@
     "1jOJBaGvbQ2SUlQTFiEYyqDI1DYh8K2UX": [
       "IMG-20250925-WA0005.jpg"
     ],
+    "1jVkdZ3nqYA58lfNhOPkUnsyay8HYI_Fq": [
+      "20250925_153322.jpg"
+    ],
     "1lMe7ADOqpgIt9dzpdRfAo7oiu2dD7KqR": [
       "IMPETUS 2K23.jpg"
     ],
@@ -256,11 +417,23 @@
     "1mnS0DfuzjkqjgJY8_aDZ1CUv2k7dFG40": [
       "20250329_160159.jpg"
     ],
+    "1quHr1BD11ozAdWGItM_jt_tuXiqQMn_i": [
+      "20241023_084610.jpg"
+    ],
+    "1rJTn28yxoEqvFyGOxKxuNAPTYTB-h3PH": [
+      "IMG-20250409-WA0028.jpg"
+    ],
     "1ruOt-clWtG2LGh8vmqzQccY2H3n386XU": [
       "DIPEX.jpg"
     ],
+    "1tm_MV2b3FkfvSbqy6fyPgew38cV1D1se": [
+      "20250710_101351.mp4"
+    ],
     "1ty2xl93-_vvAx9OTmkKgCYhb0gIKjjOP": [
       "chate.jpg"
+    ],
+    "1uD0slakbZHRQuG7nLY9Q-GLtvr0Vr4D_": [
+      "Pragati Automation.jpg"
     ],
     "1xGP8vNiWKR63N8Gk_VvddT0vgGSPB_K8": [
       "INNOVATION 2K25.jpg"
@@ -276,6 +449,9 @@
       "CERTIFICATIONS_OF_PATICIPATE-page-5.jpg",
       "CERTIFICATIONS_OF_PATICIPATE-page-6.jpg",
       "CERTIFICATIONS_OF_PATICIPATE-page-7.jpg"
+    ],
+    "1zXes5iAJ7wD-keBqOYBZVUknwASnNxH8": [
+      "IMG-20240412-WA0007.jpg"
     ]
   }
 }
