@@ -1449,6 +1449,16 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
     .image-zoom-hint{font-size:.72rem;margin:.15rem 0 0}
     @media(max-width:600px){.modal-body{padding:.5rem}.modal-media-stage:has(.modal-page-nav:not([hidden])){padding-inline:44px}.modal-side-arrow{width:40px;height:44px}.modal-side-arrow svg{width:22px;height:22px}}
     @media(max-height:500px){.modal-media-stage .image-viewer{height:clamp(80px,calc(94vh - 120px),680px);height:clamp(80px,calc(94dvh - 120px),680px);min-height:80px}.image-zoom-hint{display:none}.modal-header{padding:.5rem .8rem}}
+      .experience-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;max-width:1040px;margin:0 auto}
+    .experience-card{display:flex;flex-direction:column;gap:.6rem;background:var(--bg-surface);border:1px solid var(--border-color);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:1.5rem;min-width:0}
+    .experience-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;font-size:.82rem;color:var(--text-muted)}
+    .experience-card h3{font-family:var(--font-display);font-size:1.25rem;line-height:1.35;color:var(--text-main);margin-top:.2rem}
+    .experience-company{font-weight:600;color:var(--primary);line-height:1.45}
+    .experience-location{font-size:.85rem;color:var(--text-muted)}
+    .experience-card ul{padding-left:1.2rem;margin:.4rem 0 .7rem;display:grid;gap:.45rem;color:var(--text-muted);font-size:.9rem;line-height:1.6;flex:1}
+    .experience-card .project-tags{margin-top:auto}
+    @media(max-width:768px){.experience-grid{grid-template-columns:1fr}.experience-card{padding:1.1rem}}
+    @media(min-width:861px) and (max-width:1200px){.nav-link{padding:.4rem .48rem;font-size:.78rem}.nav-links{gap:.12rem}.nav-cta{padding:.45rem .65rem!important}}
   </style>
 </head>
 <body>
@@ -1474,6 +1484,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
 
       <ul class="nav-links" id="navLinks">
         <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
         <li><a href="#education" class="nav-link">Education</a></li>
         <li><a href="#projects" class="nav-link">Projects</a></li>
         <li><a href="#skills" class="nav-link">Skills</a></li>
@@ -1518,7 +1529,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
         <div class="hero-text-col">
           <div class="status-pill">
             <span class="status-dot"></span>
-            <span>Available for Robotics &amp; Automation Opportunities</span>
+            <span>Robotics Engineer at Girnar Precision Technologies Limited</span>
           </div>
           
           <h1 class="hero-title">
@@ -1526,7 +1537,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
           </h1>
 
           <p class="hero-subtitle">
-            Hi, I’m <strong>Shreyas Patil</strong> — <strong>Aspiring Automation &amp; Robotics Engineer</strong> with hands-on experience in industrial robot programming, <strong>Fanuc RoboGuide</strong> simulation, and <strong>Industry 4.0</strong> workflows. Proven expertise in developing machine learning vision systems, bionic prototyping, and PLC integration. Multiple national-level competition winner adept at optimizing robotic workflows and smart manufacturing solutions.
+            Hi, I’m <strong>Shreyas Patil</strong> — a <strong>Robotics Engineer</strong> and B.Tech graduate in Automation &amp; Robotics (CGPA: 8.16/10). My experience spans industrial robot simulation, electromechanical prototyping, embedded control, CNN-based machine vision, and PLC/SCADA. I am interested in reliable automation, mathematical modelling, and intelligent robotic systems.
           </p>
 
           <div class="hero-actions">
@@ -1580,20 +1591,56 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
           <div class="metric-label">B.Tech CGPA</div>
         </div>
         <div class="metric-item">
-          <div class="metric-number" data-target="8" data-suffix="+">8+</div>
-          <div class="metric-label">Robotics Projects</div>
+          <div class="metric-number" data-target="8">8</div>
+          <div class="metric-label">Featured Projects</div>
         </div>
         <div class="metric-item">
-          <div class="metric-number" data-target="8" data-suffix="+">8+</div>
-          <div class="metric-label">National Awards</div>
+          <div class="metric-number" data-target="6">6</div>
+          <div class="metric-label">Competition Awards</div>
         </div>
         <div class="metric-item">
-          <div class="metric-number" data-target="10" data-suffix="+">10+</div>
-          <div class="metric-label">Certifications</div>
+          <div class="metric-number" data-target="8">8</div>
+          <div class="metric-label">Certification Highlights</div>
         </div>
       </div>
     </div>
   </div>
+
+  <!-- Professional Experience -->
+  <section class="section" id="experience">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Industry Experience</span>
+        <h2 class="section-title">Professional Experience</h2>
+        <p class="section-desc">Engineering experience in industrial robot simulation, electromechanical development, and system validation.</p>
+      </div>
+      <div class="experience-grid">
+        <article class="experience-card">
+          <div class="experience-meta"><span class="tag">Current Role</span><span>27 Oct 2026 — Present</span></div>
+          <h3>Robotics Engineer</h3>
+          <p class="experience-company">Girnar Precision Technologies Limited</p>
+          <p class="experience-location">Belagavi, India</p>
+          <ul>
+            <li>Contribute to electromechanical system development and prototype integration with the R&amp;D engineering team.</li>
+            <li>Support engineering testing, system validation and technical documentation.</li>
+          </ul>
+          <div class="project-tags"><span class="tag">Robotics R&amp;D</span><span class="tag">Electromechanical Systems</span><span class="tag">System Validation</span></div>
+        </article>
+        <article class="experience-card">
+          <div class="experience-meta"><span class="tag">Internship</span><span>Jan — Jun 2026</span></div>
+          <h3>Process Simulation Intern</h3>
+          <p class="experience-company">Affordable Robotics and Automation Ltd. (ARAPL)</p>
+          <p class="experience-location">Pune, India</p>
+          <ul>
+            <li>Developed industrial process simulations and robotic welding workflows for automotive manufacturing.</li>
+            <li>Performed robot reachability analysis, path planning, collision checks and cycle-time calculations.</li>
+            <li>Used Siemens Tecnomatix Process Simulate, CATIA, SolidWorks and AutoCAD for process and cell planning.</li>
+          </ul>
+          <div class="project-tags"><span class="tag">Process Simulate</span><span class="tag">Robot Simulation</span><span class="tag">Industrial Automation</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <!-- Dedicated Education Section -->
   <section class="section" id="education">
@@ -1629,10 +1676,10 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
                   <div>
                     <div class="timeline-year">2022 — 2026</div>
                     <div class="timeline-heading">B.Tech in Automation &amp; Robotics Engineering</div>
-                    <div class="timeline-place">Sharad Institute of Technology &amp; College of Engineering, Yadrav</div>
+                    <div class="timeline-place">Sharad Institute of Technology College of Engineering, Yadrav</div>
                     <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.6rem;">
                       <span class="timeline-score" style="background: #e0e7ff; color: var(--primary);">CGPA: 8.16 / 10.0</span>
-                      <span class="timeline-score">Final Year Engineering</span>
+                      <span class="timeline-score">Graduated July 2026</span>
                     </div>
                   </div>
                 </div>
@@ -2089,7 +2136,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
       <div class="section-header">
         <span class="section-tag">Recognition</span>
         <h2 class="section-title">Honors &amp; Competition Wins</h2>
-        <p class="section-desc">National-level hackathons and engineering design challenges.</p>
+        <p class="section-desc">National-level engineering competitions and German Club recognition.</p>
       </div>
 
       <div class="achieve-grid">
@@ -2349,7 +2396,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
               <span class="tag">Digital Factory</span>
             </div>
             <div class="achieve-content">
-              <h4>Siemens TecnoMatix Plant Simulation</h4>
+              <h4>Siemens Tecnomatix Plant Simulation</h4>
               <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.1rem; flex-grow: 1;">Digital Factory &amp; Throughput Optimization</p>
               <div class="project-footer">
                 <span style="font-size: 0.82rem; font-weight: 600; color: var(--primary);">Verified Certificate</span>
@@ -2425,7 +2472,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
         <span class="section-tag">Let's Collaborate</span>
         <h2 class="contact-heading">Ready to Build the Future of Robotics?</h2>
         <p class="section-desc" style="max-width: 550px; margin: 0 auto;">
-          Whether you’re looking to discuss robotics simulations, automation firmware, or entry-level opportunities, my inbox is open!
+          I welcome conversations about robotics, industrial automation, control systems, engineering research, and professional collaboration.
         </p>
 
         <div class="contact-details-row">
@@ -2446,7 +2493,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
         </div>
 
         <div style="font-size: 0.88rem; color: var(--text-muted);">
-          📍 Based in Maharashtra, India • Fluent in English, Marathi, Hindi, Kannada, German (Basic)
+          📍 Working in Belagavi, India • English, Marathi, Hindi, Kannada and basic German
         </div>
       </div>
     </div>
