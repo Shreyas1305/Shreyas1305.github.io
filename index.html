@@ -1489,7 +1489,16 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
     @media(max-width:768px){.experience-grid{grid-template-columns:1fr}.experience-card{padding:1.1rem}}
     @media(min-width:861px) and (max-width:1200px){.nav-link{padding:.4rem .48rem;font-size:.78rem}.nav-links{gap:.12rem}.nav-cta{padding:.45rem .65rem!important}}
   .capstone-details{padding-left:1.15rem;margin:.35rem 0 1rem;display:grid;gap:.35rem;font-size:.85rem;line-height:1.55;color:var(--text-muted)}
-</style>
+ 
+    .capstone-read{align-self:flex-start;margin:0 0 1rem}
+    #capstoneDialog{width:min(940px,94vw);max-height:90dvh;padding:0;border:1px solid var(--border-color);border-radius:var(--radius-lg);background:var(--bg-surface);color:var(--text-main);margin:auto;box-shadow:var(--shadow-card);overflow:auto}
+    #capstoneDialog::backdrop{background:rgba(15,23,42,.75);backdrop-filter:blur(8px)}
+    .capstone-dialog-grid{display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 1.25fr);gap:1.5rem;padding:1.5rem;align-items:start}
+    .capstone-dialog-image{display:block;width:100%;max-height:50vh;object-fit:contain;border-radius:var(--radius-md)}
+    .capstone-dialog-name{font-family:var(--font-display);font-size:1.2rem;line-height:1.4;margin-top:1rem}
+    .capstone-dialog-info .capstone-details{font-size:.95rem;gap:.65rem}
+    @media(max-width:650px){.capstone-dialog-grid{grid-template-columns:1fr;gap:1rem;padding:1rem}.capstone-dialog-image{max-height:32vh}}
+  </style>
 </head>
 <body>
 
@@ -1819,13 +1828,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
             <p class="project-desc">
               Capstone project (Feb 2025 – Mar 2026): developed an automated microscopic inspection rig for cutting tool wear classification to support predictive maintenance.
             </p>
-            <ul class="capstone-details">
-              <li>3D-printed chassis and three-axis CNC positioning stage with ESP32-controlled stepper motors.</li>
-              <li>Microscopic inspection of 8–22 mm tools using up to 1000× zoom.</li>
-              <li>CNN classification achieved approximately 85% detection accuracy on sponsor-provided tool images.</li>
-              <li>Performance was limited by lighting conditions and camera angle.</li>
-              <li>First place, national-level project competition, Impetus 2025.</li>
-            </ul>
+            <button type="button" class="filter-btn capstone-read" id="capstoneReadMore">Read more →</button>
             <div class="project-footer">
               <a href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Automated_Cutting_Tool_Wear_Inspection_System" target="_blank" class="project-link">
                 View Repository →
@@ -2546,6 +2549,27 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
     </div>
   </footer>
 
+  <dialog id="capstoneDialog" aria-labelledby="capstoneDialogTitle">
+    <div class="modal-header"><h4 id="capstoneDialogTitle">Project details</h4><button type="button" class="modal-close" id="capstoneClose" aria-label="Close project details">✕</button></div>
+    <div class="capstone-dialog-grid">
+      <div><img class="capstone-dialog-image" src="assets/projects/tool-wear.jpg" alt="Cutting tool wear inspection system"><h3 class="capstone-dialog-name">Automated Cutting Tool Wear Inspection System</h3><p class="project-desc">Capstone · Feb 2025 – Mar 2026</p></div>
+      <div class="capstone-dialog-info"><h3>Technical overview</h3><p class="project-desc">Automated microscopic inspection for cutting tool wear classification and predictive maintenance.</p><ul class="capstone-details">
+              <li>3D-printed chassis and three-axis CNC positioning stage with ESP32-controlled stepper motors.</li>
+              <li>Microscopic inspection of 8–22 mm tools using up to 1000× zoom.</li>
+              <li>CNN classification achieved approximately 85% detection accuracy on sponsor-provided tool images.</li>
+              <li>Performance was limited by lighting conditions and camera angle.</li>
+              <li>First place, national-level project competition, Impetus 2025.</li>
+            </ul><a class="project-link" href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Automated_Cutting_Tool_Wear_Inspection_System" target="_blank" rel="noopener noreferrer">View Repository →</a></div>
+    </div>
+  </dialog>
+  <script>
+    (()=>{const dialog=document.getElementById('capstoneDialog'),trigger=document.getElementById('capstoneReadMore'),close=document.getElementById('capstoneClose');let overflow='';
+    trigger.addEventListener('click',()=>{if(dialog.open)return;overflow=document.body.style.overflow;dialog.showModal();document.body.style.overflow='hidden';close.focus();});
+    close.addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
+    dialog.addEventListener('close',()=>{document.body.style.overflow=overflow;trigger.focus({preventScroll:true});});
+    })();
+  </script>
   <!-- Modal for Image / Certificate Previews -->
   <div class="modal-overlay" id="imageModal" onclick="closeImageModal(event)">
     <div class="modal-content" onclick="event.stopPropagation()">
