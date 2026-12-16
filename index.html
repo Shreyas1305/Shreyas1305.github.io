@@ -1488,7 +1488,8 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
     .experience-card .project-tags{margin-top:auto}
     @media(max-width:768px){.experience-grid{grid-template-columns:1fr}.experience-card{padding:1.1rem}}
     @media(min-width:861px) and (max-width:1200px){.nav-link{padding:.4rem .48rem;font-size:.78rem}.nav-links{gap:.12rem}.nav-cta{padding:.45rem .65rem!important}}
-  </style>
+  .capstone-details{padding-left:1.15rem;margin:.35rem 0 1rem;display:grid;gap:.35rem;font-size:.85rem;line-height:1.55;color:var(--text-muted)}
+</style>
 </head>
 <body>
 
@@ -1645,24 +1646,26 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
       </div>
       <div class="experience-grid">
         <article class="experience-card">
-          <div class="experience-meta"><span class="tag">Current Role</span><span>27 Oct 2026 — Present</span></div>
+          <div class="experience-meta"><span class="tag">Current Role</span><span>1 Jul 2026 — Present</span></div>
           <h3>Robotics Engineer</h3>
           <p class="experience-company">Girnar Precision Technologies Limited</p>
           <p class="experience-location">Belagavi, India</p>
           <ul>
-            <li>Contribute to electromechanical system development and prototype integration with the R&amp;D engineering team.</li>
-            <li>Support engineering testing, system validation and technical documentation.</li>
+            <li>Contribute to electromechanical positioning system development, subsystem design, hardware selection and prototype assembly.</li>
+            <li>Develop and validate motor-control pipelines for precision azimuth and elevation positioning.</li>
+            <li>Perform hardware-in-the-loop (HIL) testing, system validation and technical documentation.</li>
           </ul>
           <div class="project-tags"><span class="tag">Robotics R&amp;D</span><span class="tag">Electromechanical Systems</span><span class="tag">System Validation</span></div>
         </article>
         <article class="experience-card">
           <div class="experience-meta"><span class="tag">Internship</span><span>Jan — Jun 2026</span></div>
-          <h3>Process Simulation Intern</h3>
+          <h3>Process Engineer (Internship)</h3>
           <p class="experience-company">Affordable Robotics and Automation Ltd. (ARAPL)</p>
           <p class="experience-location">Pune, India</p>
           <ul>
-            <li>Developed industrial process simulations and robotic welding workflows for automotive manufacturing.</li>
-            <li>Performed robot reachability analysis, path planning, collision checks and cycle-time calculations.</li>
+            <li>Developed and validated robotic welding workflows and industrial process simulations for Mahindra &amp; Mahindra and Lear Corporation projects.</li>
+            <li>Programmed and simulated FANUC, Panasonic and Delta robots; performed reachability analysis, path planning, collision checks and cycle-time optimisation.</li>
+            <li>Identified weld spatter as a cause of downtime and weaker welds, and incorporated automatic torch-cleaning cycles into simulation schedules.</li>
             <li>Used Siemens Tecnomatix Process Simulate, CATIA, SolidWorks and AutoCAD for process and cell planning.</li>
           </ul>
           <div class="project-tags"><span class="tag">Process Simulate</span><span class="tag">Robot Simulation</span><span class="tag">Industrial Automation</span></div>
@@ -1802,7 +1805,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
               <div class="art-badge-icon">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
               </div>
-              <span class="art-title">CNN Vision &amp; CNC Plotter</span>
+              <span class="art-title">CNN Vision &amp; Three-Axis Stage</span>
             </div>
           </div>
           <div class="project-body">
@@ -1810,12 +1813,19 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
               <span class="tag tag-featured">Machine Learning</span>
               <span class="tag">CNN</span>
               <span class="tag">3D Printing</span>
-              <span class="tag">CNC Plotter</span>
+              <span class="tag">ESP32 / CNC Stage</span>
             </div>
             <h3 class="project-name">Automated Cutting Tool Wear Inspection System</h3>
             <p class="project-desc">
-              Constructed an automated microscopic classification rig using a 3D-printed chassis, CNC plotter, and CNN vision models for real-time industrial tool wear inspection.
+              Developed an automated microscopic inspection rig for cutting tool wear classification.
             </p>
+            <ul class="capstone-details">
+              <li>3D-printed chassis and three-axis CNC positioning stage with ESP32-controlled stepper motors.</li>
+              <li>Microscopic inspection of 8–22 mm tools using up to 1000× zoom.</li>
+              <li>CNN classification achieved approximately 85% detection accuracy on sponsor-provided tool images.</li>
+              <li>Performance was limited by lighting conditions and camera angle.</li>
+              <li>First place, national-level project competition, Impetus 2025.</li>
+            </ul>
             <div class="project-footer">
               <a href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Automated_Cutting_Tool_Wear_Inspection_System" target="_blank" class="project-link">
                 View Repository →
@@ -2378,8 +2388,8 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
               <h4>CAD for Mechanical Design Associate Prep</h4>
               <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.1rem; flex-grow: 1;">Autodesk Certified Curriculum</p>
               <div class="project-footer">
-                <span style="font-size: 0.82rem; font-weight: 600; color: var(--primary);">Verified Certificate</span>
-                <button type="button" class="filter-btn" style="padding:0.3rem 0.8rem;font-size:0.75rem;" disabled title="Certificate image not available yet">Preview unavailable</button>
+                <span style="font-size: 0.82rem; font-weight: 600; color: var(--primary);">Course / preparation</span>
+                
               </div>
             </div>
           </div>
@@ -2428,8 +2438,8 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
               <h4>Siemens Tecnomatix Plant Simulation</h4>
               <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.1rem; flex-grow: 1;">Digital Factory &amp; Throughput Optimization</p>
               <div class="project-footer">
-                <span style="font-size: 0.82rem; font-weight: 600; color: var(--primary);">Verified Certificate</span>
-                <button type="button" class="filter-btn" style="padding:0.3rem 0.8rem;font-size:0.75rem;" disabled title="Certificate image not available yet">Preview unavailable</button>
+                <span style="font-size: 0.82rem; font-weight: 600; color: var(--primary);">Training certificate</span>
+                
               </div>
             </div>
           </div>
