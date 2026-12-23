@@ -349,17 +349,17 @@
         top: calc(100% + .75rem);
         left: auto;
         right: 0;
-        width: min(320px, calc(100vw - 3rem));
-        max-height: min(70vh, 560px);
-        overflow-y: auto;
+        width: min(250px, calc(100vw - 2rem));
+        max-height: none;
+        overflow: visible;
         box-sizing: border-box;
         background: var(--bg-surface);
-        padding: 1rem;
-        border-radius: 1.25rem;
+        padding: .6rem;
+        border-radius: 1rem;
         flex-direction: column;
         align-items: stretch;
         justify-content: flex-start;
-        gap: .25rem;
+        gap: .1rem;
         white-space: normal;
         box-shadow: 0 20px 40px rgba(0,0,0,0.14);
         border: 1px solid var(--border-color);
@@ -371,9 +371,11 @@
         width: 100%;
         box-sizing: border-box;
         text-align: left;
-        padding: .75rem 1rem;
+        padding: .55rem .75rem;
+        font-size: .9rem;
+        line-height: 1.25;
       }
-      .nav-links .nav-cta { text-align: center; margin-top: .35rem; }
+      .nav-links .nav-cta { text-align: center; margin-top: .25rem; padding: .6rem .75rem !important; }
       .mobile-toggle { display: block; }
     }
 
