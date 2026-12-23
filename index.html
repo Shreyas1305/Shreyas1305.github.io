@@ -208,6 +208,7 @@
     }
 
     .nav-container {
+      position: relative;
       width: 100%;
       max-width: 1600px;
       margin: 0 auto;
@@ -344,24 +345,36 @@
 
     @media (max-width: 1450px) {
       .nav-links {
-        position: fixed;
-        top: 5rem;
-        left: 1.5rem;
-        right: 1.5rem;
+        position: absolute;
+        top: calc(100% + .75rem);
+        left: auto;
+        right: 0;
+        width: min(320px, calc(100vw - 3rem));
+        max-height: min(70vh, 560px);
+        overflow-y: auto;
+        box-sizing: border-box;
         background: var(--bg-surface);
-        padding: 1.5rem;
-        border-radius: var(--radius-lg);
+        padding: 1rem;
+        border-radius: 1.25rem;
         flex-direction: column;
-        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        align-items: stretch;
+        justify-content: flex-start;
+        gap: .25rem;
+        white-space: normal;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.14);
         border: 1px solid var(--border-color);
         display: none;
       }
-      .nav-links.show {
-        display: flex;
-      }
-      .mobile-toggle {
+      .nav-links.show { display: flex; }
+      .nav-links .nav-link {
         display: block;
+        width: 100%;
+        box-sizing: border-box;
+        text-align: left;
+        padding: .75rem 1rem;
       }
+      .nav-links .nav-cta { text-align: center; margin-top: .35rem; }
+      .mobile-toggle { display: block; }
     }
 
     /* Keep the full navigation from colliding with the brand or theme controls.
