@@ -330,7 +330,7 @@
       cursor: pointer;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 1100px) {
       .nav-links {
         position: fixed;
         top: 5rem;
@@ -350,6 +350,14 @@
       .mobile-toggle {
         display: block;
       }
+    }
+
+    /* Keep the full navigation from colliding with the brand or theme controls.
+       At tablet/laptop widths, use the same accessible collapsible menu as mobile. */
+    @media (min-width: 861px) and (max-width: 1100px) {
+      .nav-container { padding-inline: 1.1rem; }
+      .brand { flex-shrink: 0; }
+      .nav-links { gap: .35rem; }
     }
 
     /* ==========================================================================
@@ -1487,7 +1495,6 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
     .experience-card ul{padding-left:1.2rem;margin:.4rem 0 .7rem;display:grid;gap:.45rem;color:var(--text-muted);font-size:.9rem;line-height:1.6;flex:1}
     .experience-card .project-tags{margin-top:auto}
     @media(max-width:768px){.experience-grid{grid-template-columns:1fr}.experience-card{padding:1.1rem}}
-    @media(min-width:861px) and (max-width:1200px){.nav-link{padding:.4rem .48rem;font-size:.78rem}.nav-links{gap:.12rem}.nav-cta{padding:.45rem .65rem!important}}
   .capstone-details{padding-left:1.15rem;margin:.35rem 0 1rem;display:grid;gap:.35rem;font-size:.85rem;line-height:1.55;color:var(--text-muted)}
  
     .capstone-read{align-self:flex-start;margin:0 0 1rem}
