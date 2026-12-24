@@ -22,7 +22,8 @@
   --radius-sm:0px;--radius-md:0px;--radius-lg:0px;--radius-xl:0px;--radius-full:0px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:62px;font-size:16px}
+html{scroll-behavior:smooth;scroll-padding-top:62px;font-size:16px;scrollbar-color:#111 #d5d5d5;scrollbar-width:thin}
+::-webkit-scrollbar{width:12px;height:12px}::-webkit-scrollbar-track{background:#dedede;border-left:1px solid #111}::-webkit-scrollbar-thumb{background:#111;border:2px solid #dedede}
 body{margin:0;background:#fff;color:#111;font-family:var(--font-body);font-weight:600;line-height:1.55;overflow-x:hidden;cursor:none}
 body::selection{background:#111;color:#fff}
 a,button{color:inherit}
@@ -75,7 +76,12 @@ img{max-width:100%;display:block}
 .profile-img-container{aspect-ratio:4/5;overflow:hidden;border:2px solid #111;background:#eee}
 .profile-img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:grayscale(100%);transition:filter .4s,transform .5s}
 .hero-card:hover .profile-img{filter:grayscale(0);transform:scale(1.035)}
-.metrics-bar{background:#dedede;border-bottom:3px solid #111;padding:18px 0}
+.quick-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative;z-index:3;margin-top:-1px;border:3px solid #111;background:#c9c9c9;box-shadow:7px 7px 0 #111}
+.quick-links a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 17px;border-right:2px solid #111;font-size:14px;font-weight:1000;transition:background .18s,color .18s}
+.quick-links a:last-child{border-right:0}
+.quick-links a span{font-size:19px;line-height:1}
+.quick-links a:hover{background:#111;color:#fff}
+.metrics-bar{background:#dedede;border-bottom:3px solid #111;padding:18px 0;margin-top:22px}
 .metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
 .metric-item{text-align:center;padding:5px 14px;border-right:2px solid #111}
 .metric-item:last-child{border:0}
@@ -213,6 +219,7 @@ body[data-theme="dark"]{background:#fff;color:#111}
  .hero-card-wrap{justify-content:flex-start}
  .hero-card{width:220px}
  .social-strip{flex-wrap:wrap}
+ .quick-links{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}.quick-links a:nth-child(2){border-right:0}.quick-links a:nth-child(-n+2){border-bottom:2px solid #111}
  .metrics-grid{grid-template-columns:repeat(2,1fr);row-gap:10px}
  .metric-item:nth-child(2){border-right:0}
  .metric-item:nth-child(3),.metric-item:nth-child(4){border-top:1px solid #111;padding-top:12px}
@@ -350,6 +357,14 @@ body[data-theme="dark"]{background:#fff;color:#111}
       </div>
     </div>
   </section>
+
+
+<nav class="quick-links container" aria-label="Quick links">
+  <a href="#experience">Experience <span aria-hidden="true">↗</span></a>
+  <a href="#projects">Projects <span aria-hidden="true">↗</span></a>
+  <a href="#education">Education <span aria-hidden="true">↗</span></a>
+  <a href="#contact">Contact <span aria-hidden="true">↗</span></a>
+</nav>
 
   <!-- Metrics / Stats Overview (Animated Numbers on Scroll) -->
   <div class="metrics-bar">
