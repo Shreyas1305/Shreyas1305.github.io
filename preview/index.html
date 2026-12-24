@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
-<head>\n  <base href="/" />
+<head>
+  <base href="/" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Shreyas Patil | Robotics &amp; Automation Engineer</title>
@@ -1385,17 +1386,48 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
     .experience-card ul{padding-left:1.2rem;margin:.4rem 0 .7rem;display:grid;gap:.45rem;color:var(--text-muted);font-size:.9rem;line-height:1.6;flex:1}
     .experience-card .project-tags{margin-top:auto}
     @media(max-width:768px){.experience-grid{grid-template-columns:1fr}.experience-card{padding:1.1rem}}
-  .capstone-details{padding-left:1.15rem;margin:.35rem 0 1rem;display:grid;gap:.35rem;font-size:.85rem;line-height:1.55;color:var(--text-muted)}
- 
-    .capstone-read{align-self:flex-start;margin:0 0 1rem}
-    #capstoneDialog{width:min(940px,94vw);max-height:90dvh;padding:0;border:1px solid var(--border-color);border-radius:var(--radius-lg);background:var(--bg-surface);color:var(--text-main);margin:auto;box-shadow:var(--shadow-card);overflow:auto}
-    #capstoneDialog::backdrop{background:rgba(15,23,42,.75);backdrop-filter:blur(8px)}
-    .capstone-dialog-grid{display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 1.25fr);gap:1.5rem;padding:1.5rem;align-items:start}
-    .capstone-dialog-image{display:block;width:100%;max-height:50vh;object-fit:contain;border-radius:var(--radius-md)}
-    .capstone-dialog-name{font-family:var(--font-display);font-size:1.2rem;line-height:1.4;margin-top:1rem}
-    .capstone-dialog-info .capstone-details{font-size:.95rem;gap:.65rem}
-    @media(max-width:650px){.capstone-dialog-grid{grid-template-columns:1fr;gap:1rem;padding:1rem}.capstone-dialog-image{max-height:32vh}}
-  </style>
+  
+    /* Horizontal milestone timelines */
+    .compact-section{padding:3.4rem 0}.compact-section .section-header{margin-bottom:1.7rem}.compact-section .section-title{margin-bottom:0}
+    .compact-timeline{position:relative;display:flex;align-items:stretch;gap:1.5rem;max-width:100%;margin:0 auto;padding:1.35rem .2rem .65rem;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--border-color) transparent}
+    .compact-timeline::before{content:"";position:absolute;top:1.78rem;left:1rem;right:1rem;height:1px;background:var(--border-color)}
+    .compact-timeline-item{position:relative;z-index:1;display:flex;flex:0 0 clamp(245px,29%,330px);flex-direction:column;align-items:flex-start;gap:.55rem;padding:.1rem .65rem .8rem .7rem;margin:0;border:0;scroll-snap-align:start;min-width:0}
+    .compact-timeline-item::before{content:"";position:absolute;left:.7rem;top:.08rem;width:10px;height:10px;border:2px solid var(--primary);border-radius:50%;background:var(--bg-base);box-shadow:0 0 0 4px var(--bg-base)}
+    .compact-timeline-main{min-width:0;width:100%;padding-top:.8rem}
+    .compact-timeline-meta{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .65rem;margin-bottom:.45rem;color:var(--primary);font-size:.73rem;font-weight:700;letter-spacing:.045em;text-transform:uppercase}
+    .compact-timeline-heading{color:var(--text-main);font-size:.98rem;line-height:1.45;font-weight:700;margin:0 0 .28rem}
+    .compact-timeline-detail{color:var(--text-muted);font-size:.83rem;line-height:1.55;margin:0}
+    .compact-timeline-score,.compact-timeline-badge{display:inline-flex;align-items:center;border-radius:999px;padding:.2rem .58rem;background:var(--bg-chip);border:1px solid var(--border-color);color:var(--text-tag);font-size:.7rem;font-weight:700;letter-spacing:0;text-transform:none}
+    .compact-timeline-score{color:var(--primary);background:var(--primary-glow);border-color:transparent}
+    .compact-timeline-action{align-self:flex-start;border:0;padding:.25rem 0;background:transparent;color:var(--primary);font:inherit;font-size:.77rem;font-weight:700;cursor:pointer;white-space:nowrap}
+    .compact-timeline-action:hover{color:var(--primary-light);text-decoration:underline}
+    @media(max-width:600px){.compact-section{padding:2.7rem 0}.compact-section .section-header{margin-bottom:1.2rem}.compact-timeline{gap:.85rem;padding-top:1.25rem}.compact-timeline::before{top:1.68rem}.compact-timeline-item{flex-basis:245px;padding-inline:.55rem}.compact-timeline-item::before{left:.55rem}.compact-timeline-heading{font-size:.93rem}.compact-timeline-detail{font-size:.8rem}}
+    /* Minimal project cards and animated detail dialog */
+    .projects-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,275px),1fr));gap:1.35rem;perspective:none}
+    .project-card-minimal{transform:none!important;will-change:auto;border-radius:18px}.project-card-minimal:hover{transform:translateY(-4px)!important}
+    .project-card-heading{padding:1.1rem 1.15rem .15rem;min-height:4.7rem;display:flex;align-items:flex-start}
+    .project-card-minimal .project-name{font-size:1rem;line-height:1.4;margin:0}.project-card-minimal .project-media{height:185px;flex:0 0 185px}
+    .project-card-minimal .project-body{padding:.95rem 1.1rem 1.1rem;gap:.8rem}
+    .project-subheading{font-size:.78rem;font-weight:700;color:var(--primary);letter-spacing:.025em;margin:0;min-height:1.2rem}
+    .project-card-actions{display:flex;align-items:center;justify-content:space-between;gap:.65rem;margin-top:auto}
+    .project-preview-btn,.project-repo-btn{display:inline-flex;align-items:center;justify-content:center;gap:.35rem;min-height:36px;padding:.48rem .7rem;border-radius:999px;font-size:.76rem;font-weight:700;white-space:nowrap}
+    .project-preview-btn{border:1px solid var(--border-color);background:var(--bg-chip);color:var(--text-main);cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+    .project-preview-btn:hover{background:var(--primary-glow);border-color:var(--border-focus);transform:translateY(-1px)}
+    .project-repo-btn{border:1px solid transparent;background:var(--primary);color:#fff;transition:filter .2s ease,transform .2s ease}.project-repo-btn:hover{filter:brightness(1.08);transform:translateY(-1px);color:#fff}
+    #projectDetailsDialog{width:min(900px,94vw);max-height:90dvh;padding:0;border:1px solid var(--border-color);border-radius:20px;background:var(--bg-surface);color:var(--text-main);margin:auto;box-shadow:0 28px 90px rgba(15,23,42,.28);overflow:auto;opacity:0;transform:translateY(22px) scale(.97);transition:opacity .28s ease,transform .34s cubic-bezier(.2,.8,.2,1),overlay .34s allow-discrete,display .34s allow-discrete}
+    #projectDetailsDialog[open]{opacity:1;transform:translateY(0) scale(1)}
+    #projectDetailsDialog::backdrop{background:rgba(15,23,42,0);backdrop-filter:blur(0);transition:background .28s ease,backdrop-filter .28s ease}
+    #projectDetailsDialog[open]::backdrop{background:rgba(15,23,42,.68);backdrop-filter:blur(7px)}
+    @starting-style{#projectDetailsDialog[open]{opacity:0;transform:translateY(22px) scale(.97)}#projectDetailsDialog[open]::backdrop{background:rgba(15,23,42,0);backdrop-filter:blur(0)}}
+    .project-dialog-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:1.5rem;padding:1.5rem;align-items:start}
+    .project-dialog-image{width:100%;max-height:58vh;object-fit:contain;border-radius:13px;background:var(--bg-chip)}
+    .project-dialog-title{font-family:var(--font-display);font-size:1.35rem;line-height:1.35;margin:.9rem 0 .35rem}
+    .project-dialog-description{color:var(--text-muted);font-size:.92rem;line-height:1.7;margin:.5rem 0 1rem}
+    .project-dialog-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:.7rem 0 1.1rem}.project-dialog-tags .tag{font-size:.72rem}
+    .project-dialog-repo{display:inline-flex;align-items:center;gap:.4rem;padding:.65rem .95rem;border-radius:999px;background:var(--primary);color:#fff;font-size:.82rem;font-weight:700}.project-dialog-repo:hover{color:#fff;filter:brightness(1.08)}
+    @media(max-width:650px){.project-card-heading{min-height:0;padding-bottom:.7rem}.project-dialog-layout{grid-template-columns:1fr;gap:1rem;padding:1rem}.project-dialog-image{max-height:32vh}.project-dialog-title{font-size:1.1rem}}
+    @media(prefers-reduced-motion:reduce){#projectDetailsDialog,#projectDetailsDialog::backdrop{transition:none!important}}
+</style>
 </head>
 <body>
 
@@ -1418,7 +1450,8 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
         <span>Shreyas Patil</span>
       </a>
 
-      <ul class="nav-links" id="navLinks">\n        <li class="nav-indicator-wrap" aria-hidden="true"><span class="nav-active-pill" id="navActivePill"></span></li>
+      <ul class="nav-links" id="navLinks">
+        <li class="nav-indicator-wrap" aria-hidden="true"><span class="nav-active-pill" id="navActivePill"></span></li>
         <li><a href="#home" class="nav-link active">Home</a></li>
         <li><a href="#experience" class="nav-link">Experience</a></li>
         <li><a href="#education" class="nav-link">Education</a></li>
@@ -1622,10 +1655,8 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
       </div>
 
       <div class="projects-grid" id="projectsGrid">
-        
-        <!-- Project 1 -->
-        <article class="project-card data-tilt" data-category="ai">
-          <div class="project-media grad-card-1">
+        <article class="project-card project-card-minimal" data-category="ai">
+          <div class="project-card-heading"><h3 class="project-name">Automated Cutting Tool Wear Inspection System</h3></div><div class="project-media grad-card-1">
             <img src="assets/projects/tool-wear.jpg" alt="Automated_Cutting_Tool_Wear_Inspection" class="project-img" onerror="this.style.display='none'" />
             <div class="project-fallback-art">
               <div class="art-badge-icon">
@@ -1634,30 +1665,12 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
               <span class="art-title">CNN Vision &amp; Three-Axis Stage</span>
             </div>
           </div>
-          <div class="project-body">
-            <div class="project-tags">
-              <span class="tag tag-featured">Machine Learning</span>
-              <span class="tag">CNN</span>
-              <span class="tag">3D Printing</span>
-              <span class="tag">ESP32 / CNC Stage</span>
-            </div>
-            <h3 class="project-name">Automated Cutting Tool Wear Inspection System</h3>
-            <p class="project-desc">
-              Capstone project (Feb 2025 – Mar 2026): developed an automated microscopic inspection rig for cutting tool wear classification to support predictive maintenance.
-            </p>
-            <button type="button" class="filter-btn capstone-read" id="capstoneReadMore">Read more →</button>
-            <div class="project-footer">
-              <a href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Automated_Cutting_Tool_Wear_Inspection_System" target="_blank" class="project-link">
-                View Repository →
-              </a>
-              <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openImageModal('assets/projects/tool-wear.jpg', 'Tool Wear Inspection System')">Preview</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 2 -->
-        <article class="project-card data-tilt" data-category="industrial">
-          <div class="project-media grad-card-2">
+          <div class="project-body"><p class="project-subheading">Machine Learning · CNN</p>
+            <div class="project-card-actions"><button type="button" class="project-preview-btn" data-project-index="0">Preview details <span aria-hidden="true">↗</span></button>
+            <a class="project-repo-btn" href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Automated_Cutting_Tool_Wear_Inspection_System" target="_blank" rel="noopener noreferrer">View Repository <span aria-hidden="true">↗</span></a></div>
+          </div></article>
+        <article class="project-card project-card-minimal" data-category="industrial">
+          <div class="project-card-heading"><h3 class="project-name">Industrial Robotics Simulation (RoboGuide)</h3></div><div class="project-media grad-card-2">
             <img src="assets/projects/fanuc-simulation.jpg" alt="Industrial Robotics Simulation" class="project-img" onerror="this.style.display='none'" />
             <div class="project-fallback-art">
               <div class="art-badge-icon">
@@ -1666,28 +1679,12 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
               <span class="art-title">Fanuc RoboGuide &amp; iRVision</span>
             </div>
           </div>
-          <div class="project-body">
-            <div class="project-tags">
-              <span class="tag tag-featured">Fanuc RoboGuide</span>
-              <span class="tag">Industrial Robotics</span>
-              <span class="tag">iRVision</span>
-            </div>
-            <h3 class="project-name">Industrial Robotics Simulation (RoboGuide)</h3>
-            <p class="project-desc">
-              Engineered Pick &amp; Place and automated palletizing workcells with optimized robotic trajectory, cycle time reduction, and vision-guided positioning via Fanuc iRVision.
-            </p>
-            <div class="project-footer">
-              <a href="https://github.com/Shreyas1305/Portfolio/tree/main/Fanuc%20RoboGuide" target="_blank" class="project-link">
-                View Repository →
-              </a>
-              <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openImageModal('assets/projects/fanuc-simulation.jpg', 'Fanuc Simulation Workcell')">Preview</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 3 -->
-        <article class="project-card data-tilt" data-category="embedded">
-          <div class="project-media grad-card-3">
+          <div class="project-body"><p class="project-subheading">Fanuc RoboGuide · Industrial Robotics</p>
+            <div class="project-card-actions"><button type="button" class="project-preview-btn" data-project-index="1">Preview details <span aria-hidden="true">↗</span></button>
+            <a class="project-repo-btn" href="https://github.com/Shreyas1305/Portfolio/tree/main/Fanuc%20RoboGuide" target="_blank" rel="noopener noreferrer">View Repository <span aria-hidden="true">↗</span></a></div>
+          </div></article>
+        <article class="project-card project-card-minimal" data-category="embedded">
+          <div class="project-card-heading"><h3 class="project-name">4-DOF Articulated Robot for Object Sorting</h3></div><div class="project-media grad-card-3">
             <img src="assets/projects/articulated-arm.jpg" alt="4-DOF Articulated Robot" class="project-img" onerror="this.style.display='none'" />
             <div class="project-fallback-art">
               <div class="art-badge-icon">
@@ -1696,29 +1693,12 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
               <span class="art-title">4-DOF Articulated Sorter</span>
             </div>
           </div>
-          <div class="project-body">
-            <div class="project-tags">
-              <span class="tag tag-featured">ESP32</span>
-              <span class="tag">C++ Firmware</span>
-              <span class="tag">Color Sensor</span>
-              <span class="tag">3D Print</span>
-            </div>
-            <h3 class="project-name">4-DOF Articulated Robot for Object Sorting</h3>
-            <p class="project-desc">
-              Built a 4-DOF articulated robotic arm driven by ESP32 firmware and TCS color sensors for real-time sorting, handling full mechanical assembly and inverse kinematics.
-            </p>
-            <div class="project-footer">
-              <a href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/4-DOF_Articulated_Robot_Development" target="_blank" class="project-link">
-                View Repository →
-              </a>
-              <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openImageModal('assets/projects/articulated-arm.jpg', '4-DOF Articulated Robot')">Preview</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 4 -->
-        <article class="project-card data-tilt" data-category="embedded">
-          <div class="project-media grad-card-4">
+          <div class="project-body"><p class="project-subheading">ESP32 · C++ Firmware</p>
+            <div class="project-card-actions"><button type="button" class="project-preview-btn" data-project-index="2">Preview details <span aria-hidden="true">↗</span></button>
+            <a class="project-repo-btn" href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/4-DOF_Articulated_Robot_Development" target="_blank" rel="noopener noreferrer">View Repository <span aria-hidden="true">↗</span></a></div>
+          </div></article>
+        <article class="project-card project-card-minimal" data-category="embedded">
+          <div class="project-card-heading"><h3 class="project-name">3D-Printed Jansen Autonomous Octopod</h3></div><div class="project-media grad-card-4">
             <img src="assets/projects/octopod.jpg" alt="Jansen Octopod Robot" class="project-img" onerror="this.style.display='none'" />
             <div class="project-fallback-art">
               <div class="art-badge-icon">
@@ -1727,28 +1707,12 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
               <span class="art-title">Theo Jansen Octopod</span>
             </div>
           </div>
-          <div class="project-body">
-            <div class="project-tags">
-              <span class="tag tag-featured">Arduino</span>
-              <span class="tag">Theo Jansen Linkage</span>
-              <span class="tag">Bluetooth</span>
-            </div>
-            <h3 class="project-name">3D-Printed Jansen Autonomous Octopod</h3>
-            <p class="project-desc">
-              Designed an 8-legged biological locomotion robot utilizing the Theo Jansen linkage mechanism. Embedded dual DC geared motors with wireless Bluetooth command processing.
-            </p>
-            <div class="project-footer">
-              <a href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Octopod" target="_blank" class="project-link">
-                View Repository →
-              </a>
-              <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openImageModal('assets/projects/octopod.jpg', 'Theo Jansen Octopod')">Preview</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 5 -->
-        <article class="project-card data-tilt" data-category="ai">
-          <div class="project-media grad-card-5">
+          <div class="project-body"><p class="project-subheading">Arduino · Theo Jansen Linkage</p>
+            <div class="project-card-actions"><button type="button" class="project-preview-btn" data-project-index="3">Preview details <span aria-hidden="true">↗</span></button>
+            <a class="project-repo-btn" href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Octopod" target="_blank" rel="noopener noreferrer">View Repository <span aria-hidden="true">↗</span></a></div>
+          </div></article>
+        <article class="project-card project-card-minimal" data-category="ai">
+          <div class="project-card-heading"><h3 class="project-name">Vision &amp; Voice Operated Bionic Hand</h3></div><div class="project-media grad-card-5">
             <img src="assets/projects/bionic-hand.jpg" alt="Bionic Hand" class="project-img" onerror="this.style.display='none'" />
             <div class="project-fallback-art">
               <div class="art-badge-icon">
@@ -1757,28 +1721,12 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
               <span class="art-title">Vision &amp; Voice Bionic Hand</span>
             </div>
           </div>
-          <div class="project-body">
-            <div class="project-tags">
-              <span class="tag tag-featured">Assistive Robotics</span>
-              <span class="tag">Voice Control</span>
-              <span class="tag">OpenCV</span>
-            </div>
-            <h3 class="project-name">Vision &amp; Voice Operated Bionic Hand</h3>
-            <p class="project-desc">
-              Assistive prosthetic hand capable of articulate gripping gestures through dual voice recognition commands and computer vision input for individuals with upper-limb impairments.
-            </p>
-            <div class="project-footer">
-              <a href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Voice_Operated_Bionic_Hand" target="_blank" class="project-link">
-                View Repository →
-              </a>
-              <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openImageModal('assets/projects/bionic-hand.jpg', 'Prosthetic Bionic Hand')">Preview</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 6 -->
-        <article class="project-card data-tilt" data-category="industrial">
-          <div class="project-media grad-card-6">
+          <div class="project-body"><p class="project-subheading">Assistive Robotics · Voice Control</p>
+            <div class="project-card-actions"><button type="button" class="project-preview-btn" data-project-index="4">Preview details <span aria-hidden="true">↗</span></button>
+            <a class="project-repo-btn" href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Voice_Operated_Bionic_Hand" target="_blank" rel="noopener noreferrer">View Repository <span aria-hidden="true">↗</span></a></div>
+          </div></article>
+        <article class="project-card project-card-minimal" data-category="industrial">
+          <div class="project-card-heading"><h3 class="project-name">Delta Robot for High-Speed Pick &amp; Place</h3></div><div class="project-media grad-card-6">
             <img src="assets/projects/delta-robot.jpg" alt="Delta Robot" class="project-img" onerror="this.style.display='none'" />
             <div class="project-fallback-art">
               <div class="art-badge-icon">
@@ -1787,28 +1735,12 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
               <span class="art-title">High-Speed Delta Robot</span>
             </div>
           </div>
-          <div class="project-body">
-            <div class="project-tags">
-              <span class="tag tag-featured">Parallel Kinematics</span>
-              <span class="tag">ESP32</span>
-              <span class="tag">CAD Design</span>
-            </div>
-            <h3 class="project-name">Delta Robot for High-Speed Pick &amp; Place</h3>
-            <p class="project-desc">
-              Developed a parallel-linkage delta robot in Fusion 360, fabricated with precision 3D printing and driven by high-torque stepper firmware on ESP32 for rapid sorting.
-            </p>
-            <div class="project-footer">
-              <a href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Delta_Robot" target="_blank" class="project-link">
-                View Repository →
-              </a>
-              <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openImageModal('assets/projects/delta-robot.jpg', 'Delta Robot')">Preview</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 7 -->
-        <article class="project-card data-tilt" data-category="industrial">
-          <div class="project-media grad-card-7">
+          <div class="project-body"><p class="project-subheading">Parallel Kinematics · ESP32</p>
+            <div class="project-card-actions"><button type="button" class="project-preview-btn" data-project-index="5">Preview details <span aria-hidden="true">↗</span></button>
+            <a class="project-repo-btn" href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Delta_Robot" target="_blank" rel="noopener noreferrer">View Repository <span aria-hidden="true">↗</span></a></div>
+          </div></article>
+        <article class="project-card project-card-minimal" data-category="industrial">
+          <div class="project-card-heading"><h3 class="project-name">ROS 2 Fundamentals: Simulated Agent Control</h3></div><div class="project-media grad-card-7">
             <img src="assets/projects/ros2-turtlesim.jpg" alt="ROS 2 TurtleSim" class="project-img" onerror="this.style.display='none'" />
             <div class="project-fallback-art">
               <div class="art-badge-icon">
@@ -1817,28 +1749,12 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
               <span class="art-title">ROS 2 Navigation Nodes</span>
             </div>
           </div>
-          <div class="project-body">
-            <div class="project-tags">
-              <span class="tag tag-featured">ROS 2</span>
-              <span class="tag">C++ / Python</span>
-              <span class="tag">TurtleSim</span>
-            </div>
-            <h3 class="project-name">ROS 2 Fundamentals: Simulated Agent Control</h3>
-            <p class="project-desc">
-              Configured a ROS 2 workspace creating custom Publisher and Subscriber velocity nodes, services, and parameters to manage autonomous simulation trajectories.
-            </p>
-            <div class="project-footer">
-              <a href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/ROS" target="_blank" class="project-link">
-                View Repository →
-              </a>
-              <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openImageModal('assets/projects/ros2-turtlesim.jpg', 'ROS 2 TurtleSim')">Preview</button>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project 8 -->
-        <article class="project-card data-tilt" data-category="embedded">
-          <div class="project-media grad-card-8">
+          <div class="project-body"><p class="project-subheading">ROS 2 · C++ / Python</p>
+            <div class="project-card-actions"><button type="button" class="project-preview-btn" data-project-index="6">Preview details <span aria-hidden="true">↗</span></button>
+            <a class="project-repo-btn" href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/ROS" target="_blank" rel="noopener noreferrer">View Repository <span aria-hidden="true">↗</span></a></div>
+          </div></article>
+        <article class="project-card project-card-minimal" data-category="embedded">
+          <div class="project-card-heading"><h3 class="project-name">Real-Time Location Tracker for Women Safety</h3></div><div class="project-media grad-card-8">
             <img src="assets/projects/gps-tracker.jpg" alt="Real-Time GPS Tracker" class="project-img" onerror="this.style.display='none'" />
             <div class="project-fallback-art">
               <div class="art-badge-icon">
@@ -1847,25 +1763,10 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
               <span class="art-title">IoT GPS Telemetry Device</span>
             </div>
           </div>
-          <div class="project-body">
-            <div class="project-tags">
-              <span class="tag tag-featured">IoT Telemetry</span>
-              <span class="tag">GPS NEO-6M</span>
-              <span class="tag">Fusion 360</span>
-            </div>
-            <h3 class="project-name">Real-Time Location Tracker for Women Safety</h3>
-            <p class="project-desc">
-              Prototyped a compact geolocation tracker featuring a custom impact-resistant Fusion 360 enclosure case, live cloud telemetry streaming, and ultra-low-power sleep cycles.
-            </p>
-            <div class="project-footer">
-              <a href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Tracking_System_Using_IOT" target="_blank" class="project-link">
-                View Repository →
-              </a>
-              <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openImageModal('assets/projects/gps-tracker.jpg', 'GPS Telemetry Tracker')">Preview</button>
-            </div>
-          </div>
-        </article>
-
+          <div class="project-body"><p class="project-subheading">IoT Telemetry · GPS NEO-6M</p>
+            <div class="project-card-actions"><button type="button" class="project-preview-btn" data-project-index="7">Preview details <span aria-hidden="true">↗</span></button>
+            <a class="project-repo-btn" href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Tracking_System_Using_IOT" target="_blank" rel="noopener noreferrer">View Repository <span aria-hidden="true">↗</span></a></div>
+          </div></article>
       </div>
     </div>
   </section>
@@ -2217,25 +2118,24 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
     </div>
   </footer>
 
-  <dialog id="capstoneDialog" aria-labelledby="capstoneDialogTitle">
-    <div class="modal-header"><h4 id="capstoneDialogTitle">Project details</h4><button type="button" class="modal-close" id="capstoneClose" aria-label="Close project details">✕</button></div>
-    <div class="capstone-dialog-grid">
-      <div><img class="capstone-dialog-image" src="assets/projects/tool-wear.jpg" alt="Cutting tool wear inspection system"><h3 class="capstone-dialog-name">Automated Cutting Tool Wear Inspection System</h3><p class="project-desc">Capstone · Feb 2025 – Mar 2026</p></div>
-      <div class="capstone-dialog-info"><h3>Technical overview</h3><p class="project-desc">Automated microscopic inspection for cutting tool wear classification and predictive maintenance.</p><ul class="capstone-details">
-              <li>3D-printed chassis and three-axis CNC positioning stage with ESP32-controlled stepper motors.</li>
-              <li>Microscopic inspection of 8–22 mm tools using up to 1000× zoom.</li>
-              <li>CNN classification achieved approximately 85% detection accuracy on sponsor-provided tool images.</li>
-              <li>Performance was limited by lighting conditions and camera angle.</li>
-              <li>First place, national-level project competition, Impetus 2025.</li>
-            </ul><a class="project-link" href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Automated_Cutting_Tool_Wear_Inspection_System" target="_blank" rel="noopener noreferrer">View Repository →</a></div>
+  <dialog id="projectDetailsDialog" aria-labelledby="projectDialogTitle">
+    <div class="modal-header"><h4 id="projectDialogTitle">Project details</h4><button type="button" class="modal-close" id="projectDialogClose" aria-label="Close project details">✕</button></div>
+    <div class="project-dialog-layout"><div><img id="projectDialogImage" class="project-dialog-image" src="" alt=""><h3 id="projectDialogHeading" class="project-dialog-title"></h3></div>
+      <div><p id="projectDialogDescription" class="project-dialog-description"></p><div id="projectDialogTags" class="project-dialog-tags"></div><a id="projectDialogRepo" class="project-dialog-repo" href="" target="_blank" rel="noopener noreferrer">View Repository ↗</a></div>
     </div>
   </dialog>
   <script>
-    (()=>{const dialog=document.getElementById('capstoneDialog'),trigger=document.getElementById('capstoneReadMore'),close=document.getElementById('capstoneClose');let overflow='';
-    trigger.addEventListener('click',()=>{if(dialog.open)return;overflow=document.body.style.overflow;dialog.showModal();document.body.style.overflow='hidden';close.focus();});
-    close.addEventListener('click',()=>dialog.close());
-    dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
-    dialog.addEventListener('close',()=>{document.body.style.overflow=overflow;trigger.focus({preventScroll:true});});
+    (()=> {
+      const dialog=document.getElementById('projectDetailsDialog'),close=document.getElementById('projectDialogClose'),image=document.getElementById('projectDialogImage'),heading=document.getElementById('projectDialogHeading'),description=document.getElementById('projectDialogDescription'),tags=document.getElementById('projectDialogTags'),repo=document.getElementById('projectDialogRepo');
+      const projects=[{"title":"Automated Cutting Tool Wear Inspection System","description":"Capstone project (Feb 2025 – Mar 2026): developed an automated microscopic inspection rig for cutting tool wear classification to support predictive maintenance.","image":"assets/projects/tool-wear.jpg","alt":"Automated_Cutting_Tool_Wear_Inspection","tags":["Machine Learning","CNN","3D Printing","ESP32 / CNC Stage"],"repo":"https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Automated_Cutting_Tool_Wear_Inspection_System"},{"title":"Industrial Robotics Simulation (RoboGuide)","description":"Engineered Pick & Place and automated palletizing workcells with optimized robotic trajectory, cycle time reduction, and vision-guided positioning via Fanuc iRVision.","image":"assets/projects/fanuc-simulation.jpg","alt":"Industrial Robotics Simulation","tags":["Fanuc RoboGuide","Industrial Robotics","iRVision"],"repo":"https://github.com/Shreyas1305/Portfolio/tree/main/Fanuc%20RoboGuide"},{"title":"4-DOF Articulated Robot for Object Sorting","description":"Built a 4-DOF articulated robotic arm driven by ESP32 firmware and TCS color sensors for real-time sorting, handling full mechanical assembly and inverse kinematics.","image":"assets/projects/articulated-arm.jpg","alt":"4-DOF Articulated Robot","tags":["ESP32","C++ Firmware","Color Sensor","3D Print"],"repo":"https://github.com/Shreyas1305/Portfolio/tree/main/Projects/4-DOF_Articulated_Robot_Development"},{"title":"3D-Printed Jansen Autonomous Octopod","description":"Designed an 8-legged biological locomotion robot utilizing the Theo Jansen linkage mechanism. Embedded dual DC geared motors with wireless Bluetooth command processing.","image":"assets/projects/octopod.jpg","alt":"Jansen Octopod Robot","tags":["Arduino","Theo Jansen Linkage","Bluetooth"],"repo":"https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Octopod"},{"title":"Vision & Voice Operated Bionic Hand","description":"Assistive prosthetic hand capable of articulate gripping gestures through dual voice recognition commands and computer vision input for individuals with upper-limb impairments.","image":"assets/projects/bionic-hand.jpg","alt":"Bionic Hand","tags":["Assistive Robotics","Voice Control","OpenCV"],"repo":"https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Voice_Operated_Bionic_Hand"},{"title":"Delta Robot for High-Speed Pick & Place","description":"Developed a parallel-linkage delta robot in Fusion 360, fabricated with precision 3D printing and driven by high-torque stepper firmware on ESP32 for rapid sorting.","image":"assets/projects/delta-robot.jpg","alt":"Delta Robot","tags":["Parallel Kinematics","ESP32","CAD Design"],"repo":"https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Delta_Robot"},{"title":"ROS 2 Fundamentals: Simulated Agent Control","description":"Configured a ROS 2 workspace creating custom Publisher and Subscriber velocity nodes, services, and parameters to manage autonomous simulation trajectories.","image":"assets/projects/ros2-turtlesim.jpg","alt":"ROS 2 TurtleSim","tags":["ROS 2","C++ / Python","TurtleSim"],"repo":"https://github.com/Shreyas1305/Portfolio/tree/main/Projects/ROS"},{"title":"Real-Time Location Tracker for Women Safety","description":"Prototyped a compact geolocation tracker featuring a custom impact-resistant Fusion 360 enclosure case, live cloud telemetry streaming, and ultra-low-power sleep cycles.","image":"assets/projects/gps-tracker.jpg","alt":"Real-Time GPS Tracker","tags":["IoT Telemetry","GPS NEO-6M","Fusion 360"],"repo":"https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Tracking_System_Using_IOT"}];
+      let lastTrigger=null;
+      document.querySelectorAll('.project-preview-btn').forEach(button=>button.addEventListener('click',()=>{
+        const p=projects[Number(button.dataset.projectIndex)];if(!p)return;lastTrigger=button;image.src=p.image;image.alt=p.alt;heading.textContent=p.title;description.textContent=p.description;
+        tags.innerHTML=p.tags.map(tag=>'<span class="tag">'+tag.replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))+'</span>').join('');
+        repo.href=p.repo;dialog.showModal();document.body.style.overflow='hidden';
+      }));
+      function closeDialog(){dialog.close();document.body.style.overflow='';if(lastTrigger)lastTrigger.focus({preventScroll:true});}
+      close.addEventListener('click',closeDialog);dialog.addEventListener('click',e=>{if(e.target===dialog)closeDialog();});dialog.addEventListener('close',()=>{document.body.style.overflow='';});
     })();
   </script>
   <!-- Modal for Image / Certificate Previews -->
@@ -2287,10 +2187,8 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
     const themeToggleBtn = document.getElementById('themeToggleBtn');
 
     // Retrieve saved theme or default to system preference
-    const savedTheme = localStorage.getItem('sp_portfolio_theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    // Light is the default priority; a user's explicit toggle choice is still remembered.
-    const initialTheme = savedTheme || 'light';
+    // Always start in light mode; the theme toggle can switch modes during the visit.
+    const initialTheme = 'light';
 
     setTheme(initialTheme);
 
