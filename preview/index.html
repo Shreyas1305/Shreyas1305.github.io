@@ -1,0 +1,2796 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>\n  <base href="/" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shreyas Patil | Robotics &amp; Automation Engineer</title>
+  <meta name="description" content="Portfolio of Shreyas Patil – Robotics & Automation Engineer specializing in Fanuc RoboGuide, CAD modeling, embedded systems (ESP32/Arduino), and machine learning." />
+  
+  <!-- Modern Typography Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM - DUAL THEME TOKENS (LIGHT & DARK)
+       ========================================================================== */
+    :root {
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Space Grotesk', var(--font-body);
+
+      /* Vibrant Palette */
+      --primary: #4f46e5;
+      --primary-light: #6366f1;
+      --primary-glow: rgba(79, 70, 229, 0.15);
+      --secondary: #06b6d4;
+      --accent-pink: #ec4899;
+      --accent-amber: #f59e0b;
+      --accent-emerald: #10b981;
+
+      /* Light Theme Defaults */
+      --bg-base: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-translucent: rgba(255, 255, 255, 0.85);
+      --bg-chip: #f8fafc;
+      --bg-tag: #f1f5f9;
+      --text-tag: #475569;
+      --border-color: #e2e8f0;
+      --border-focus: #c7d2fe;
+      --border-subtle: rgba(255, 255, 255, 0.85);
+
+      /* Text Colors */
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-subtle: #94a3b8;
+
+      /* Gradients */
+      --grad-mesh: radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.10) 0px, transparent 50%),
+                    radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.08) 0px, transparent 50%),
+                    radial-gradient(at 50% 100%, rgba(6, 182, 212, 0.10) 0px, transparent 50%);
+      --grad-primary: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #ec4899 100%);
+      --grad-accent: linear-gradient(135deg, #06b6d4 0%, #3b82f6 100%);
+
+      /* Shadows */
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.05), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 20px 35px -8px rgba(79, 70, 229, 0.15), 0 1px 3px 0 rgba(0, 0, 0, 0.04);
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --radius-full: 9999px;
+
+      --transition-base: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Dark Mode Variable Overrides */
+    [data-theme="dark"] {
+      --bg-base: #0b0f19;
+      --bg-surface: #131c2e;
+      --bg-surface-translucent: rgba(19, 28, 46, 0.85);
+      --bg-chip: #1a253a;
+      --bg-tag: #1e293b;
+      --text-tag: #94a3b8;
+      --border-color: rgba(255, 255, 255, 0.09);
+      --border-focus: #6366f1;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-subtle: #64748b;
+
+      --grad-mesh: radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.16) 0px, transparent 50%),
+                    radial-gradient(at 100% 0%, rgba(236, 72, 153, 0.12) 0px, transparent 50%),
+                    radial-gradient(at 50% 100%, rgba(6, 182, 212, 0.14) 0px, transparent 50%);
+
+      --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+      --shadow-hover: 0 20px 35px -8px rgba(79, 70, 229, 0.3), 0 1px 3px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    /* Base Reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-base);
+      background-image: var(--grad-mesh);
+      background-attachment: fixed;
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ==========================================================================
+       DYNAMIC CANVAS BACKGROUND & SCROLL PROGRESS TRACER
+       ========================================================================== */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.85;
+    }
+
+    .scroll-tracer-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3.5px;
+      width: 0%;
+      background: var(--grad-primary);
+      z-index: 10000;
+      box-shadow: 0 0 12px rgba(99, 102, 241, 0.6);
+      transition: width 0.08s ease-out;
+    }
+
+    /* Ambient Decorative Gradient Blobs */
+    .ambient-glow {
+      position: fixed;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      animation: floatAmbient 18s ease-in-out infinite alternate;
+    }
+    .ambient-glow--1 {
+      top: -120px;
+      left: 5%;
+      background: rgba(99, 102, 241, 0.22);
+    }
+    .ambient-glow--2 {
+      top: 40%;
+      right: -100px;
+      background: rgba(236, 72, 153, 0.18);
+      animation-delay: -6s;
+    }
+    .ambient-glow--3 {
+      bottom: 5%;
+      left: 15%;
+      background: rgba(6, 182, 212, 0.18);
+      animation-delay: -12s;
+    }
+
+    @keyframes floatAmbient {
+      0% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(35px) scale(1.08); }
+      100% { transform: translateY(-25px) scale(0.95); }
+    }
+
+    /* ==========================================================================
+       GLASS NAVIGATION & THEME TOGGLE
+       ========================================================================== */
+    .navbar{position:fixed;top:.8rem;left:0;right:0;z-index:999;padding:0 1.25rem}
+    .nav-container{position:relative;width:100%;max-width:1540px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:clamp(.45rem,.9vw,1rem);padding:.52rem .85rem;border:1px solid rgba(255,255,255,.72);border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:0 10px 34px rgba(15,23,42,.09),inset 0 1px 0 rgba(255,255,255,.85);transition:box-shadow .25s ease,background .25s ease}
+    [data-theme="dark"] .nav-container{background:rgba(17,24,39,.72);border-color:rgba(255,255,255,.12);box-shadow:0 10px 34px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.08)}
+    .brand{display:flex;align-items:center;gap:.55rem;flex:0 0 auto;white-space:nowrap;font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--text-main);letter-spacing:-.025em}
+    .brand-mark{width:31px;height:31px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:.82rem;font-weight:800;background:var(--grad-primary);box-shadow:0 3px 10px rgba(79,70,229,.25)}
+    .nav-links{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-evenly;flex:1 1 auto;min-width:0;list-style:none;gap:clamp(0rem,.18vw,.2rem);white-space:nowrap;margin:0;padding:0}
+    .nav-links li{position:relative;z-index:1;display:flex;min-width:0}
+    .nav-links>.nav-indicator-wrap{position:absolute;inset:0;z-index:0;display:block;pointer-events:none}
+    .nav-link{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;padding:.55rem clamp(.42rem,.66vw,.72rem);border-radius:999px;color:var(--text-muted);font-size:clamp(.68rem,.76vw,.8rem);line-height:1.1;font-weight:600;letter-spacing:-.018em;white-space:nowrap;transition:color .22s ease,transform .22s ease}
+    .nav-link:hover{color:var(--text-main)}.nav-link.active{color:var(--primary)}
+    .nav-active-pill{position:absolute;z-index:0;top:50%;left:0;width:0;height:calc(100% - .34rem);border:1px solid rgba(99,102,241,.13);border-radius:999px;background:rgba(99,102,241,.105);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 1px 4px rgba(79,70,229,.045);pointer-events:none;transform:translate(0,-50%);transition:transform .36s cubic-bezier(.2,.8,.2,1),width .36s cubic-bezier(.2,.8,.2,1)}
+    [data-theme="dark"] .nav-active-pill{background:rgba(129,140,248,.17);border-color:rgba(129,140,248,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+    .nav-cta{color:var(--primary);border:1px solid rgba(99,102,241,.2);background:rgba(99,102,241,.055);padding-inline:clamp(.5rem,.75vw,.8rem)}
+    .nav-cta:hover{color:var(--primary);background:rgba(99,102,241,.11)}
+    .nav-right-actions{display:flex;align-items:center;gap:.4rem;flex:0 0 auto}
+    .theme-toggle-btn{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border-color);border-radius:50%;color:var(--text-main);background:rgba(255,255,255,.48);cursor:pointer;box-shadow:0 1px 4px rgba(15,23,42,.045);transition:var(--transition-base)}
+    [data-theme="dark"] .theme-toggle-btn{background:rgba(255,255,255,.06)}
+    .theme-toggle-btn:hover{color:var(--primary);border-color:var(--border-focus);transform:scale(1.05)}.theme-toggle-btn svg{width:17px;height:17px}
+    .icon-sun{display:none}.icon-moon{display:block}[data-theme="dark"] .icon-sun{display:block}[data-theme="dark"] .icon-moon{display:none}
+    .mobile-toggle{display:none;width:36px;height:36px;border:1px solid var(--border-color);border-radius:50%;color:var(--text-main);background:rgba(255,255,255,.5);font-size:1.15rem;cursor:pointer}
+    @media(max-width:1120px){
+      .navbar{top:.65rem;padding-inline:1rem}.nav-container{padding:.5rem .7rem}
+      .nav-links{position:absolute;top:calc(100% + .65rem);right:0;width:min(290px,calc(100vw - 2rem));display:none;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:.18rem;padding:.55rem;border:1px solid rgba(255,255,255,.72);border-radius:1.15rem;background:rgba(255,255,255,.84);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);box-shadow:0 18px 44px rgba(15,23,42,.14);white-space:normal}
+      [data-theme="dark"] .nav-links{background:rgba(17,24,39,.9);border-color:rgba(255,255,255,.12)}
+      .nav-links.show{display:flex}.nav-links li{display:block;width:100%}.nav-links>.nav-indicator-wrap{display:none}
+      .nav-link{display:flex;justify-content:flex-start;width:100%;padding:.72rem .85rem;font-size:.88rem;border-radius:.75rem}
+      .nav-link.active{background:rgba(99,102,241,.11)}.nav-cta{margin-top:.15rem}
+      .mobile-toggle{display:flex;align-items:center;justify-content:center}
+    }
+    @media(max-width:480px){.navbar{padding-inline:.65rem}.brand{font-size:.94rem}.brand-mark{width:29px;height:29px}.nav-container{gap:.35rem}.nav-right-actions{gap:.3rem}.theme-toggle-btn,.mobile-toggle{width:33px;height:33px}}
+    @media(prefers-reduced-motion:reduce){.nav-active-pill{transition:none}}
+
+    /* Minimal timelines — Education & Recognition */
+    .compact-section{padding:3.4rem 0}.compact-section .section-header{margin-bottom:1.7rem}.compact-section .section-title{margin-bottom:0}
+    .compact-timeline{position:relative;max-width:900px;margin:0 auto;padding:.15rem 0 .15rem 1.65rem}
+    .compact-timeline::before{content:"";position:absolute;top:.55rem;bottom:.65rem;left:.27rem;width:1px;background:var(--border-color)}
+    .compact-timeline-item{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem;padding:.1rem 0 1.15rem;margin-bottom:1.05rem;border-bottom:1px solid var(--border-color)}
+    .compact-timeline-item:last-child{border-bottom:0;margin-bottom:0;padding-bottom:.1rem}
+    .compact-timeline-item::before{content:"";position:absolute;left:-1.65rem;top:.48rem;width:9px;height:9px;border:2px solid var(--primary);border-radius:50%;background:var(--bg-base);box-shadow:0 0 0 3px var(--bg-base)}
+    .compact-timeline-main{min-width:0;flex:1 1 auto}
+    .compact-timeline-meta{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .85rem;margin-bottom:.22rem;color:var(--primary);font-size:.76rem;font-weight:700;letter-spacing:.045em;text-transform:uppercase}
+    .compact-timeline-heading{color:var(--text-main);font-size:1rem;line-height:1.45;font-weight:700;margin:0 0 .12rem}
+    .compact-timeline-detail{color:var(--text-muted);font-size:.87rem;line-height:1.55;margin:0}
+    .compact-timeline-score,.compact-timeline-badge{display:inline-flex;align-items:center;border-radius:999px;padding:.2rem .58rem;background:var(--bg-chip);border:1px solid var(--border-color);color:var(--text-tag);font-size:.72rem;font-weight:700;letter-spacing:0;text-transform:none}
+    .compact-timeline-score{color:var(--primary);background:var(--primary-glow);border-color:transparent}
+    .compact-timeline-action{flex:0 0 auto;align-self:center;border:0;padding:.35rem .1rem;background:transparent;color:var(--primary);font:inherit;font-size:.78rem;font-weight:700;cursor:pointer;white-space:nowrap}
+    .compact-timeline-action:hover{color:var(--primary-light);text-decoration:underline}
+    @media(max-width:600px){.compact-section{padding:2.7rem 0}.compact-section .section-header{margin-bottom:1.35rem}.compact-timeline{padding-left:1.35rem}.compact-timeline-item{gap:.6rem;padding-bottom:.9rem;margin-bottom:.85rem}.compact-timeline-item::before{left:-1.35rem}.compact-timeline-heading{font-size:.94rem}.compact-timeline-detail{font-size:.82rem}.compact-timeline-action{font-size:.75rem}}
+
+    /* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+/* ==========================================================================
+       HERO SECTION
+       ========================================================================== */
+    .hero {
+      padding: 8.5rem 0 4rem;
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3.5rem;
+      align-items: center;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #065f46;
+      margin-bottom: 1.5rem;
+    }
+
+    [data-theme="dark"] .status-pill {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.3);
+      color: #34d399;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--accent-emerald);
+      border-radius: 50%;
+      position: relative;
+    }
+
+    .status-dot::after {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      background: rgba(16, 185, 129, 0.4);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.8); opacity: 0; }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 4.8vw, 3.8rem);
+      line-height: 1.15;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .gradient-text {
+      background: var(--grad-primary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: inline-block;
+    }
+
+    .hero-subtitle {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+      max-width: 580px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.8rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border-radius: var(--radius-full);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: var(--transition-base);
+    }
+
+    .btn-primary {
+      background: var(--grad-primary);
+      color: #fff;
+      box-shadow: 0 10px 20px rgba(79, 70, 229, 0.25);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px rgba(79, 70, 229, 0.35);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-chip);
+      border-color: var(--border-focus);
+      transform: translateY(-2px);
+    }
+
+    .social-strip {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .social-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      transition: var(--transition-base);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .social-btn:hover {
+      color: var(--primary);
+      border-color: var(--primary-light);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 16px rgba(79, 70, 229, 0.15);
+    }
+
+    /* Hero Profile Card / Showcase */
+    .hero-card-wrap {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-card {
+      position: relative;
+      width: 100%;
+      max-width: 380px;
+      background: var(--bg-surface);
+      border-radius: var(--radius-xl);
+      padding: 1rem;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 25px 50px -12px rgba(99, 102, 241, 0.18), 0 0 0 1px var(--border-color);
+      transition: var(--transition-base);
+    }
+
+    .hero-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .profile-img-container {
+      width: 100%;
+      height: 400px;
+      border-radius: calc(var(--radius-xl) - 6px);
+      overflow: hidden;
+      position: relative;
+      background: linear-gradient(135deg, #e0e7ff, #fae8ff);
+    }
+
+    [data-theme="dark"] .profile-img-container {
+      background: linear-gradient(135deg, #1e1b4b, #312e81);
+    }
+
+    .profile-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.5s ease;
+    }
+
+    .hero-card:hover .profile-img {
+      transform: scale(1.03);
+    }
+
+    /* ==========================================================================
+       METRICS / STATS BAR WITH ANIMATED COUNTERS
+       ========================================================================== */
+    .metrics-bar {
+      padding: 1.5rem 0 3.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      background: var(--bg-surface-translucent);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .metric-item {
+      text-align: center;
+      border-right: 1px solid var(--border-color);
+    }
+    .metric-item:last-child {
+      border-right: none;
+    }
+
+    .metric-number {
+      font-family: var(--font-display);
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+      display: inline-block;
+    }
+
+    .metric-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    @media (max-width: 768px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-subtitle {
+        margin: 0 auto 2rem;
+      }
+      .hero-actions, .social-strip {
+        justify-content: center;
+      }
+      .metrics-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .metric-item:nth-child(2) {
+        border-right: none;
+      }
+      .metric-item:nth-child(1), .metric-item:nth-child(2) {
+        margin-bottom: 1.25rem;
+      }
+    }
+
+    /* ==========================================================================
+       SECTION HEADERS
+       ========================================================================== */
+    .section {
+      padding: 5rem 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--primary);
+      background: var(--primary-glow);
+      padding: 0.35rem 0.9rem;
+      border-radius: var(--radius-full);
+      margin-bottom: 0.85rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.2vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* ==========================================================================
+       PROJECTS SECTION WITH 3D TILT CARDS
+       ========================================================================== */
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 0.5rem 1.2rem;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: var(--transition-base);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.25);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+      gap: 2rem;
+      perspective: 1200px;
+    }
+
+    .project-card {
+      background: var(--bg-surface-translucent);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .project-card:hover {
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-focus);
+    }
+
+    /* Project Visual Banner */
+    .project-media {
+      position: relative;
+      height: 210px;
+      width: 100%;
+      overflow: hidden;
+      background: linear-gradient(135deg, #e0e7ff 0%, #fae8ff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    [data-theme="dark"] .project-media {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+    }
+
+    .project-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .project-card:hover .project-img {
+      transform: scale(1.05);
+    }
+
+    .project-fallback-art {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      width: 100%;
+      height: 100%;
+      padding: 1.5rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .art-badge-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: var(--bg-surface);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      color: var(--primary);
+    }
+
+    .art-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background: var(--bg-surface-translucent);
+      padding: 0.25rem 0.75rem;
+      border-radius: var(--radius-full);
+      backdrop-filter: blur(4px);
+    }
+
+    .grad-card-1 { background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 50%, #fae8ff 100%); }
+    .grad-card-2 { background: linear-gradient(135deg, #cffafe 0%, #bae6fd 50%, #e0e7ff 100%); }
+    .grad-card-3 { background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 50%, #fee2e2 100%); }
+    .grad-card-4 { background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 50%, #cffafe 100%); }
+    .grad-card-5 { background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 50%, #fce7f3 100%); }
+    .grad-card-6 { background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 50%, #fef3c7 100%); }
+    .grad-card-7 { background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 50%, #c7d2fe 100%); }
+    .grad-card-8 { background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 50%, #cbd5e1 100%); }
+
+    [data-theme="dark"] .grad-card-1 { background: linear-gradient(135deg, #1e1b4b 0%, #2e1065 100%); }
+    [data-theme="dark"] .grad-card-2 { background: linear-gradient(135deg, #083344 0%, #172554 100%); }
+    [data-theme="dark"] .grad-card-3 { background: linear-gradient(135deg, #451a03 0%, #4c0519 100%); }
+    [data-theme="dark"] .grad-card-4 { background: linear-gradient(135deg, #064e3b 0%, #083344 100%); }
+    [data-theme="dark"] .grad-card-5 { background: linear-gradient(135deg, #3b0764 0%, #500724 100%); }
+    [data-theme="dark"] .grad-card-6 { background: linear-gradient(135deg, #431407 0%, #451a03 100%); }
+    [data-theme="dark"] .grad-card-7 { background: linear-gradient(135deg, #0c4a6e 0%, #1e1b4b 100%); }
+    [data-theme="dark"] .grad-card-8 { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); }
+
+    .project-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--radius-full);
+      background: var(--bg-tag);
+      color: var(--text-tag);
+    }
+
+    .tag-featured {
+      background: #e0e7ff;
+      color: var(--primary);
+    }
+
+    [data-theme="dark"] .tag-featured {
+      background: rgba(99, 102, 241, 0.2);
+      color: #a5b4fc;
+    }
+
+    .project-name {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.6rem;
+      line-height: 1.35;
+    }
+
+    .project-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 1.25rem;
+      flex-grow: 1;
+    }
+
+    .project-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border-color);
+      padding-top: 1rem;
+      margin-top: auto;
+    }
+
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary);
+      transition: var(--transition-base);
+    }
+
+    .project-link:hover {
+      color: var(--primary-light);
+      transform: translateX(3px);
+    }
+
+    /* ==========================================================================
+       EDUCATION SECTION
+       ========================================================================== */
+    .timeline-wrap {
+      background: var(--bg-surface-translucent);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .timeline-title-head {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 1.75rem;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .timeline-items {
+      position: relative;
+      padding-left: 1.5rem;
+      border-left: 2px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .timeline-item {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .timeline-item:hover {
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-focus);
+    }
+
+    .timeline-item-inner {
+      display: grid;
+      grid-template-columns: 230px 1fr;
+    }
+
+    .timeline-media {
+      position: relative;
+      min-height: 175px;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .timeline-item:hover .project-img {
+      transform: scale(1.05);
+    }
+
+    .timeline-content-box {
+      padding: 1.35rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .timeline-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border-color);
+      padding-top: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 680px) {
+      .timeline-item-inner {
+        grid-template-columns: 1fr;
+      }
+      .timeline-media {
+        height: 165px;
+      }
+    }
+
+    .timeline-marker {
+      position: absolute;
+      left: -1.95rem;
+      top: 1.5rem;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 3px solid var(--primary);
+      transition: transform 0.2s ease;
+      z-index: 3;
+    }
+
+    .timeline-item:hover .timeline-marker {
+      transform: scale(1.3);
+    }
+
+    .timeline-year {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.25rem;
+    }
+
+    .timeline-heading {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.2rem;
+    }
+
+    .timeline-place {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-score {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--bg-tag);
+      color: var(--text-main);
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-full);
+    }
+
+    /* ==========================================================================
+       SKILLS MATRIX
+       ========================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: auto;
+      align-items: stretch;
+      gap: clamp(.8rem, 1.5vw, 1.15rem);
+      perspective: 1200px;
+    }
+
+    /* Keep all four categories in one row, including narrow screens. */
+    @media (max-width: 1000px) {
+      .skills-grid {
+        grid-template-columns: repeat(4, minmax(230px, 1fr));
+        overflow-x: auto;
+        padding: .35rem .25rem 1rem;
+        scroll-snap-type: x proximity;
+        scroll-padding-inline: .25rem;
+        overscroll-behavior-inline: contain;
+        scrollbar-width: thin;
+        scrollbar-color: var(--primary) var(--bg-chip);
+      }
+      .skills-grid .skill-card {
+        scroll-snap-align: start;
+        transform: none !important;
+      }
+    }
+
+    .skill-card {
+      background: var(--bg-surface-translucent);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .skill-card:hover {
+      border-color: var(--primary-light);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .skill-card:hover .project-img {
+      transform: scale(1.05);
+    }
+
+    .skill-media {
+      height: 145px;
+      flex-shrink: 0;
+    }
+
+    .skill-card-body {
+      padding: clamp(.85rem, 1.3vw, 1.2rem);
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      min-width: 0;
+    }
+
+    .skill-card-head {
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+      min-height: 42px;
+      margin-bottom: .8rem;
+    }
+
+    .skill-card-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary-glow);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    .skill-card-title {
+      font-family: var(--font-display);
+      font-size: clamp(.98rem, 1.3vw, 1.08rem);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+
+    .skill-chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      align-items: flex-start;
+      gap: .4rem;
+    }
+
+    .skill-chip {
+      background: var(--bg-chip);
+      border: 1px solid var(--border-color);
+      padding: .35rem .62rem;
+      border-radius: var(--radius-full);
+      font-size: .8rem;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      font-weight: 600;
+      color: var(--text-main);
+      transition: var(--transition-base);
+    }
+
+    .skill-chip:hover {
+      background: var(--primary-glow);
+      color: var(--primary);
+      border-color: var(--border-focus);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       AWARDS & ACHIEVEMENTS SECTION (SHOWCASE CARDS)
+       ========================================================================== */
+    .achieve-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 2rem;
+      perspective: 1200px;
+    }
+
+    .achieve-card {
+      background: var(--bg-surface-translucent);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .achieve-card:hover {
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-focus);
+    }
+
+    .achieve-card:hover .project-img {
+      transform: scale(1.05);
+    }
+
+    .achieve-media {
+      height: 185px;
+    }
+
+    .achieve-body {
+      padding: 1.45rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .achieve-content {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .achieve-content h4 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.45rem;
+      line-height: 1.35;
+    }
+
+    .achieve-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #92400e;
+      background: #fef3c7;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-full);
+    }
+
+    [data-theme="dark"] .achieve-badge {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+    }
+
+    /* ==========================================================================
+       CERTIFICATIONS SECTION
+       ========================================================================== */
+    .cert-icon-check {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--grad-primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.1rem;
+    }
+
+    /* ==========================================================================
+       CONTACT SECTION
+       ========================================================================== */
+    .contact-card-main {
+      background: var(--bg-surface-translucent);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 3.5rem 2.5rem;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-card-main::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -20%;
+      width: 140%;
+      height: 200%;
+      background: radial-gradient(circle at center, rgba(99, 102, 241, 0.09) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .contact-heading {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 3.5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .contact-details-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 2.5rem 0;
+    }
+
+    .contact-pill-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 0.75rem 1.4rem;
+      border-radius: var(--radius-full);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: var(--transition-base);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .contact-pill-item:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(79, 70, 229, 0.15);
+    }
+
+    /* ==========================================================================
+       IMAGE PREVIEW MODAL
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      padding: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-content {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      border-radius: var(--radius-lg);
+      max-width: 800px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      position: relative;
+      transform: scale(0.95);
+      transition: transform 0.25s ease;
+      border: 1px solid var(--border-color);
+    }
+
+    .modal-overlay.active .modal-content {
+      transform: scale(1);
+    }
+
+    .modal-header {
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-close {
+      background: var(--bg-tag);
+      color: var(--text-main);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .modal-preview-img {
+      max-height: 520px;
+      width: auto;
+      margin: 0 auto;
+      border-radius: var(--radius-md);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    /* ==========================================================================
+       TOAST NOTIFICATION
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius-full);
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      z-index: 10001;
+      transform: translateY(100px);
+      opacity: 0;
+      transition: var(--transition-base);
+    }
+
+    [data-theme="dark"] .toast {
+      background: #1e293b;
+      border: 1px solid var(--border-color);
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border-color);
+      padding: 2.5rem 0;
+      background: var(--bg-surface);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+    }
+  
+.role-pills-row{display:flex;flex-wrap:wrap;justify-content:center;gap:.75rem;margin-bottom:2rem}
+.role-pill-btn{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.15rem;border:1px solid var(--border-color);border-radius:var(--radius-full);background:var(--bg-surface);color:var(--text-main);font:600 .88rem var(--font-body);box-shadow:var(--shadow-sm);text-align:center}
+button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(--primary);color:var(--primary)}
+.gallery-showcase-card{background:var(--bg-surface-translucent);border:1px solid var(--border-color);border-radius:var(--radius-xl);padding:1.5rem;box-shadow:var(--shadow-card)}
+.gallery-subhead{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}.gallery-subhead h3{font-family:var(--font-display);font-size:1.3rem}
+.gallery-vertical-scroll{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr));gap:1rem;max-height:480px;overflow-y:auto;padding:.2rem .5rem .2rem .2rem;scrollbar-width:thin;scrollbar-color:var(--primary-light) transparent;overscroll-behavior:contain}
+.gallery-tile{display:block;position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:var(--radius-md);border:1px solid var(--border-color);background:var(--bg-tag);cursor:pointer;color:var(--text-main);width:100%;padding:0}
+.gallery-tile img,.gallery-tile video{width:100%;height:100%;object-fit:cover;display:block}.gallery-tile.document img{object-fit:contain;background:#fff}.gallery-tile:hover{border-color:var(--primary)}.gallery-tile:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.media-badge{position:absolute;bottom:.5rem;right:.5rem;padding:.3rem .65rem;border-radius:999px;background:rgba(15,23,42,.8);color:white;font-size:.8rem;pointer-events:none}
+.modal-content{max-width:min(1100px,96vw);max-height:94vh;display:flex;flex-direction:column}.modal-body{overflow:auto;min-height:0}.modal-preview-img,.modal-preview-video{display:block;max-width:100%;max-height:72vh;object-fit:contain;width:auto;height:auto;margin:auto}.modal-preview-video{background:#000}
+.filter-btn:disabled{opacity:.55;cursor:default}.modal-close{flex-shrink:0}.gallery-tile .media-error{display:grid;place-items:center;height:100%;padding:1rem}
+@media(max-width:600px){.gallery-showcase-card{padding:.85rem}.gallery-vertical-scroll{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}.modal-overlay{padding:.5rem}.modal-body{padding:.6rem}.modal-header{padding:.8rem}}
+    /* Image viewer: fit, zoom and constrained panning (videos unaffected). */
+    .image-viewer[hidden],.image-zoom-toolbar[hidden]{display:none!important}
+    .image-viewer{display:block;position:relative;width:100%;height:clamp(100px,calc(94vh - 210px),680px);height:clamp(100px,calc(94dvh - 210px),680px);min-height:100px;overflow:hidden;touch-action:none;user-select:none;overscroll-behavior:contain;border-radius:var(--radius-md);background:var(--bg-chip);cursor:zoom-in}
+    .image-viewer.is-zoomed{cursor:grab}
+    .image-viewer.is-dragging{cursor:grabbing}
+    .image-viewer .modal-preview-img{display:block;position:absolute;left:50%;top:50%;max-width:none;max-height:none;width:auto;height:auto;margin:0;object-fit:contain;transform:translate(-50%,-50%);transform-origin:center center;pointer-events:none;box-shadow:none;border-radius:0;will-change:transform}
+    .image-zoom-toolbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.5rem;margin-top:.65rem}
+    .image-zoom-toolbar button{min-width:42px;min-height:42px;padding:.35rem .75rem;touch-action:manipulation}
+    .image-zoom-level{font-variant-numeric:tabular-nums;min-width:4.25rem;font-weight:700;font-size:.9rem}
+    .image-zoom-hint{font-size:.78rem;color:var(--text-muted);margin:.35rem 0 0}
+    .image-viewer:focus-visible,.image-zoom-toolbar button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+    /* Side arrows are independent of the scrollable zoom toolbar. */
+    .modal-body{padding:.8rem 1rem;min-width:0}
+    .modal-media-stage{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;min-height:100px;box-sizing:border-box;width:100%}
+    .modal-media-stage:has(.modal-page-nav:not([hidden])){padding-inline:54px}
+    .modal-page-nav{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;pointer-events:none;z-index:3}
+    .modal-page-nav[hidden]{display:none}
+    .modal-side-arrow{display:grid;place-items:center;width:44px;height:44px;flex-shrink:0;border-radius:50%;background:var(--bg-tag);border:1px solid var(--border-color);color:var(--text-main);box-shadow:var(--shadow-sm);cursor:pointer;pointer-events:auto;touch-action:manipulation}
+    .modal-side-arrow:hover:not(:disabled){color:var(--primary);border-color:var(--primary)}
+    .modal-side-arrow:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+    .modal-side-arrow:disabled{opacity:.3;cursor:default}
+    .modal-media-stage .image-viewer{height:clamp(100px,calc(94vh - 180px),680px);height:clamp(100px,calc(94dvh - 180px),680px)}
+    .modal-media-stage .modal-preview-video{max-height:calc(94vh - 115px);max-height:calc(94dvh - 115px);min-width:0}
+    .image-zoom-toolbar{margin-top:.45rem;gap:.35rem}
+    .image-zoom-hint{font-size:.72rem;margin:.15rem 0 0}
+    @media(max-width:600px){.modal-body{padding:.5rem}.modal-media-stage:has(.modal-page-nav:not([hidden])){padding-inline:44px}.modal-side-arrow{width:40px;height:44px}.modal-side-arrow svg{width:22px;height:22px}}
+    @media(max-height:500px){.modal-media-stage .image-viewer{height:clamp(80px,calc(94vh - 120px),680px);height:clamp(80px,calc(94dvh - 120px),680px);min-height:80px}.image-zoom-hint{display:none}.modal-header{padding:.5rem .8rem}}
+      .experience-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;max-width:1040px;margin:0 auto}
+    .experience-card{display:flex;flex-direction:column;gap:.6rem;background:var(--bg-surface);border:1px solid var(--border-color);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);padding:1.5rem;min-width:0}
+    .experience-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;font-size:.82rem;color:var(--text-muted)}
+    .experience-card h3{font-family:var(--font-display);font-size:1.25rem;line-height:1.35;color:var(--text-main);margin-top:.2rem}
+    .experience-company{font-weight:600;color:var(--primary);line-height:1.45}
+    .experience-location{font-size:.85rem;color:var(--text-muted)}
+    .experience-card ul{padding-left:1.2rem;margin:.4rem 0 .7rem;display:grid;gap:.45rem;color:var(--text-muted);font-size:.9rem;line-height:1.6;flex:1}
+    .experience-card .project-tags{margin-top:auto}
+    @media(max-width:768px){.experience-grid{grid-template-columns:1fr}.experience-card{padding:1.1rem}}
+  .capstone-details{padding-left:1.15rem;margin:.35rem 0 1rem;display:grid;gap:.35rem;font-size:.85rem;line-height:1.55;color:var(--text-muted)}
+ 
+    .capstone-read{align-self:flex-start;margin:0 0 1rem}
+    #capstoneDialog{width:min(940px,94vw);max-height:90dvh;padding:0;border:1px solid var(--border-color);border-radius:var(--radius-lg);background:var(--bg-surface);color:var(--text-main);margin:auto;box-shadow:var(--shadow-card);overflow:auto}
+    #capstoneDialog::backdrop{background:rgba(15,23,42,.75);backdrop-filter:blur(8px)}
+    .capstone-dialog-grid{display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 1.25fr);gap:1.5rem;padding:1.5rem;align-items:start}
+    .capstone-dialog-image{display:block;width:100%;max-height:50vh;object-fit:contain;border-radius:var(--radius-md)}
+    .capstone-dialog-name{font-family:var(--font-display);font-size:1.2rem;line-height:1.4;margin-top:1rem}
+    .capstone-dialog-info .capstone-details{font-size:.95rem;gap:.65rem}
+    @media(max-width:650px){.capstone-dialog-grid{grid-template-columns:1fr;gap:1rem;padding:1rem}.capstone-dialog-image{max-height:32vh}}
+  </style>
+</head>
+<body>
+
+  <!-- Dynamic Scroll Reading Progress Beam -->
+  <div class="scroll-tracer-bar" id="scrollTracer"></div>
+
+  <!-- Interactive Dynamic Robotics Grid Canvas (Reacts to Scroll, Mouse & Theme) -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Ambient Light Gradients Background -->
+  <div class="ambient-glow ambient-glow--1"></div>
+  <div class="ambient-glow ambient-glow--2"></div>
+  <div class="ambient-glow ambient-glow--3"></div>
+
+  <!-- Navigation -->
+  <header class="navbar">
+    <nav class="nav-container">
+      <a href="#home" class="brand">
+        <div class="brand-mark">SP</div>
+        <span>Shreyas Patil</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">\n        <li class="nav-indicator-wrap" aria-hidden="true"><span class="nav-active-pill" id="navActivePill"></span></li>
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#achievements" class="nav-link">Awards</a></li>
+        <li><a href="#certifications" class="nav-link">Certifications</a></li>
+        <li><a href="#gallery" class="nav-link">Gallery</a></li>
+        <li><a href="#contact" class="nav-link nav-cta">Let's Connect</a></li>
+      </ul>
+
+      <div class="nav-right-actions">
+        <!-- Bright / Dark Mode Switcher -->
+        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Bright/Dark Mode" title="Toggle Theme">
+          <!-- Moon Icon (shown in bright mode) -->
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation" aria-expanded="false">
+          ☰
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-text-col">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            <span>Robotics Engineer at Girnar Precision Technologies Limited</span>
+          </div>
+          
+          <h1 class="hero-title">
+            Engineering the Future with <span class="gradient-text">Robotics &amp; Automation</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Hi, I’m <strong>Shreyas Patil</strong> — a <strong>Robotics Engineer</strong> and B.Tech graduate in Automation &amp; Robotics (CGPA: 8.16/10). My experience spans industrial robot simulation, electromechanical prototyping, embedded control, CNN-based machine vision, and PLC/SCADA. I am interested in reliable automation, mathematical modelling, and intelligent robotic systems.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              View Engineering Projects
+            </a>
+            <a href="https://github.com/Shreyas1305" target="_blank" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+              GitHub Repos
+            </a>
+          </div>
+
+          <div class="social-strip">
+            <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">CONNECT:</span>
+            <a href="https://www.linkedin.com/in/shreyaspatil13/" target="_blank" class="social-btn" title="LinkedIn Profile">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            </a>
+            <a href="mailto:pshreyas016@gmail.com" class="social-btn" title="Send Email">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </a>
+            <button class="social-btn" onclick="copyContact('pshreyas016@gmail.com')" title="Copy Email">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Hero Card Showcase -->
+        <div class="hero-card-wrap">
+          <div class="hero-card data-tilt">
+            <div class="profile-img-container">
+              <img 
+                src="profile.JPG" 
+                alt="Shreyas Patil" 
+                class="profile-img"
+                onerror="this.onerror=null; this.src='https://github.com/Shreyas1305.png';"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Metrics / Stats Overview (Animated Numbers on Scroll) -->
+  <div class="metrics-bar">
+    <div class="container">
+      <div class="metrics-grid">
+        <div class="metric-item">
+          <div class="metric-number" data-target="8.16" data-decimals="2">8.16</div>
+          <div class="metric-label">B.Tech CGPA</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-number" data-target="8">8</div>
+          <div class="metric-label">Featured Projects</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-number" data-target="6">6</div>
+          <div class="metric-label">Competition Awards</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-number" data-target="8">8</div>
+          <div class="metric-label">Certification Highlights</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Professional Experience -->
+  <section class="section" id="experience">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Industry Experience</span>
+        <h2 class="section-title">Professional Experience</h2>
+        <p class="section-desc">Engineering experience in industrial robot simulation, electromechanical development, and system validation.</p>
+      </div>
+      <div class="experience-grid">
+        <article class="experience-card">
+          <div class="experience-meta"><span class="tag">Current Role</span><span>1 Jul 2026 — Present</span></div>
+          <h3>Robotics Engineer</h3>
+          <p class="experience-company">Girnar Precision Technologies Limited</p>
+          <p class="experience-location">Belagavi, India</p>
+          <ul>
+            <li>Contribute to electromechanical positioning system development, subsystem design, hardware selection and prototype assembly.</li>
+            <li>Develop and validate motor-control pipelines for precision azimuth and elevation positioning.</li>
+            <li>Perform hardware-in-the-loop (HIL) testing, system validation and technical documentation.</li>
+          </ul>
+          <div class="project-tags"><span class="tag">Robotics R&amp;D</span><span class="tag">Electromechanical Systems</span><span class="tag">System Validation</span></div>
+        </article>
+        <article class="experience-card">
+          <div class="experience-meta"><span class="tag">Internship</span><span>1 Jan — 27 Jun 2026</span></div>
+          <h3>Process Engineer (Internship)</h3>
+          <p class="experience-company">Affordable Robotics and Automation Ltd. (ARAPL)</p>
+          <p class="experience-location">Pune, India</p>
+          <ul>
+            <li>Developed and validated robotic welding workflows and industrial process simulations for Mahindra &amp; Mahindra and Lear Corporation projects.</li>
+            <li>Programmed and simulated FANUC, Panasonic and Delta robots; performed reachability analysis, path planning, collision checks and cycle-time optimisation.</li>
+            <li>Identified weld spatter as a cause of downtime and weaker welds, and incorporated automatic torch-cleaning cycles into simulation schedules.</li>
+            <li>Used Siemens Tecnomatix Process Simulate, CATIA, SolidWorks and AutoCAD for process and cell planning.</li>
+          </ul>
+          <div class="project-tags"><span class="tag">Process Simulate</span><span class="tag">Robot Simulation</span><span class="tag">Industrial Automation</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education — compact vertical timeline -->
+  <section class="section compact-section" id="education">
+    <div class="container">
+      <div class="section-header"><span class="section-tag">Academic Milestones</span><h2 class="section-title">Education</h2></div>
+      <div class="compact-timeline" aria-label="Education timeline">
+        <article class="compact-timeline-item"><div class="compact-timeline-main">
+          <div class="compact-timeline-meta"><span>2022 — 2026</span><span class="compact-timeline-score">CGPA 8.16 / 10</span></div>
+          <h3 class="compact-timeline-heading">B.Tech in Automation &amp; Robotics Engineering</h3>
+          <p class="compact-timeline-detail">Sharad Institute of Technology College of Engineering, Yadrav · Graduated 2 July 2026</p>
+        </div></article>
+        <article class="compact-timeline-item"><div class="compact-timeline-main">
+          <div class="compact-timeline-meta"><span>2021 — 2022</span><span class="compact-timeline-score">84.17%</span></div>
+          <h3 class="compact-timeline-heading">Higher Secondary Certificate (H.S.C — 12th)</h3>
+          <p class="compact-timeline-detail">Shraddha Institute of Career Development, Ichalkaranji · Mathematics 100/100 · Chemistry 97/100 · Physics 86/100</p>
+        </div></article>
+        <article class="compact-timeline-item"><div class="compact-timeline-main">
+          <div class="compact-timeline-meta"><span>2019 — 2020</span><span class="compact-timeline-score">88.00%</span></div>
+          <h3 class="compact-timeline-heading">Secondary School Certificate (S.S.C — 10th)</h3>
+          <p class="compact-timeline-detail">M. G. Shaha Vidya Mandir &amp; Jr. College, Bahubali</p>
+        </div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section (Figma Mk1 Inspired with 3D Tilt) -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Featured Works</span>
+        <h2 class="section-title">Hands-On Engineering Projects</h2>
+        <p class="section-desc">From industrial robotic arm path planning and CNN inspection to custom Theo-Jansen walking mechanisms.</p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="industrial">Industrial &amp; Simulation</button>
+        <button class="filter-btn" data-filter="embedded">Embedded &amp; Hardware</button>
+        <button class="filter-btn" data-filter="ai">AI &amp; Vision</button>
+      </div>
+
+      <div class="projects-grid" id="projectsGrid">
+        
+        <!-- Project 1 -->
+        <article class="project-card data-tilt" data-category="ai">
+          <div class="project-media grad-card-1">
+            <img src="assets/projects/tool-wear.jpg" alt="Automated_Cutting_Tool_Wear_Inspection" class="project-img" onerror="this.style.display='none'" />
+            <div class="project-fallback-art">
+              <div class="art-badge-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/></svg>
+              </div>
+              <span class="art-title">CNN Vision &amp; Three-Axis Stage</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag tag-featured">Machine Learning</span>
+              <span class="tag">CNN</span>
+              <span class="tag">3D Printing</span>
+              <span class="tag">ESP32 / CNC Stage</span>
+            </div>
+            <h3 class="project-name">Automated Cutting Tool Wear Inspection System</h3>
+            <p class="project-desc">
+              Capstone project (Feb 2025 – Mar 2026): developed an automated microscopic inspection rig for cutting tool wear classification to support predictive maintenance.
+            </p>
+            <button type="button" class="filter-btn capstone-read" id="capstoneReadMore">Read more →</button>
+            <div class="project-footer">
+              <a href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Automated_Cutting_Tool_Wear_Inspection_System" target="_blank" class="project-link">
+                View Repository →
+              </a>
+              <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openImageModal('assets/projects/tool-wear.jpg', 'Tool Wear Inspection System')">Preview</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card data-tilt" data-category="industrial">
+          <div class="project-media grad-card-2">
+            <img src="assets/projects/fanuc-simulation.jpg" alt="Industrial Robotics Simulation" class="project-img" onerror="this.style.display='none'" />
+            <div class="project-fallback-art">
+              <div class="art-badge-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>
+              </div>
+              <span class="art-title">Fanuc RoboGuide &amp; iRVision</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag tag-featured">Fanuc RoboGuide</span>
+              <span class="tag">Industrial Robotics</span>
+              <span class="tag">iRVision</span>
+            </div>
+            <h3 class="project-name">Industrial Robotics Simulation (RoboGuide)</h3>
+            <p class="project-desc">
+              Engineered Pick &amp; Place and automated palletizing workcells with optimized robotic trajectory, cycle time reduction, and vision-guided positioning via Fanuc iRVision.
+            </p>
+            <div class="project-footer">
+              <a href="https://github.com/Shreyas1305/Portfolio/tree/main/Fanuc%20RoboGuide" target="_blank" class="project-link">
+                View Repository →
+              </a>
+              <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openImageModal('assets/projects/fanuc-simulation.jpg', 'Fanuc Simulation Workcell')">Preview</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card data-tilt" data-category="embedded">
+          <div class="project-media grad-card-3">
+            <img src="assets/projects/articulated-arm.jpg" alt="4-DOF Articulated Robot" class="project-img" onerror="this.style.display='none'" />
+            <div class="project-fallback-art">
+              <div class="art-badge-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><line x1="8.59" y1="16.41" x2="15.42" y2="9.59"/></svg>
+              </div>
+              <span class="art-title">4-DOF Articulated Sorter</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag tag-featured">ESP32</span>
+              <span class="tag">C++ Firmware</span>
+              <span class="tag">Color Sensor</span>
+              <span class="tag">3D Print</span>
+            </div>
+            <h3 class="project-name">4-DOF Articulated Robot for Object Sorting</h3>
+            <p class="project-desc">
+              Built a 4-DOF articulated robotic arm driven by ESP32 firmware and TCS color sensors for real-time sorting, handling full mechanical assembly and inverse kinematics.
+            </p>
+            <div class="project-footer">
+              <a href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/4-DOF_Articulated_Robot_Development" target="_blank" class="project-link">
+                View Repository →
+              </a>
+              <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openImageModal('assets/projects/articulated-arm.jpg', '4-DOF Articulated Robot')">Preview</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card data-tilt" data-category="embedded">
+          <div class="project-media grad-card-4">
+            <img src="assets/projects/octopod.jpg" alt="Jansen Octopod Robot" class="project-img" onerror="this.style.display='none'" />
+            <div class="project-fallback-art">
+              <div class="art-badge-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+              <span class="art-title">Theo Jansen Octopod</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag tag-featured">Arduino</span>
+              <span class="tag">Theo Jansen Linkage</span>
+              <span class="tag">Bluetooth</span>
+            </div>
+            <h3 class="project-name">3D-Printed Jansen Autonomous Octopod</h3>
+            <p class="project-desc">
+              Designed an 8-legged biological locomotion robot utilizing the Theo Jansen linkage mechanism. Embedded dual DC geared motors with wireless Bluetooth command processing.
+            </p>
+            <div class="project-footer">
+              <a href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Octopod" target="_blank" class="project-link">
+                View Repository →
+              </a>
+              <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openImageModal('assets/projects/octopod.jpg', 'Theo Jansen Octopod')">Preview</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 5 -->
+        <article class="project-card data-tilt" data-category="ai">
+          <div class="project-media grad-card-5">
+            <img src="assets/projects/bionic-hand.jpg" alt="Bionic Hand" class="project-img" onerror="this.style.display='none'" />
+            <div class="project-fallback-art">
+              <div class="art-badge-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0"/><path d="M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg>
+              </div>
+              <span class="art-title">Vision &amp; Voice Bionic Hand</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag tag-featured">Assistive Robotics</span>
+              <span class="tag">Voice Control</span>
+              <span class="tag">OpenCV</span>
+            </div>
+            <h3 class="project-name">Vision &amp; Voice Operated Bionic Hand</h3>
+            <p class="project-desc">
+              Assistive prosthetic hand capable of articulate gripping gestures through dual voice recognition commands and computer vision input for individuals with upper-limb impairments.
+            </p>
+            <div class="project-footer">
+              <a href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Voice_Operated_Bionic_Hand" target="_blank" class="project-link">
+                View Repository →
+              </a>
+              <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openImageModal('assets/projects/bionic-hand.jpg', 'Prosthetic Bionic Hand')">Preview</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 6 -->
+        <article class="project-card data-tilt" data-category="industrial">
+          <div class="project-media grad-card-6">
+            <img src="assets/projects/delta-robot.jpg" alt="Delta Robot" class="project-img" onerror="this.style.display='none'" />
+            <div class="project-fallback-art">
+              <div class="art-badge-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 22 22 22 12 2"/></svg>
+              </div>
+              <span class="art-title">High-Speed Delta Robot</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag tag-featured">Parallel Kinematics</span>
+              <span class="tag">ESP32</span>
+              <span class="tag">CAD Design</span>
+            </div>
+            <h3 class="project-name">Delta Robot for High-Speed Pick &amp; Place</h3>
+            <p class="project-desc">
+              Developed a parallel-linkage delta robot in Fusion 360, fabricated with precision 3D printing and driven by high-torque stepper firmware on ESP32 for rapid sorting.
+            </p>
+            <div class="project-footer">
+              <a href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Delta_Robot" target="_blank" class="project-link">
+                View Repository →
+              </a>
+              <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openImageModal('assets/projects/delta-robot.jpg', 'Delta Robot')">Preview</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 7 -->
+        <article class="project-card data-tilt" data-category="industrial">
+          <div class="project-media grad-card-7">
+            <img src="assets/projects/ros2-turtlesim.jpg" alt="ROS 2 TurtleSim" class="project-img" onerror="this.style.display='none'" />
+            <div class="project-fallback-art">
+              <div class="art-badge-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              </div>
+              <span class="art-title">ROS 2 Navigation Nodes</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag tag-featured">ROS 2</span>
+              <span class="tag">C++ / Python</span>
+              <span class="tag">TurtleSim</span>
+            </div>
+            <h3 class="project-name">ROS 2 Fundamentals: Simulated Agent Control</h3>
+            <p class="project-desc">
+              Configured a ROS 2 workspace creating custom Publisher and Subscriber velocity nodes, services, and parameters to manage autonomous simulation trajectories.
+            </p>
+            <div class="project-footer">
+              <a href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/ROS" target="_blank" class="project-link">
+                View Repository →
+              </a>
+              <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openImageModal('assets/projects/ros2-turtlesim.jpg', 'ROS 2 TurtleSim')">Preview</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 8 -->
+        <article class="project-card data-tilt" data-category="embedded">
+          <div class="project-media grad-card-8">
+            <img src="assets/projects/gps-tracker.jpg" alt="Real-Time GPS Tracker" class="project-img" onerror="this.style.display='none'" />
+            <div class="project-fallback-art">
+              <div class="art-badge-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <span class="art-title">IoT GPS Telemetry Device</span>
+            </div>
+          </div>
+          <div class="project-body">
+            <div class="project-tags">
+              <span class="tag tag-featured">IoT Telemetry</span>
+              <span class="tag">GPS NEO-6M</span>
+              <span class="tag">Fusion 360</span>
+            </div>
+            <h3 class="project-name">Real-Time Location Tracker for Women Safety</h3>
+            <p class="project-desc">
+              Prototyped a compact geolocation tracker featuring a custom impact-resistant Fusion 360 enclosure case, live cloud telemetry streaming, and ultra-low-power sleep cycles.
+            </p>
+            <div class="project-footer">
+              <a href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Tracking_System_Using_IOT" target="_blank" class="project-link">
+                View Repository →
+              </a>
+              <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openImageModal('assets/projects/gps-tracker.jpg', 'GPS Telemetry Tracker')">Preview</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Technical Skills Matrix -->
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Core Competencies</span>
+        <h2 class="section-title">Technical Expertise</h2>
+        <p class="section-desc">Engineering toolkit spanning industry-standard robot controllers, CAD suites, and embedded architectures.</p>
+      </div>
+
+      <div class="skills-grid" tabindex="0" role="group" aria-label="Four technical skill categories; scroll horizontally on smaller screens">
+        <!-- Robot Programming -->
+        <div class="skill-card data-tilt">
+          <div class="project-media skill-media grad-card-2">
+            <img src="assets/skills/skill-simulation.jpg" alt="Robot Simulation Setup" class="project-img" onerror="this.style.display='none'" />
+            <div class="project-fallback-art">
+              <div class="art-badge-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg>
+              </div>
+              <span class="art-title">Workcell Simulation</span>
+            </div>
+          </div>
+          <div class="skill-card-body">
+            <div class="skill-card-head">
+              <div class="skill-card-icon">🤖</div>
+              <h3 class="skill-card-title">Robot Simulation</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">Fanuc RoboGuide</span>
+              <span class="skill-chip">Mitsubishi RT ToolBox</span>
+              <span class="skill-chip">Siemens Tecnomatix</span>
+              <span class="skill-chip">Fanuc iRVision</span>
+              <span class="skill-chip">ROS 2 TurtleSim</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CAD & Mechanical -->
+        <div class="skill-card data-tilt">
+          <div class="project-media skill-media grad-card-1">
+            <img src="assets/skills/skill-cad.jpg" alt="CAD & Digital Twin Models" class="project-img" onerror="this.style.display='none'" />
+            <div class="project-fallback-art">
+              <div class="art-badge-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              </div>
+              <span class="art-title">3D CAD Assemblies</span>
+            </div>
+          </div>
+          <div class="skill-card-body">
+            <div class="skill-card-head">
+              <div class="skill-card-icon">📐</div>
+              <h3 class="skill-card-title">CAD &amp; Digital Twin</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">Autodesk Fusion 360</span>
+              <span class="skill-chip">SolidWorks</span>
+              <span class="skill-chip">PTC Creo</span>
+              <span class="skill-chip">E-PLAN Pro V8</span>
+              <span class="skill-chip">3D Rapid Prototyping</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Embedded & Automation -->
+        <div class="skill-card data-tilt">
+          <div class="project-media skill-media grad-card-3">
+            <img src="assets/skills/skill-hardware.jpg" alt="Embedded Hardware & PLC Wiring" class="project-img" onerror="this.style.display='none'" />
+            <div class="project-fallback-art">
+              <div class="art-badge-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/></svg>
+              </div>
+              <span class="art-title">Embedded &amp; PLC Panels</span>
+            </div>
+          </div>
+          <div class="skill-card-body">
+            <div class="skill-card-head">
+              <div class="skill-card-icon">⚡</div>
+              <h3 class="skill-card-title">Hardware &amp; PLC</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">ESP32 / ESP8266</span>
+              <span class="skill-chip">Arduino / Atmel</span>
+              <span class="skill-chip">Raspberry Pi</span>
+              <span class="skill-chip">Delta PLC</span>
+              <span class="skill-chip">CODESYS</span>
+              <span class="skill-chip">SCADA Systems</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Programming & Developer Tools -->
+        <div class="skill-card data-tilt">
+          <div class="project-media skill-media grad-card-7">
+            <img src="assets/skills/skill-coding.jpg" alt="Firmware & Vision Development" class="project-img" onerror="this.style.display='none'" />
+            <div class="project-fallback-art">
+              <div class="art-badge-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <span class="art-title">Firmware &amp; Vision Stack</span>
+            </div>
+          </div>
+          <div class="skill-card-body">
+            <div class="skill-card-head">
+              <div class="skill-card-icon">💻</div>
+              <h3 class="skill-card-title">Languages &amp; Tools</h3>
+            </div>
+            <div class="skill-chips">
+              <span class="skill-chip">C / C++</span>
+              <span class="skill-chip">Python</span>
+              <span class="skill-chip">Java</span>
+              <span class="skill-chip">Linux OS</span>
+              <span class="skill-chip">Git &amp; GitHub</span>
+              <span class="skill-chip">VS Code</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Awards & Achievements -->
+  <!-- Honors & Competition Wins — compact vertical timeline -->
+  <section class="section compact-section" id="achievements">
+    <div class="container">
+      <div class="section-header"><span class="section-tag">Recognition</span><h2 class="section-title">Honors &amp; Competition Wins</h2></div>
+      <div class="compact-timeline" aria-label="Honors and competition wins timeline">
+        <article class="compact-timeline-item"><div class="compact-timeline-main"><div class="compact-timeline-meta"><span>2025</span><span class="compact-timeline-badge">National First Place</span></div><h3 class="compact-timeline-heading">Winner — Project Competition</h3><p class="compact-timeline-detail">Impetus 2025 · National Level Engineering Project Showcase</p></div><button class="compact-timeline-action" onclick="openImageModal('assets/awards/award-impetus2025.jpg', 'Winner – Project Competition (Impetus 2025)')">View proof ↗</button></article>
+        <article class="compact-timeline-item"><div class="compact-timeline-main"><div class="compact-timeline-meta"><span>2025</span><span class="compact-timeline-badge">Runner-Up</span></div><h3 class="compact-timeline-heading">Fusion Master — 3D CAD Modeling</h3><p class="compact-timeline-detail">Impetus 2025 · National 3D CAD Modeling Championship</p></div><button class="compact-timeline-action" onclick="openImageModal('assets/awards/award-fusion2025.jpg', 'Runner-Up – Fusion Master (Impetus 2025)')">View proof ↗</button></article>
+        <article class="compact-timeline-item"><div class="compact-timeline-main"><div class="compact-timeline-meta"><span>2025</span><span class="compact-timeline-badge">National First Place</span></div><h3 class="compact-timeline-heading">Winner — E-CAD Mania</h3><p class="compact-timeline-detail">Innovation 2025 · National Level Electrical CAD Competition</p></div><button class="compact-timeline-action" onclick="openImageModal('assets/awards/award-ecad2025.jpg', 'Winner – E-CAD Mania (Innovation 2025)')">View proof ↗</button></article>
+        <article class="compact-timeline-item"><div class="compact-timeline-main"><div class="compact-timeline-meta"><span>2025</span><span class="compact-timeline-badge">Competition Winner</span></div><h3 class="compact-timeline-heading">Winner — Deutsch Presentation</h3><p class="compact-timeline-detail">VolksFest 2025 · German Club Technical Presentation</p></div><button class="compact-timeline-action" onclick="openImageModal('assets/awards/award-deutsch2025.jpg', 'Winner – Deutsch Presentation (VolksFest 2025)')">View proof ↗</button></article>
+        <article class="compact-timeline-item"><div class="compact-timeline-main"><div class="compact-timeline-meta"><span>2023</span><span class="compact-timeline-badge">Runner-Up</span></div><h3 class="compact-timeline-heading">Robo Soccer</h3><p class="compact-timeline-detail">Impetus 2023 · National Robotics Competition</p></div><button class="compact-timeline-action" onclick="openImageModal('assets/awards/award-robosoccer.jpg', 'Runner-Up – Robo Soccer (Impetus 2023)')">View proof ↗</button></article>
+        <article class="compact-timeline-item"><div class="compact-timeline-main"><div class="compact-timeline-meta"><span>National Level</span><span class="compact-timeline-badge">2nd Runner-Up</span></div><h3 class="compact-timeline-heading">Robo Sumo</h3><p class="compact-timeline-detail">Autonomous &amp; RC Robotics Combat</p></div><button class="compact-timeline-action" onclick="openImageModal('assets/awards/award-robosumo.jpg', '2nd Runner-Up – Robo Sumo')">View proof ↗</button></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dedicated Certifications Section -->
+  <section class="section" id="certifications">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Continuous Learning</span>
+        <h2 class="section-title">Certifications &amp; Value-Added Programs</h2>
+        <p class="section-desc">Industry-accredited qualifications covering robotics simulation, IIoT, CAD modeling, and industrial automation.</p>
+      </div>
+
+      <div class="achieve-grid">
+        
+        <!-- Cert 1 -->
+        <article class="achieve-card data-tilt">
+          <div class="project-media achieve-media grad-card-1">
+            <img src="assets/certs/cert-industry4.jpg" alt="NPTEL: Industry 4.0 & IIoT" class="project-img" onerror="this.style.display='none'" />
+            <div class="project-fallback-art">
+              <div class="art-badge-icon">📜</div>
+              <span class="art-title">NPTEL IIoT Credential</span>
+            </div>
+          </div>
+          <div class="achieve-body">
+            <div class="project-tags">
+              <span class="achieve-badge" style="background: #e0e7ff; color: var(--primary);">NPTEL Certified</span>
+              <span class="tag">Industry 4.0</span>
+            </div>
+            <div class="achieve-content">
+              <h4>Industry 4.0 &amp; Industrial IoT (IIoT)</h4>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.1rem; flex-grow: 1;">National Programme on Technology Enhanced Learning</p>
+              <div class="project-footer">
+                <span style="font-size: 0.82rem; font-weight: 600; color: var(--primary);">Verified Certificate</span>
+                <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openImageModal('assets/certs/cert-industry4.jpg', 'NPTEL Certified: Industry 4.0 & IIoT')">Preview</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cert 2 -->
+        <article class="achieve-card data-tilt">
+          <div class="project-media achieve-media grad-card-7">
+            
+            <div class="project-fallback-art">
+              <div class="art-badge-icon">📐</div>
+              <span class="art-title">Autodesk Mechanical CAD</span>
+            </div>
+          </div>
+          <div class="achieve-body">
+            <div class="project-tags">
+              <span class="achieve-badge" style="background: #e0f2fe; color: #0369a1;">Autodesk Course</span>
+              <span class="tag">Associate Prep</span>
+            </div>
+            <div class="achieve-content">
+              <h4>CAD for Mechanical Design Associate Prep</h4>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.1rem; flex-grow: 1;">Mechanical design associate exam preparation curriculum</p>
+              <div class="project-footer">
+                <span style="font-size: 0.82rem; font-weight: 600; color: var(--primary);">Course / preparation</span>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cert 3 -->
+        <article class="achieve-card data-tilt">
+          <div class="project-media achieve-media grad-card-3">
+            <img src="assets/certs/cert-sourcecad.jpg" alt="Fusion 360 & SolidWorks Certification" class="project-img" onerror="this.style.display='none'" />
+            <div class="project-fallback-art">
+              <div class="art-badge-icon">🛠️</div>
+              <span class="art-title">Fusion 360 &amp; SolidWorks</span>
+            </div>
+          </div>
+          <div class="achieve-body">
+            <div class="project-tags">
+              <span class="achieve-badge" style="background: #fef3c7; color: #b45309;">SourceCAD Certified</span>
+              <span class="tag">3D CAD</span>
+            </div>
+            <div class="achieve-content">
+              <h4>Fusion 360 &amp; SolidWorks Design</h4>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.1rem; flex-grow: 1;">SourceCAD Professional Certification</p>
+              <div class="project-footer">
+                <span style="font-size: 0.82rem; font-weight: 600; color: var(--primary);">Verified Certificate</span>
+                <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openImageModal('assets/certs/cert-sourcecad.jpg', 'SourceCAD Certified: Fusion 360 & SolidWorks')">Preview</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cert 4 -->
+        <article class="achieve-card data-tilt">
+          <div class="project-media achieve-media grad-card-4">
+            
+            <div class="project-fallback-art">
+              <div class="art-badge-icon">🏭</div>
+              <span class="art-title">Siemens Tecnomatix</span>
+            </div>
+          </div>
+          <div class="achieve-body">
+            <div class="project-tags">
+              <span class="achieve-badge" style="background: #dcfce7; color: #15803d;">VAP Certified</span>
+              <span class="tag">Digital Factory</span>
+            </div>
+            <div class="achieve-content">
+              <h4>Siemens Tecnomatix Plant Simulation</h4>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.1rem; flex-grow: 1;">Grapix Technologies · August 2025</p>
+              <div class="project-footer">
+                <span style="font-size: 0.82rem; font-weight: 600; color: var(--primary);">Training certificate</span>
+                
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cert 5 -->
+        <article class="achieve-card data-tilt">
+          <div class="project-media achieve-media grad-card-5">
+            <img src="assets/certs/cert-eplan.jpg" alt="E-PLAN Professional V8" class="project-img" onerror="this.style.display='none'" />
+            <div class="project-fallback-art">
+              <div class="art-badge-icon">⚡</div>
+              <span class="art-title">E-PLAN &amp; PLC SCADA</span>
+            </div>
+          </div>
+          <div class="achieve-body">
+            <div class="project-tags">
+              <span class="achieve-badge" style="background: #f3e8ff; color: #7e22ce;">Automation VAP</span>
+              <span class="tag">PLC &amp; SCADA</span>
+            </div>
+            <div class="achieve-content">
+              <h4>E-PLAN Professional V8 &amp; PLC SCADA</h4>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.1rem; flex-grow: 1;">Electrical Schematics &amp; Control Engineering</p>
+              <div class="project-footer">
+                <span style="font-size: 0.82rem; font-weight: 600; color: var(--primary);">Verified Certificate</span>
+                <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openPages(['assets/certs/cert-eplan.jpg','assets/certs/cert-plc-scada.jpg'], 'E-PLAN &amp; PLC SCADA')">Preview</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cert 6 -->
+        <article class="achieve-card data-tilt">
+          <div class="project-media achieve-media grad-card-2">
+            <img src="assets/certs/cert-softskills.jpg" alt="NPTEL Soft Skills Development" class="project-img" onerror="this.style.display='none'" />
+            <div class="project-fallback-art">
+              <div class="art-badge-icon">💡</div>
+              <span class="art-title">Leadership &amp; Soft Skills</span>
+            </div>
+          </div>
+          <div class="achieve-body">
+            <div class="project-tags">
+              <span class="achieve-badge" style="background: #ecfeff; color: #0e7490;">NPTEL Certified</span>
+              <span class="tag">Communication</span>
+            </div>
+            <div class="achieve-content">
+              <h4>Soft Skills &amp; Professional Development</h4>
+              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.1rem; flex-grow: 1;">Leadership, Collaboration &amp; Problem Solving</p>
+              <div class="project-footer">
+                <span style="font-size: 0.82rem; font-weight: 600; color: var(--primary);">Verified Certificate</span>
+                <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openImageModal('assets/certs/cert-softskills.jpg', 'NPTEL Certified: Soft Skills Development')">Preview</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      <article class="achieve-card data-tilt"><div class="project-media achieve-media grad-card-4"><img src="assets/certs/cert-machine-learning.jpg" alt="Machine Learning" class="project-img" loading="lazy" onerror="this.style.display='none'"><div class="project-fallback-art"><div class="art-badge-icon">📜</div><span class="art-title">Machine Learning</span></div></div><div class="achieve-body"><div class="project-tags"><span class="achieve-badge">Training Certificate</span><span class="tag">AI</span></div><div class="achieve-content"><h4>Machine Learning</h4><p style="font-size:.9rem;color:var(--text-muted);margin-bottom:1.1rem;flex-grow:1;">Value-added training program</p><div class="project-footer"><span style="font-size:.82rem;font-weight:600;color:var(--primary);">Certificate</span><button class="filter-btn" style="padding:.3rem .8rem;font-size:.75rem;" onclick="openImageModal('assets/certs/cert-machine-learning.jpg','Machine Learning')">Preview</button></div></div></div></article><article class="achieve-card data-tilt"><div class="project-media achieve-media grad-card-4"><img src="assets/certs/cert-python-arduino.jpg" alt="Python Programming and Basic Arduino" class="project-img" loading="lazy" onerror="this.style.display='none'"><div class="project-fallback-art"><div class="art-badge-icon">📜</div><span class="art-title">Python Programming and Basic Arduino</span></div></div><div class="achieve-body"><div class="project-tags"><span class="achieve-badge">Training Certificate</span><span class="tag">Embedded</span></div><div class="achieve-content"><h4>Python Programming and Basic Arduino</h4><p style="font-size:.9rem;color:var(--text-muted);margin-bottom:1.1rem;flex-grow:1;">Hands-on training program</p><div class="project-footer"><span style="font-size:.82rem;font-weight:600;color:var(--primary);">Certificate</span><button class="filter-btn" style="padding:.3rem .8rem;font-size:.75rem;" onclick="openImageModal('assets/certs/cert-python-arduino.jpg','Python Programming and Basic Arduino')">Preview</button></div></div></div></article></div>
+    </div>
+  </section>
+
+  <section class="section" id="gallery"><div class="container">
+  <div class="section-header"><span class="section-tag">Beyond Engineering</span><h2 class="section-title">Leadership, Volunteering &amp; Gallery</h2><p class="section-desc">Student leadership, community engagement and moments from engineering events and labs.</p></div>
+  <div class="role-pills-row"><span class="role-pill-btn" title="Leadership certificate not uploaded yet">🎖️ Vice President — Automation &amp; Robotics Dept</span><button type="button" class="role-pill-btn" onclick="openSourcePreviews(['1lMe7ADOqpgIt9dzpdRfAo7oiu2dD7KqR','1_sbtR6CEWFMpApN-9597FklR0qIYj0z0','1xGP8vNiWKR63N8Gk_VvddT0vgGSPB_K8','1h8gvZbF4VqZFg-EvsO_-gq2zHKb0Y_pN','1Y_9CYunUMdnTkxoJBgbBl0hYX_yZcUxt'],['IMPETUS 2K23.jpg','IMPETUS 2K24.jpg','INNOVATION 2K25.jpg','PLACE_MASTER.jpg','VOLKSFEST .jpg'],'Event volunteering certificates')">👥 Lead Event Organizer — Impetus &amp; Innovation</button><button type="button" class="role-pill-btn" onclick="openSourcePreviews(['19m2a1DdWcp8AeV8OgyyVmr6yCT5W1iu_'],['BLOOD_DONATION.jpg'],'Community Volunteering')">🌱 Community Volunteering — Blood Donation &amp; Tree Plantation</button></div>
+  <div class="gallery-showcase-card"><div class="gallery-subhead"><h3>Event &amp; Lab Media Gallery</h3><span class="tag" id="galleryCountTag" aria-live="polite"></span></div><div class="gallery-vertical-scroll" id="dynamicGalleryGrid" aria-label="Photo, video and certificate gallery" tabindex="0"></div></div>
+  </div></section>
+  <!-- Contact / Let's Connect Section -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="contact-card-main">
+        <span class="section-tag">Let's Collaborate</span>
+        <h2 class="contact-heading">Ready to Build the Future of Robotics?</h2>
+        <p class="section-desc" style="max-width: 550px; margin: 0 auto;">
+          I welcome conversations about robotics, industrial automation, control systems, engineering research, and professional collaboration.
+        </p>
+
+        <div class="contact-details-row">
+          <div class="contact-pill-item" onclick="copyContact('pshreyas016@gmail.com')">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>pshreyas016@gmail.com</span>
+          </div>
+
+          <a href="https://www.linkedin.com/in/shreyaspatil13/" target="_blank" class="contact-pill-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+
+          <a href="https://in.pinterest.com/shreyas_le/" target="_blank" class="contact-pill-item">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.372 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345-.09.375-.291 1.199-.332 1.357-.053.211-.174.268-.401.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.631-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12 0-6.628-5.373-12-12-12z"/></svg>
+            <span>Pinterest</span>
+          </a>
+        </div>
+
+        <div style="font-size: 0.88rem; color: var(--text-muted);">
+          📍 Working in Belagavi, India • English, Marathi, Hindi, Kannada and basic German
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-brand">Shreyas Shrimandhar Patil</div>
+      <p>© 2026 Shreyas Patil. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <dialog id="capstoneDialog" aria-labelledby="capstoneDialogTitle">
+    <div class="modal-header"><h4 id="capstoneDialogTitle">Project details</h4><button type="button" class="modal-close" id="capstoneClose" aria-label="Close project details">✕</button></div>
+    <div class="capstone-dialog-grid">
+      <div><img class="capstone-dialog-image" src="assets/projects/tool-wear.jpg" alt="Cutting tool wear inspection system"><h3 class="capstone-dialog-name">Automated Cutting Tool Wear Inspection System</h3><p class="project-desc">Capstone · Feb 2025 – Mar 2026</p></div>
+      <div class="capstone-dialog-info"><h3>Technical overview</h3><p class="project-desc">Automated microscopic inspection for cutting tool wear classification and predictive maintenance.</p><ul class="capstone-details">
+              <li>3D-printed chassis and three-axis CNC positioning stage with ESP32-controlled stepper motors.</li>
+              <li>Microscopic inspection of 8–22 mm tools using up to 1000× zoom.</li>
+              <li>CNN classification achieved approximately 85% detection accuracy on sponsor-provided tool images.</li>
+              <li>Performance was limited by lighting conditions and camera angle.</li>
+              <li>First place, national-level project competition, Impetus 2025.</li>
+            </ul><a class="project-link" href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Automated_Cutting_Tool_Wear_Inspection_System" target="_blank" rel="noopener noreferrer">View Repository →</a></div>
+    </div>
+  </dialog>
+  <script>
+    (()=>{const dialog=document.getElementById('capstoneDialog'),trigger=document.getElementById('capstoneReadMore'),close=document.getElementById('capstoneClose');let overflow='';
+    trigger.addEventListener('click',()=>{if(dialog.open)return;overflow=document.body.style.overflow;dialog.showModal();document.body.style.overflow='hidden';close.focus();});
+    close.addEventListener('click',()=>dialog.close());
+    dialog.addEventListener('click',e=>{if(e.target!==dialog)return;const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();});
+    dialog.addEventListener('close',()=>{document.body.style.overflow=overflow;trigger.focus({preventScroll:true});});
+    })();
+  </script>
+  <!-- Modal for Image / Certificate Previews -->
+  <div class="modal-overlay" id="imageModal" onclick="closeImageModal(event)">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h4 id="modalTitle" style="font-family: var(--font-display); font-size: 1.1rem;">Media Preview</h4>
+        <button class="modal-close" aria-label="Close preview" onclick="closeImageModal(null)">✕</button>
+      </div>
+      <div class="modal-body">
+        <div id="modalMediaStage" class="modal-media-stage">
+        <div id="imageViewer" class="image-viewer" hidden tabindex="0" aria-label="Image preview. Use plus and minus to zoom, drag or pinch, and left or right arrows to browse.">
+          <img id="modalImg" alt="Preview" class="modal-preview-img" draggable="false" style="display:none;" />
+        </div>
+<video id="modalVideo" controls playsinline preload="metadata" class="modal-preview-video" style="display:none"></video>
+        <div id="modalFallbackNotice" style="display: none; padding: 2rem; color: var(--text-muted);">
+          <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📁</div>
+          <p><strong>Preview unavailable</strong></p>
+          <p style="font-size: 0.85rem; margin-top: 0.25rem;">This media could not be loaded. Please close the preview and try again.</p>
+        </div>
+        <div id="modalPageNav" class="modal-page-nav" role="group" aria-label="Preview navigation" hidden>
+          <button type="button" class="modal-side-arrow" id="modalPrev" aria-label="Previous preview (left arrow)" title="Previous (←)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button type="button" class="modal-side-arrow" id="modalNext" aria-label="Next preview (right arrow)" title="Next (→)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        </div>
+        </div>
+        <div id="imageZoomToolbar" class="image-zoom-toolbar" role="group" aria-label="Image zoom controls" hidden>
+          <button type="button" class="filter-btn" id="imageZoomOut" aria-label="Zoom out" title="Zoom out (−)">−</button>
+          <span id="imageZoomLevel" class="image-zoom-level" aria-live="polite">100%</span>
+          <button type="button" class="filter-btn" id="imageZoomIn" aria-label="Zoom in" title="Zoom in (+)">+</button>
+          <button type="button" class="filter-btn" id="imageZoomReset" title="Reset image to fit">Fit / Reset</button>
+          <p class="image-zoom-hint" style="flex-basis:100%">Zoom: + / −, Ctrl + scroll or pinch · Drag to move · ← / → to browse</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+    <span id="toastMsg">Email copied to clipboard!</span>
+  </div>
+
+  <!-- ==========================================================================
+       DYNAMIC ENGINE: CANVAS GRID, THEME SWITCHER, 3D TILT & COUNTERS
+       ========================================================================== -->
+  <script>
+    // --- 0. BRIGHT / DARK MODE CONTROLLER & LOCALSTORAGE PERSISTENCE ---
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+
+    // Retrieve saved theme or default to system preference
+    const savedTheme = localStorage.getItem('sp_portfolio_theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    // Light is the default priority; a user's explicit toggle choice is still remembered.
+    const initialTheme = savedTheme || 'light';
+
+    setTheme(initialTheme);
+
+    function setTheme(theme) {
+      htmlEl.setAttribute('data-theme', theme);
+      localStorage.setItem('sp_portfolio_theme', theme);
+    }
+
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', () => {
+        const currentTheme = htmlEl.getAttribute('data-theme') || 'light';
+        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+        setTheme(newTheme);
+        showToast(newTheme === 'dark' ? 'Dark Mode Activated' : 'Bright Mode Activated');
+      });
+    }
+
+    // --- 1. DYNAMIC ROBOTICS / CAD GRID & SENSOR NODE CANVAS (THEME ADAPTIVE) ---
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let scrollY = window.scrollY;
+    let targetScrollY = scrollY;
+    let mouse = { x: -1000, y: -1000, active: false };
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.scale(dpr, dpr);
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    // Floating Sensor Network Nodes
+    const NODE_COUNT = Math.min(42, Math.floor(window.innerWidth / 30));
+    const nodes = [];
+    for (let i = 0; i < NODE_COUNT; i++) {
+      nodes.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        radius: Math.random() * 2 + 1.5,
+        depth: Math.random() * 0.6 + 0.4
+      });
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      mouse.active = true;
+    });
+
+    window.addEventListener('mouseleave', () => {
+      mouse.active = false;
+    });
+
+    window.addEventListener('scroll', () => {
+      targetScrollY = window.scrollY;
+      
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+      const tracer = document.getElementById('scrollTracer');
+      if (tracer) tracer.style.width = progress + '%';
+    }, { passive: true });
+
+    function renderCanvas() {
+      scrollY += (targetScrollY - scrollY) * 0.08;
+      ctx.clearRect(0, 0, width, height);
+
+      const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+
+      // --- Draw Dynamic Coordinate Grid (Adapts to Bright/Dark theme) ---
+      const gridSize = 64;
+      const offsetX = 0;
+      const offsetY = -(scrollY * 0.35) % gridSize;
+
+      ctx.beginPath();
+      ctx.lineWidth = 1;
+      // Grid line contrast calibrated per theme
+      ctx.strokeStyle = isDark ? 'rgba(99, 102, 241, 0.12)' : 'rgba(99, 102, 241, 0.055)';
+
+      for (let x = offsetX; x <= width; x += gridSize) {
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+      }
+      for (let y = offsetY; y <= height; y += gridSize) {
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+      }
+      ctx.stroke();
+
+      // Crosshairs / Grid Intersection Marks
+      ctx.fillStyle = isDark ? 'rgba(129, 140, 248, 0.22)' : 'rgba(79, 70, 229, 0.12)';
+      for (let x = offsetX; x <= width; x += gridSize * 2) {
+        for (let y = offsetY; y <= height; y += gridSize * 2) {
+          ctx.beginPath();
+          ctx.arc(x, y, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // --- Floating Sensor Nodes & Data Connections ---
+      for (let i = 0; i < nodes.length; i++) {
+        const node = nodes[i];
+
+        node.x += node.vx;
+        node.y += node.vy;
+
+        if (node.x < 0) node.x = width;
+        if (node.x > width) node.x = 0;
+        if (node.y < 0) node.y = height;
+        if (node.y > height) node.y = 0;
+
+        const drawY = (node.y - (scrollY * node.depth * 0.15)) % height;
+        const finalY = drawY < 0 ? drawY + height : drawY;
+
+        ctx.beginPath();
+        ctx.arc(node.x, finalY, node.radius, 0, Math.PI * 2);
+        ctx.fillStyle = isDark ? 'rgba(129, 140, 248, 0.55)' : 'rgba(79, 70, 229, 0.38)';
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const other = nodes[j];
+          const otherY = (other.y - (scrollY * other.depth * 0.15)) % height;
+          const finalOtherY = otherY < 0 ? otherY + height : otherY;
+
+          const dx = node.x - other.x;
+          const dy = finalY - finalOtherY;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(node.x, finalY);
+            ctx.lineTo(other.x, finalOtherY);
+            const alpha = (1 - dist / 130) * (isDark ? 0.25 : 0.14);
+            ctx.strokeStyle = `rgba(6, 182, 212, ${alpha})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+
+        if (mouse.active) {
+          const mdx = node.x - mouse.x;
+          const mdy = finalY - mouse.y;
+          const mDist = Math.sqrt(mdx * mdx + mdy * mdy);
+
+          if (mDist < 160) {
+            ctx.beginPath();
+            ctx.moveTo(node.x, finalY);
+            ctx.lineTo(mouse.x, mouse.y);
+            const mAlpha = (1 - mDist / 160) * (isDark ? 0.42 : 0.28);
+            ctx.strokeStyle = `rgba(236, 72, 153, ${mAlpha})`;
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(renderCanvas);
+    }
+    requestAnimationFrame(renderCanvas);
+
+    // --- 2. INTERACTIVE 3D PERSPECTIVE TILT ON PROJECT CARDS ---
+    const tiltElements = document.querySelectorAll('.data-tilt');
+
+    tiltElements.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = ((y - centerY) / centerY) * -6.5;
+        const rotateY = ((x - centerX) / centerX) * 6.5;
+
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
+    });
+
+    // --- 3. ANIMATED KINETIC STAT COUNTER ---
+    const counterElements = document.querySelectorAll('.metric-number[data-target]');
+    let countersStarted = false;
+
+    function animateCounters() {
+      counterElements.forEach(el => {
+        const target = parseFloat(el.getAttribute('data-target'));
+        const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+        const suffix = el.getAttribute('data-suffix') || '';
+        const duration = 1600;
+        const startTime = performance.now();
+
+        function updateCounter(currentTime) {
+          const elapsed = currentTime - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const easeProgress = 1 - Math.pow(1 - progress, 3);
+          const currentVal = (easeProgress * target).toFixed(decimals);
+
+          el.textContent = currentVal + suffix;
+
+          if (progress < 1) {
+            requestAnimationFrame(updateCounter);
+          } else {
+            el.textContent = (target % 1 === 0 && decimals === 0 ? target : target.toFixed(decimals)) + suffix;
+          }
+        }
+
+        requestAnimationFrame(updateCounter);
+      });
+    }
+
+    const metricsBar = document.querySelector('.metrics-bar');
+    if (metricsBar) {
+      const observer = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting && !countersStarted) {
+          countersStarted = true;
+          animateCounters();
+        }
+      }, { threshold: 0.3 });
+      observer.observe(metricsBar);
+    }
+
+    // --- 4. NAVIGATION, TABS & MODALS ---
+    const mobileToggle = document.getElementById('mobileToggle');
+    const navLinks = document.getElementById('navLinks');
+    const navIndicator = document.getElementById('navActivePill');
+    function moveNavIndicator(link) {
+      if (!link || !navIndicator || window.matchMedia('(max-width: 1120px)').matches) return;
+      const listRect = navLinks.getBoundingClientRect(), linkRect = link.getBoundingClientRect();
+      navIndicator.style.width = linkRect.width + 'px';
+      navIndicator.style.transform = 'translate(' + (linkRect.left - listRect.left) + 'px, -50%)';
+    }
+    function setActiveNav(link) {
+      if (!link) return;
+      document.querySelectorAll('.nav-link').forEach(item => {
+        const active = item === link;
+        item.classList.toggle('active', active);
+        if (active) item.setAttribute('aria-current', 'location'); else item.removeAttribute('aria-current');
+      });
+      moveNavIndicator(link);
+    }
+    mobileToggle.addEventListener('click', () => {
+      const expanded = navLinks.classList.toggle('show');
+      mobileToggle.setAttribute('aria-expanded', String(expanded));
+    });
+    document.querySelectorAll('.nav-link').forEach(link => link.addEventListener('click', () => {
+      setActiveNav(link); navLinks.classList.remove('show'); mobileToggle.setAttribute('aria-expanded', 'false');
+    }));
+    window.addEventListener('resize', () => moveNavIndicator(document.querySelector('.nav-link.active')));
+    requestAnimationFrame(() => setActiveNav(document.querySelector('.nav-link.active') || document.querySelector('.nav-link[href="#home"]')));
+
+    const filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
+    const projectCards = document.querySelectorAll('.project-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        projectCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'flex';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    function copyContact(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast('Copied "' + text + '" to clipboard!');
+      }).catch(() => {
+        showToast('Email: ' + text);
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMsg');
+      toastMsg.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    const imageModal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImg'), modalVideo = document.getElementById('modalVideo'), modalTitle = document.getElementById('modalTitle'), modalFallback = document.getElementById('modalFallbackNotice');
+    const modalPageNav = document.getElementById('modalPageNav'), modalPrev = document.getElementById('modalPrev'), modalNext = document.getElementById('modalNext');
+    let previewPages=[], previewIndex=0, galleryPreview=null, lastFocus=null, previousOverflow='';
+    let galleryMetadata=new Map(),gallerySources=null, galleryRemote=false;
+    const safePath=p=>{const encoded=p.split('/').map(encodeURIComponent).join('/');if(!p.startsWith('assets/gallery/'))return encoded;const name=p.slice('assets/gallery/'.length),item=galleryMetadata.get(name);return galleryRemote||!initialGallery.includes(name)?'https://raw.githubusercontent.com/Shreyas1305/Shreyas1305.github.io/main/'+encoded+(item?.sha256?'?v='+item.sha256:''):encoded;};
+    function openSourcePreviews(ids,fallback,title){const names=gallerySources?ids.flatMap(id=>gallerySources[id]||[]):fallback;const paths=[...new Set(names)].map(n=>'assets/gallery/'+n);if(paths.length)openPages(paths,title);else {showModal(title);resetMedia();galleryPreview=null;previewPages=[];modalPageNav.hidden=true;modalFallback.style.display='block';}}
+
+    const imageViewer=document.getElementById('imageViewer'),zoomToolbar=document.getElementById('imageZoomToolbar');
+    const zoomIn=document.getElementById('imageZoomIn'),zoomOut=document.getElementById('imageZoomOut'),zoomReset=document.getElementById('imageZoomReset'),zoomLevel=document.getElementById('imageZoomLevel');
+    const MAX_IMAGE_ZOOM=5;
+    let imageScale=1,panX=0,panY=0;
+    const imagePointers=new Map();
+    const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+    // Calculate the fitted image from its intrinsic dimensions, not grid track sizing.
+    function fitImageSize(nw,nh,vw,vh){
+      if(!(nw>0&&nh>0&&vw>0&&vh>0))return {width:0,height:0};
+      const fit=Math.min(vw/nw,vh/nh,1);
+      return {width:nw*fit,height:nh*fit};
+    }
+    function paintImageZoom(){
+      const vw=imageViewer.clientWidth,vh=imageViewer.clientHeight;
+      const fit=fitImageSize(modalImg.naturalWidth,modalImg.naturalHeight,vw,vh);
+      if(fit.width>0){
+        modalImg.style.width=fit.width+'px';modalImg.style.height=fit.height+'px';
+      }
+      const maxX=Math.max(0,(fit.width*imageScale-vw)/2);
+      const maxY=Math.max(0,(fit.height*imageScale-vh)/2);
+      panX=clamp(panX,-maxX,maxX);panY=clamp(panY,-maxY,maxY);
+      modalImg.style.transform='translate(-50%,-50%) translate('+panX+'px,'+panY+'px) scale('+imageScale+')';
+      zoomLevel.textContent=Math.round(imageScale*100)+'%';
+      zoomOut.disabled=imageScale<=1;zoomIn.disabled=imageScale>=MAX_IMAGE_ZOOM;
+      imageViewer.classList.toggle('is-zoomed',imageScale>1);
+      imageViewer.classList.toggle('is-dragging',imageScale>1&&imagePointers.size>0);
+    }
+    function resetImageZoom(){
+      for(const id of imagePointers.keys()){if(imageViewer.hasPointerCapture(id))imageViewer.releasePointerCapture(id);}
+      imagePointers.clear();imageScale=1;panX=0;panY=0;paintImageZoom();
+    }
+    function changeImageZoom(next,fromX=0,fromY=0,toX=fromX,toY=fromY){
+      const target=clamp(next,1,MAX_IMAGE_ZOOM),ratio=target/imageScale;
+      panX=toX-(fromX-panX)*ratio;panY=toY-(fromY-panY)*ratio;
+      imageScale=target;if(imageScale===1){panX=0;panY=0;}paintImageZoom();
+    }
+    function viewerPoint(e){const rect=imageViewer.getBoundingClientRect();return{x:e.clientX-rect.left-rect.width/2,y:e.clientY-rect.top-rect.height/2};}
+    function imageIsVisible(){return imageModal.classList.contains('active')&&!imageViewer.hidden;}
+    zoomIn.onclick=()=>changeImageZoom(imageScale*1.25);
+    zoomOut.onclick=()=>changeImageZoom(imageScale/1.25);
+    zoomReset.onclick=resetImageZoom;
+    imageViewer.addEventListener('wheel',e=>{
+      if(!imageIsVisible()||(!e.ctrlKey&&!e.metaKey&&imageScale===1))return;
+      e.preventDefault();const p=viewerPoint(e),delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?imageViewer.clientHeight:1);
+      changeImageZoom(imageScale*Math.exp(clamp(-delta*.002,-1,1)),p.x,p.y);
+    },{passive:false});
+    imageViewer.addEventListener('dblclick',e=>{
+      if(!imageIsVisible())return;
+      const p=viewerPoint(e);changeImageZoom(imageScale>1?1:2.5,p.x,p.y);
+    });
+    imageViewer.addEventListener('pointerdown',e=>{
+      if(!imageIsVisible()||(e.pointerType==='mouse'&&e.button!==0)||imagePointers.size>=2)return;
+      imagePointers.set(e.pointerId,viewerPoint(e));imageViewer.setPointerCapture(e.pointerId);paintImageZoom();
+    });
+    imageViewer.addEventListener('pointermove',e=>{
+      if(!imagePointers.has(e.pointerId))return;
+      const old=imagePointers.get(e.pointerId),p=viewerPoint(e);
+      if(imagePointers.size===2){
+        const other=[...imagePointers.entries()].find(([id])=>id!==e.pointerId)[1];
+        const before=Math.hypot(old.x-other.x,old.y-other.y),after=Math.hypot(p.x-other.x,p.y-other.y);
+        if(before>2)changeImageZoom(imageScale*after/before,(old.x+other.x)/2,(old.y+other.y)/2,(p.x+other.x)/2,(p.y+other.y)/2);
+      }else if(imageScale>1){panX+=p.x-old.x;panY+=p.y-old.y;paintImageZoom();}
+      imagePointers.set(e.pointerId,p);
+    });
+    function endImagePointer(e){imagePointers.delete(e.pointerId);paintImageZoom();}
+    for(const name of ['pointerup','pointercancel','lostpointercapture'])imageViewer.addEventListener(name,endImagePointer);
+    imageViewer.addEventListener('keydown',e=>{
+      if(!imageIsVisible())return;
+      if(e.key==='+'||e.key==='='){e.preventDefault();changeImageZoom(imageScale*1.25);}
+      else if(e.key==='-'){e.preventDefault();changeImageZoom(imageScale/1.25);}
+      else if(e.key==='0'||e.key==='Home'){e.preventDefault();resetImageZoom();}
+      else if(imageScale>1&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)&&(!galleryPreview||e.shiftKey||e.key==='ArrowUp'||e.key==='ArrowDown')){
+        e.preventDefault();e.stopPropagation();const step=45;
+        if(e.key==='ArrowLeft')panX+=step;if(e.key==='ArrowRight')panX-=step;
+        if(e.key==='ArrowUp')panY+=step;if(e.key==='ArrowDown')panY-=step;paintImageZoom();
+      }
+    });
+    window.addEventListener('resize',()=>{if(imageIsVisible())paintImageZoom();});
+    if(typeof ResizeObserver==='function')new ResizeObserver(()=>{if(imageIsVisible())paintImageZoom();}).observe(imageViewer);
+    function resetMedia(){resetImageZoom();imageViewer.hidden=true;zoomToolbar.hidden=true;modalImg.removeAttribute('src');modalImg.style.width='';modalImg.style.height='';modalImg.style.display='none';modalVideo.pause();modalVideo.removeAttribute('src');modalVideo.load();modalVideo.style.display='none';modalFallback.style.display='none';}
+    modalImg.onload=()=>{if(modalImg.hasAttribute('src')&&imageModal.classList.contains('active')){modalImg.style.display='block';modalFallback.style.display='none';imageViewer.hidden=false;zoomToolbar.hidden=false;resetImageZoom();}};
+    modalImg.onerror=()=>{if(modalImg.hasAttribute('src')){modalImg.style.display='none';imageViewer.hidden=true;zoomToolbar.hidden=true;resetImageZoom();modalFallback.style.display='block';}};
+    modalVideo.onerror=()=>{if(modalVideo.hasAttribute('src')){modalVideo.style.display='none';modalFallback.style.display='block';}};
+    function showModal(title){if(!imageModal.classList.contains('active')){lastFocus=document.activeElement;previousOverflow=document.body.style.overflow;document.body.style.overflow='hidden';}modalTitle.textContent=title||'Media preview';imageModal.setAttribute('role','dialog');imageModal.setAttribute('aria-modal','true');imageModal.setAttribute('aria-labelledby','modalTitle');imageModal.classList.add('active');imageModal.querySelector('.modal-close').focus();}
+    function updatePreviewNav(total,index){
+      modalPageNav.hidden=total<2;
+      modalPrev.disabled=index<=0;modalNext.disabled=index>=total-1;
+    }
+    function showPage(){
+      resetMedia();
+      updatePreviewNav(previewPages.length,previewIndex);
+      modalImg.alt=modalTitle.textContent+(previewPages.length>1?' — page '+(previewIndex+1):'');
+      modalImg.src=safePath(previewPages[previewIndex]);
+    }
+    function showGalleryItem(){
+      const item=galleryPreview.items[galleryPreview.index];
+      resetMedia();
+      modalTitle.textContent=item.title;
+      updatePreviewNav(galleryPreview.items.length,galleryPreview.index);
+      if(item.video){
+        modalVideo.style.display='block';
+        modalVideo.src=safePath(item.src);
+        modalVideo.play().catch(()=>{});
+      }else{
+        modalImg.alt=item.title;
+        modalImg.src=safePath(item.src);
+      }
+    }
+    function openGalleryPreview(items,index){
+      if(!items.length||!items[index])return;
+      previewPages=[];previewIndex=0;
+      galleryPreview={items:items.slice(),index};
+      showModal(items[index].title);
+      showGalleryItem();
+    }
+    function openPages(pages,title){if(!pages.length)return;galleryPreview=null;previewPages=pages;previewIndex=0;showModal(title);showPage();}
+    function openImageModal(src,title){openPages([src],title);}
+    function openMediaModal(src,title,type){if(type!=='video'){openImageModal(src,title);return;}galleryPreview=null;previewPages=[];resetMedia();modalPageNav.hidden=true;showModal(title);modalVideo.style.display='block';modalVideo.src=safePath(src);modalVideo.play().catch(()=>{});}
+    function movePreview(step){
+      if(galleryPreview){
+        const next=galleryPreview.index+step;
+        if(next>=0&&next<galleryPreview.items.length){galleryPreview.index=next;showGalleryItem();}
+      }else{
+        const next=previewIndex+step;
+        if(next>=0&&next<previewPages.length){previewIndex=next;showPage();}
+      }
+      // Move focus to the available control when the current one reaches an endpoint.
+      if(document.activeElement===modalPrev&&modalPrev.disabled&&!modalNext.disabled)modalNext.focus({preventScroll:true});
+      else if(document.activeElement===modalNext&&modalNext.disabled&&!modalPrev.disabled)modalPrev.focus({preventScroll:true});
+    }
+    modalPrev.onclick=()=>movePreview(-1);modalNext.onclick=()=>movePreview(1);
+    function closeImageModal(e){if(e&&e.target!==imageModal&&!e.target.classList.contains('modal-close'))return;if(!imageModal.classList.contains('active'))return;imageModal.classList.remove('active');resetMedia();document.body.style.overflow=previousOverflow;previewPages=[];galleryPreview=null;if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});}
+    // Capture plain arrows for gallery browsing even when the video player or zoomed image has focus.
+    document.addEventListener('keydown',e=>{
+      if(!imageModal.classList.contains('active')||!galleryPreview||galleryPreview.items.length<2||e.shiftKey||e.altKey||e.ctrlKey||e.metaKey)return;
+      if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+        e.preventDefault();e.stopPropagation();
+        movePreview(e.key==='ArrowLeft'?-1:1);
+      }
+    },true);
+    document.addEventListener('keydown',e=>{
+      if(!imageModal.classList.contains('active'))return;
+      if(e.key==='Escape'){closeImageModal(null);return;}
+      if(galleryPreview||e.defaultPrevented||e.target===modalVideo||modalVideo.contains(e.target))return;
+      if(previewPages.length>1&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();movePreview(e.key==='ArrowLeft'?-1:1);}
+    });
+    const initialGallery=["IMPETUS 2K23.jpg","IMPETUS 2K24.jpg","PLACE_MASTER.jpg","INNOVATION 2K25.jpg","VOLKSFEST .jpg","BLOOD_DONATION.jpg","DIPEX.jpg","CERTIFICATIONS_OF_PATICIPATE-page-1.jpg","CERTIFICATIONS_OF_PATICIPATE-page-2.jpg","CERTIFICATIONS_OF_PATICIPATE-page-3.jpg","CERTIFICATIONS_OF_PATICIPATE-page-4.jpg","CERTIFICATIONS_OF_PATICIPATE-page-5.jpg","CERTIFICATIONS_OF_PATICIPATE-page-6.jpg","CERTIFICATIONS_OF_PATICIPATE-page-7.jpg","20250409_174046.jpg","IMG_20260513_161232.jpg","IMG-20260414-WA0002.jpg","20241017_124811.jpg","IMG-20250328-WA0024.jpg","20250329_160159.jpg","IMG_2268.JPG","20250428_200307.jpg","285A7399.JPG","IMG-20250925-WA0005.jpg","20251001_153036.jpg","20251001_153254.jpg","20251001_153910.jpg","IMG_20260513_114937.jpg","VN20250413_200518.mp4"];
+    const imageExtensions=/\.(jpe?g|png|webp|gif)$/i,videoExtensions=/\.(mp4|webm|ogg)$/i;
+    // Each exported certificate page has its own gallery tile.
+    const documentPagePattern=/^(.+)-page-(\d+)\.(jpe?g|png|webp)$/i;
+    function renderGallery(names){
+      const grid=document.getElementById('dynamicGalleryGrid'),count=document.getElementById('galleryCountTag');
+      const files=[...new Set(names)].filter(n=>typeof n==='string'&&!n.includes('/')&&!n.includes('\\')&&(imageExtensions.test(n)||videoExtensions.test(n)));
+      const docs=new Set(['IMPETUS 2K23.jpg','IMPETUS 2K24.jpg','PLACE_MASTER.jpg','INNOVATION 2K25.jpg','VOLKSFEST .jpg','BLOOD_DONATION.jpg','DIPEX.jpg']);
+      const entries=files.map(n=>{
+        const page=n.match(documentPagePattern);
+        const title=page?(page[1]==='CERTIFICATIONS_OF_PATICIPATE'?'Participation certificate':page[1].replace(/_/g,' '))+' — Page '+Number(page[2]):n.replace(/\.[^.]+$/,'');
+        return {name:n,title,pages:[n],doc:galleryMetadata.get(n)?.category==='certificate'||docs.has(n)||!!page,video:videoExtensions.test(n)};
+      });
+      entries.sort((a,b)=>Number(a.doc)-Number(b.doc)||(a.doc&&b.doc?a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'}):0));
+      const oldScroll=grid.scrollTop;grid.replaceChildren();count.textContent=entries.length+' media items';
+      const galleryItems=entries.map(item=>({src:'assets/gallery/'+item.name,title:item.title,video:item.video}));
+      for(const [index,item] of entries.entries()){const tile=document.createElement('button');tile.type='button';tile.className='gallery-tile'+(item.doc?' document':'');tile.setAttribute('aria-label','Preview '+item.title);
+        const src='assets/gallery/'+item.pages[0],media=document.createElement(item.video?'video':'img');media.src=safePath(src);
+        if(item.video){media.preload='metadata';media.muted=true;media.playsInline=true;}else{media.loading='lazy';media.decoding='async';media.alt=item.title;}
+        media.onerror=()=>{media.remove();const fallback=document.createElement('span');fallback.className='media-error';fallback.textContent='Preview unavailable';tile.prepend(fallback);};
+        tile.appendChild(media);
+        if(item.video){const badge=document.createElement('span');badge.className='media-badge';badge.textContent='▶';tile.appendChild(badge);}
+        tile.onclick=()=>openGalleryPreview(galleryItems,index);grid.appendChild(tile);
+      }grid.scrollTop=oldScroll;
+    }
+    renderGallery(initialGallery);
+    // The latest manifest is authoritative, including removals; never union stale filenames.
+    function applyGalleryManifest(data,remote){
+      if(Array.isArray(data)){galleryMetadata=new Map();gallerySources=null;galleryRemote=remote;renderGallery(data);return true;}
+      if(data?.version!==2||!Array.isArray(data.items)||!data.sources||!data.items.every(x=>typeof x.name==='string'&&typeof x.sha256==='string'))return false;
+      galleryMetadata=new Map(data.items.map(x=>[x.name,x]));gallerySources=data.sources;galleryRemote=remote;
+      renderGallery(data.items.map(x=>x.name));return true;
+    }
+    (async()=>{
+      try{const r=await fetch('https://raw.githubusercontent.com/Shreyas1305/Shreyas1305.github.io/main/assets/gallery/manifest.json?t='+Date.now(),{cache:'no-store'});if(r.ok&&applyGalleryManifest(await r.json(),true))return;}catch(_){}
+      try{const r=await fetch('assets/gallery/manifest.json',{cache:'no-store'});if(r.ok)applyGalleryManifest(await r.json(),false);}catch(_){}
+    })();
+    function syncActiveSection() {
+      const scrollPos = window.scrollY + 190;
+      const sections = [...document.querySelectorAll('section[id]')];
+      let current = sections[0];
+      for (const section of sections) { if (section.offsetTop <= scrollPos) current = section; else break; }
+      if (current) {
+        const link = document.querySelector('.nav-link[href="#' + current.id + '"]');
+        if (link) setActiveNav(link);
+      }
+    }
+    window.addEventListener('scroll', syncActiveSection, { passive: true });
+    window.addEventListener('load', syncActiveSection);
+    syncActiveSection();;
+  </script>
+</body>
+</html>
