@@ -262,6 +262,30 @@
     @media(max-width:850px){.awards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:560px){.awards-grid{grid-template-columns:1fr;gap:.75rem}.awards-grid .compact-timeline-item{min-height:0;padding:1rem}}
 
+    /* Education timeline: horizontal rail with three milestones */
+    #education .compact-timeline{
+      display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem;
+      position:relative;max-width:1100px;margin:0 auto;padding:2.1rem 0 0;
+    }
+    #education .compact-timeline::before{
+      content:"";position:absolute;top:.45rem;left:8%;right:8%;bottom:auto;
+      width:auto;height:1px;background:var(--border-color);
+    }
+    #education .compact-timeline-item{
+      display:block;min-width:0;margin:0;padding:0;border:0;
+    }
+    #education .compact-timeline-item::before{
+      left:1.15rem;top:-1.97rem;width:9px;height:9px;
+    }
+    @media(max-width:680px){
+      #education .compact-timeline{
+        display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,82%);
+        grid-template-columns:none;overflow-x:auto;overscroll-behavior-inline:contain;
+        scroll-snap-type:x proximity;padding:2.1rem .15rem .75rem;
+      }
+      #education .compact-timeline-item{scroll-snap-align:start}
+    }
+
     /* ==========================================================================
        HERO SECTION
        ========================================================================== */
@@ -1680,7 +1704,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
             </div>
           </div>
           <div class="project-body"><p class="project-subheading">Machine Learning · CNN</p>
-            <div class="project-card-actions"><button type="button" class="project-preview-btn" data-project-index="0">Preview details <span aria-hidden="true">↗</span></button>
+            <div class="project-card-actions"><button type="button" class="project-preview-btn" data-project-index="0">Read More <span aria-hidden="true">↗</span></button>
             <a class="project-repo-btn" href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Automated_Cutting_Tool_Wear_Inspection_System" target="_blank" rel="noopener noreferrer">View Repository <span aria-hidden="true">↗</span></a></div>
           </div></article>
         <article class="project-card project-card-minimal" data-category="industrial">
@@ -1694,7 +1718,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
             </div>
           </div>
           <div class="project-body"><p class="project-subheading">Fanuc RoboGuide · Industrial Robotics</p>
-            <div class="project-card-actions"><button type="button" class="project-preview-btn" data-project-index="1">Preview details <span aria-hidden="true">↗</span></button>
+            <div class="project-card-actions"><button type="button" class="project-preview-btn" data-project-index="1">Read More <span aria-hidden="true">↗</span></button>
             <a class="project-repo-btn" href="https://github.com/Shreyas1305/Portfolio/tree/main/Fanuc%20RoboGuide" target="_blank" rel="noopener noreferrer">View Repository <span aria-hidden="true">↗</span></a></div>
           </div></article>
         <article class="project-card project-card-minimal" data-category="embedded">
@@ -1708,7 +1732,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
             </div>
           </div>
           <div class="project-body"><p class="project-subheading">ESP32 · C++ Firmware</p>
-            <div class="project-card-actions"><button type="button" class="project-preview-btn" data-project-index="2">Preview details <span aria-hidden="true">↗</span></button>
+            <div class="project-card-actions"><button type="button" class="project-preview-btn" data-project-index="2">Read More <span aria-hidden="true">↗</span></button>
             <a class="project-repo-btn" href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/4-DOF_Articulated_Robot_Development" target="_blank" rel="noopener noreferrer">View Repository <span aria-hidden="true">↗</span></a></div>
           </div></article>
         <article class="project-card project-card-minimal" data-category="embedded">
@@ -1722,7 +1746,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
             </div>
           </div>
           <div class="project-body"><p class="project-subheading">Arduino · Theo Jansen Linkage</p>
-            <div class="project-card-actions"><button type="button" class="project-preview-btn" data-project-index="3">Preview details <span aria-hidden="true">↗</span></button>
+            <div class="project-card-actions"><button type="button" class="project-preview-btn" data-project-index="3">Read More <span aria-hidden="true">↗</span></button>
             <a class="project-repo-btn" href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Octopod" target="_blank" rel="noopener noreferrer">View Repository <span aria-hidden="true">↗</span></a></div>
           </div></article>
         <article class="project-card project-card-minimal" data-category="ai">
@@ -1736,7 +1760,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
             </div>
           </div>
           <div class="project-body"><p class="project-subheading">Assistive Robotics · Voice Control</p>
-            <div class="project-card-actions"><button type="button" class="project-preview-btn" data-project-index="4">Preview details <span aria-hidden="true">↗</span></button>
+            <div class="project-card-actions"><button type="button" class="project-preview-btn" data-project-index="4">Read More <span aria-hidden="true">↗</span></button>
             <a class="project-repo-btn" href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Voice_Operated_Bionic_Hand" target="_blank" rel="noopener noreferrer">View Repository <span aria-hidden="true">↗</span></a></div>
           </div></article>
         <article class="project-card project-card-minimal" data-category="industrial">
@@ -1750,7 +1774,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
             </div>
           </div>
           <div class="project-body"><p class="project-subheading">Parallel Kinematics · ESP32</p>
-            <div class="project-card-actions"><button type="button" class="project-preview-btn" data-project-index="5">Preview details <span aria-hidden="true">↗</span></button>
+            <div class="project-card-actions"><button type="button" class="project-preview-btn" data-project-index="5">Read More <span aria-hidden="true">↗</span></button>
             <a class="project-repo-btn" href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Delta_Robot" target="_blank" rel="noopener noreferrer">View Repository <span aria-hidden="true">↗</span></a></div>
           </div></article>
         <article class="project-card project-card-minimal" data-category="industrial">
@@ -1764,7 +1788,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
             </div>
           </div>
           <div class="project-body"><p class="project-subheading">ROS 2 · C++ / Python</p>
-            <div class="project-card-actions"><button type="button" class="project-preview-btn" data-project-index="6">Preview details <span aria-hidden="true">↗</span></button>
+            <div class="project-card-actions"><button type="button" class="project-preview-btn" data-project-index="6">Read More <span aria-hidden="true">↗</span></button>
             <a class="project-repo-btn" href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/ROS" target="_blank" rel="noopener noreferrer">View Repository <span aria-hidden="true">↗</span></a></div>
           </div></article>
         <article class="project-card project-card-minimal" data-category="embedded">
@@ -1778,7 +1802,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
             </div>
           </div>
           <div class="project-body"><p class="project-subheading">IoT Telemetry · GPS NEO-6M</p>
-            <div class="project-card-actions"><button type="button" class="project-preview-btn" data-project-index="7">Preview details <span aria-hidden="true">↗</span></button>
+            <div class="project-card-actions"><button type="button" class="project-preview-btn" data-project-index="7">Read More <span aria-hidden="true">↗</span></button>
             <a class="project-repo-btn" href="https://github.com/Shreyas1305/Portfolio/tree/main/Projects/Tracking_System_Using_IOT" target="_blank" rel="noopener noreferrer">View Repository <span aria-hidden="true">↗</span></a></div>
           </div></article>
       </div>
