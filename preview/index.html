@@ -136,7 +136,7 @@ img{max-width:100%;display:block}
 .project-media{order:2;position:relative;height:190px;min-height:190px;overflow:hidden;border-top:2px solid #111;border-bottom:2px solid #111;border-radius:0;background:#d1d1d1}
 .project-img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%);transition:filter .35s,transform .5s}
 .project-card:hover .project-img{filter:grayscale(0);transform:scale(1.04)}
-.project-fallback-art{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:repeating-linear-gradient(135deg,#d9d9d9 0,#d9d9d9 7px,#eee 7px,#eee 14px);color:#111}
+.project-fallback-art{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:repeating-linear-gradient(135deg,#d9d9d9 0,#d9d9d9 7px,#eee 7px,#eee 14px);color:#111}
 .art-badge-icon{font-size:30px}
 .art-title{font-size:12px;font-weight:1000;letter-spacing:.08em;text-transform:uppercase}
 .project-body{order:3;padding:14px 18px 17px;display:flex;flex-direction:column;gap:14px;flex:1}
@@ -1527,6 +1527,14 @@ body[data-theme="dark"]{background:#fff;color:#111}
       },{passive:true});
     });
   }
+  document.querySelectorAll('.project-media').forEach(media=>{
+    const fallback=media.querySelector('.project-fallback-art'),img=media.querySelector('img');
+    if(!fallback)return;
+    if(!img){fallback.style.display='flex';return}
+    const showFallback=()=>{fallback.style.display='flex'};
+    img.addEventListener('error',showFallback);
+    if(img.complete&&img.naturalWidth===0)showFallback();
+  });
   const revealTargets=document.querySelectorAll('.section-header,.experience-card,.compact-timeline-item,.project-card,.skill-card,.achieve-card,.gallery-showcase-card,.contact-card-main');
   revealTargets.forEach(el=>el.classList.add('reveal-ready'));
   if('IntersectionObserver' in window){
