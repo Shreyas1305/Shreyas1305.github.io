@@ -1465,6 +1465,47 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
     .project-dialog-repo{display:inline-flex;align-items:center;gap:.4rem;padding:.65rem .95rem;border-radius:999px;background:var(--primary);color:#fff;font-size:.82rem;font-weight:700}.project-dialog-repo:hover{color:#fff;filter:brightness(1.08)}
     @media(max-width:650px){.project-card-heading{min-height:0;padding-bottom:.7rem}.project-dialog-layout{grid-template-columns:1fr;gap:1rem;padding:1rem}.project-dialog-image{max-height:32vh}.project-dialog-title{font-size:1.1rem}}
     @media(prefers-reduced-motion:reduce){#projectDetailsDialog,#projectDetailsDialog::backdrop{transition:none!important}}
+
+    /* Compact sizing pass — reduce the footprint of cards throughout the portfolio */
+    .projects-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1.15rem}
+    .project-card-minimal{border-radius:15px}
+    .project-card-heading{padding:.85rem .95rem .1rem;min-height:4rem}
+    .project-card-minimal .project-name{font-size:.94rem;line-height:1.35}
+    .project-card-minimal .project-media{height:155px;flex-basis:155px}
+    .project-card-minimal .project-body{padding:.75rem .9rem .9rem;gap:.6rem}
+    .project-card-actions{gap:.45rem}
+    .project-preview-btn,.project-repo-btn{min-height:32px;padding:.38rem .58rem;font-size:.71rem}
+    .experience-grid{gap:1rem;max-width:1000px}
+    .experience-card{padding:1.1rem;gap:.5rem}
+    .experience-card h3{font-size:1.12rem}
+    .experience-card ul{font-size:.84rem;line-height:1.52;gap:.35rem;margin:.25rem 0 .55rem}
+    .skills-grid{gap:.8rem}
+    .skill-media{height:120px}
+    .skill-card-body{padding:.8rem}
+    .skill-card-title{font-size:.95rem}
+    .achieve-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,275px),1fr));gap:1.2rem}
+    .achieve-media{height:150px}
+    .achieve-body{padding:1rem}
+    .achieve-content h4{font-size:1rem}
+    .gallery-showcase-card{padding:1.1rem}
+    .gallery-subhead h3{font-size:1.15rem}
+    .gallery-vertical-scroll{grid-template-columns:repeat(auto-fill,minmax(min(185px,100%),1fr));gap:.75rem;max-height:430px}
+    .media-badge{font-size:.72rem;padding:.25rem .5rem}
+    .hero-card{max-width:350px;padding:.8rem}
+    .profile-img-container{height:350px}
+    .metrics-grid{gap:1rem;padding:1.35rem 1.5rem}
+    .metric-number{font-size:2rem}
+    .contact-card-main{padding:2.6rem 1.8rem}
+    @media(max-width:680px){
+      .projects-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:.9rem}
+      .experience-grid{grid-template-columns:1fr}
+      .experience-card{padding:1rem}
+      .metrics-grid{padding:1rem .8rem;gap:.65rem}
+      .metric-number{font-size:1.7rem}
+      .contact-card-main{padding:2rem 1.1rem}
+      .profile-img-container{height:320px}
+    }
+
 </style>
 </head>
 <body>
@@ -1933,7 +1974,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
   <section class="section compact-section" id="achievements">
     <div class="container">
       <div class="section-header"><span class="section-tag">Recognition</span><h2 class="section-title">Honors &amp; Competition Wins</h2></div>
-      <div class="awards-grid" aria-label="Honors and competition wins">
+      <div class="compact-timeline" aria-label="Honors and competition wins">
         <article class="compact-timeline-item"><div class="compact-timeline-main"><div class="compact-timeline-meta"><span>2025</span><span class="compact-timeline-badge">National First Place</span></div><h3 class="compact-timeline-heading">Winner — Project Competition</h3><p class="compact-timeline-detail">Impetus 2025 · National Level Engineering Project Showcase</p></div><button class="compact-timeline-action" onclick="openImageModal('assets/awards/award-impetus2025.jpg', 'Winner – Project Competition (Impetus 2025)')">View proof ↗</button></article>
         <article class="compact-timeline-item"><div class="compact-timeline-main"><div class="compact-timeline-meta"><span>2025</span><span class="compact-timeline-badge">Runner-Up</span></div><h3 class="compact-timeline-heading">Fusion Master — 3D CAD Modeling</h3><p class="compact-timeline-detail">Impetus 2025 · National 3D CAD Modeling Championship</p></div><button class="compact-timeline-action" onclick="openImageModal('assets/awards/award-fusion2025.jpg', 'Runner-Up – Fusion Master (Impetus 2025)')">View proof ↗</button></article>
         <article class="compact-timeline-item"><div class="compact-timeline-main"><div class="compact-timeline-meta"><span>2025</span><span class="compact-timeline-badge">National First Place</span></div><h3 class="compact-timeline-heading">Winner — E-CAD Mania</h3><p class="compact-timeline-detail">Innovation 2025 · National Level Electrical CAD Competition</p></div><button class="compact-timeline-action" onclick="openImageModal('assets/awards/award-ecad2025.jpg', 'Winner – E-CAD Mania (Innovation 2025)')">View proof ↗</button></article>
