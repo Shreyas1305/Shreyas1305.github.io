@@ -248,6 +248,20 @@
     .compact-timeline-action:hover{color:var(--primary-light);text-decoration:underline}
     @media(max-width:600px){.compact-section{padding:2.7rem 0}.compact-section .section-header{margin-bottom:1.35rem}.compact-timeline{padding-left:1.35rem}.compact-timeline-item{gap:.6rem;padding-bottom:.9rem;margin-bottom:.85rem}.compact-timeline-item::before{left:-1.35rem}.compact-timeline-heading{font-size:.94rem}.compact-timeline-detail{font-size:.82rem}.compact-timeline-action{font-size:.75rem}}
 
+
+    /* Honors: show every award at once in a responsive card grid */
+    .awards-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;max-width:1100px;margin:0 auto}
+    .awards-grid .compact-timeline-item{min-width:0;min-height:170px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:.7rem;margin:0;padding:1.15rem 1.2rem;border:1px solid var(--border-color);border-radius:var(--radius-lg);background:var(--bg-surface);box-shadow:var(--shadow-sm);transition:var(--transition-base)}
+    .awards-grid .compact-timeline-item:hover{transform:translateY(-3px);border-color:var(--border-focus);box-shadow:var(--shadow-card)}
+    .awards-grid .compact-timeline-item::before{display:none}
+    .awards-grid .compact-timeline-main{flex:1 1 auto}
+    .awards-grid .compact-timeline-meta{gap:.4rem .55rem;font-size:.7rem}
+    .awards-grid .compact-timeline-heading{font-size:.96rem}
+    .awards-grid .compact-timeline-detail{font-size:.81rem}
+    .awards-grid .compact-timeline-action{align-self:flex-start;margin-top:auto;padding:.2rem 0}
+    @media(max-width:850px){.awards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.awards-grid{grid-template-columns:1fr;gap:.75rem}.awards-grid .compact-timeline-item{min-height:0;padding:1rem}}
+
     /* ==========================================================================
        HERO SECTION
        ========================================================================== */
@@ -1895,7 +1909,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
   <section class="section compact-section" id="achievements">
     <div class="container">
       <div class="section-header"><span class="section-tag">Recognition</span><h2 class="section-title">Honors &amp; Competition Wins</h2></div>
-      <div class="compact-timeline" aria-label="Honors and competition wins timeline">
+      <div class="awards-grid" aria-label="Honors and competition wins">
         <article class="compact-timeline-item"><div class="compact-timeline-main"><div class="compact-timeline-meta"><span>2025</span><span class="compact-timeline-badge">National First Place</span></div><h3 class="compact-timeline-heading">Winner — Project Competition</h3><p class="compact-timeline-detail">Impetus 2025 · National Level Engineering Project Showcase</p></div><button class="compact-timeline-action" onclick="openImageModal('assets/awards/award-impetus2025.jpg', 'Winner – Project Competition (Impetus 2025)')">View proof ↗</button></article>
         <article class="compact-timeline-item"><div class="compact-timeline-main"><div class="compact-timeline-meta"><span>2025</span><span class="compact-timeline-badge">Runner-Up</span></div><h3 class="compact-timeline-heading">Fusion Master — 3D CAD Modeling</h3><p class="compact-timeline-detail">Impetus 2025 · National 3D CAD Modeling Championship</p></div><button class="compact-timeline-action" onclick="openImageModal('assets/awards/award-fusion2025.jpg', 'Runner-Up – Fusion Master (Impetus 2025)')">View proof ↗</button></article>
         <article class="compact-timeline-item"><div class="compact-timeline-main"><div class="compact-timeline-meta"><span>2025</span><span class="compact-timeline-badge">National First Place</span></div><h3 class="compact-timeline-heading">Winner — E-CAD Mania</h3><p class="compact-timeline-detail">Innovation 2025 · National Level Electrical CAD Competition</p></div><button class="compact-timeline-action" onclick="openImageModal('assets/awards/award-ecad2025.jpg', 'Winner – E-CAD Mania (Innovation 2025)')">View proof ↗</button></article>
