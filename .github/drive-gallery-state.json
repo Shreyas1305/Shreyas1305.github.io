@@ -11,6 +11,17 @@
       "render_version": 0,
       "sha256": "28631fba1157e6e2760ce6c334c1151b858375a504ac4519c5686aeedf825516"
     },
+    "10mYbbftxBg8phIyrIYbCKXrLgJmsyhG2": {
+      "canonical": "10mYbbftxBg8phIyrIYbCKXrLgJmsyhG2",
+      "category": "photos",
+      "missing": 0,
+      "name": "WhatsApp Video 2026-08-28 at 20.33.09.mp4",
+      "outputs": [
+        "WhatsApp Video 2026-08-28 at 20.33.09.mp4"
+      ],
+      "render_version": 0,
+      "sha256": "ebf720e4a8a51303553e77bab7e37a414789103ea8e3217c0f446a1fb6448170"
+    },
     "11LVyDv-C2dASNYYZd_-x5_8ksY5xQ5fk": {
       "canonical": "11LVyDv-C2dASNYYZd_-x5_8ksY5xQ5fk",
       "category": "school",

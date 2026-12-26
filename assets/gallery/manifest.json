@@ -290,11 +290,19 @@
       "name": "VOLKSFEST .jpg",
       "sha256": "8d41ad1270b4a135aab74638301ca1231424c1879bea2afb41e9abf802a1b76c",
       "category": "certificate"
+    },
+    {
+      "name": "WhatsApp Video 2026-08-28 at 20.33.09.mp4",
+      "sha256": "da1ac7913c7049e87e433003806d800e6086aecaf0323d5bc67192a2d1105041",
+      "category": "photo"
     }
   ],
   "sources": {
     "10OgN78w76dOFJqQAahZ11UP-zN-bm6DG": [
       "IMG-20250328-WA0024.jpg"
+    ],
+    "10mYbbftxBg8phIyrIYbCKXrLgJmsyhG2": [
+      "WhatsApp Video 2026-08-28 at 20.33.09.mp4"
     ],
     "11LVyDv-C2dASNYYZd_-x5_8ksY5xQ5fk": [
       "Sanskrit_2018.jpg"
