@@ -1445,6 +1445,9 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
     .project-card-minimal{transform:none!important;will-change:auto;border-radius:18px}.project-card-minimal:hover{transform:translateY(-4px)!important}
     .project-card-heading{padding:1.1rem 1.15rem .15rem;min-height:4.7rem;display:flex;align-items:flex-start}
     .project-card-minimal .project-name{font-size:1rem;line-height:1.4;margin:0}.project-card-minimal .project-media{height:185px;flex:0 0 185px}
+    .awards-projects-grid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+    .award-project-card .project-desc{margin:0;flex-grow:1}
+    .award-project-media{cursor:zoom-in}
     .project-card-minimal .project-body{padding:.95rem 1.1rem 1.1rem;gap:.8rem}
     .project-subheading{font-size:.78rem;font-weight:700;color:var(--primary);letter-spacing:.025em;margin:0;min-height:1.2rem}
     .project-card-actions{display:flex;align-items:center;justify-content:space-between;gap:.65rem;margin-top:auto}
@@ -1970,17 +1973,74 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
   </section>
 
   <!-- Awards & Achievements -->
-  <!-- Honors & Competition Wins — compact vertical timeline -->
-  <section class="section compact-section" id="achievements">
+  <section class="section" id="achievements">
     <div class="container">
-      <div class="section-header"><span class="section-tag">Recognition</span><h2 class="section-title">Honors &amp; Competition Wins</h2></div>
-      <div class="awards-grid" aria-label="Honors and competition wins">
-        <article class="compact-timeline-item"><div class="compact-timeline-main"><div class="compact-timeline-meta"><span>2025</span><span class="compact-timeline-badge">National First Place</span></div><h3 class="compact-timeline-heading">Winner — Project Competition</h3><p class="compact-timeline-detail">Impetus 2025 · National Level Engineering Project Showcase</p></div><button class="compact-timeline-action" onclick="openImageModal('assets/awards/award-impetus2025.jpg', 'Winner – Project Competition (Impetus 2025)')">View proof ↗</button></article>
-        <article class="compact-timeline-item"><div class="compact-timeline-main"><div class="compact-timeline-meta"><span>2025</span><span class="compact-timeline-badge">Runner-Up</span></div><h3 class="compact-timeline-heading">Fusion Master — 3D CAD Modeling</h3><p class="compact-timeline-detail">Impetus 2025 · National 3D CAD Modeling Championship</p></div><button class="compact-timeline-action" onclick="openImageModal('assets/awards/award-fusion2025.jpg', 'Runner-Up – Fusion Master (Impetus 2025)')">View proof ↗</button></article>
-        <article class="compact-timeline-item"><div class="compact-timeline-main"><div class="compact-timeline-meta"><span>2025</span><span class="compact-timeline-badge">National First Place</span></div><h3 class="compact-timeline-heading">Winner — E-CAD Mania</h3><p class="compact-timeline-detail">Innovation 2025 · National Level Electrical CAD Competition</p></div><button class="compact-timeline-action" onclick="openImageModal('assets/awards/award-ecad2025.jpg', 'Winner – E-CAD Mania (Innovation 2025)')">View proof ↗</button></article>
-        <article class="compact-timeline-item"><div class="compact-timeline-main"><div class="compact-timeline-meta"><span>2025</span><span class="compact-timeline-badge">Competition Winner</span></div><h3 class="compact-timeline-heading">Winner — Deutsch Presentation</h3><p class="compact-timeline-detail">VolksFest 2025 · German Club Technical Presentation</p></div><button class="compact-timeline-action" onclick="openImageModal('assets/awards/award-deutsch2025.jpg', 'Winner – Deutsch Presentation (VolksFest 2025)')">View proof ↗</button></article>
-        <article class="compact-timeline-item"><div class="compact-timeline-main"><div class="compact-timeline-meta"><span>2023</span><span class="compact-timeline-badge">Runner-Up</span></div><h3 class="compact-timeline-heading">Robo Soccer</h3><p class="compact-timeline-detail">Impetus 2023 · National Robotics Competition</p></div><button class="compact-timeline-action" onclick="openImageModal('assets/awards/award-robosoccer.jpg', 'Runner-Up – Robo Soccer (Impetus 2023)')">View proof ↗</button></article>
-        <article class="compact-timeline-item"><div class="compact-timeline-main"><div class="compact-timeline-meta"><span>National Level</span><span class="compact-timeline-badge">2nd Runner-Up</span></div><h3 class="compact-timeline-heading">Robo Sumo</h3><p class="compact-timeline-detail">Autonomous &amp; RC Robotics Combat</p></div><button class="compact-timeline-action" onclick="openImageModal('assets/awards/award-robosumo.jpg', '2nd Runner-Up – Robo Sumo')">View proof ↗</button></article>
+      <div class="section-header">
+        <span class="section-tag">Recognition</span>
+        <h2 class="section-title">Honors &amp; Competition Wins</h2>
+        <p class="section-desc">National-level engineering competitions and German Club recognition.</p>
+      </div>
+      <div class="projects-grid awards-projects-grid">
+        <article class="project-card project-card-minimal award-project-card">
+          <div class="project-card-heading"><h3 class="project-name">Winner — Project Competition</h3></div>
+          <div class="project-media grad-card-1 award-project-media" role="button" tabindex="0" aria-label="View proof: Winner — Project Competition" onclick="openImageModal('assets/awards/award-impetus2025.jpg', 'Winner – Project Competition (Impetus 2025)')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openImageModal('assets/awards/award-impetus2025.jpg', 'Winner – Project Competition (Impetus 2025)')}">
+            <img src="assets/awards/award-impetus2025.jpg" alt="Winner - Impetus 2025" class="project-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+            <div class="project-fallback-art" style="display:none"><div class="art-badge-icon" style="color:#d97706">🏆</div><span class="art-title">National 1st Place</span></div>
+          </div>
+          <div class="project-body"><p class="project-subheading">National First Place · Impetus 2025</p><p class="project-desc award-project-desc">National Level Engineering Project Showcase</p>
+            <div class="project-card-actions"><span class="tag tag-featured">National First Place</span><button type="button" class="project-preview-btn" onclick="openImageModal('assets/awards/award-impetus2025.jpg', 'Winner – Project Competition (Impetus 2025)')">View Proof <span aria-hidden="true">↗</span></button></div>
+          </div>
+        </article>
+        <article class="project-card project-card-minimal award-project-card">
+          <div class="project-card-heading"><h3 class="project-name">Runner-Up — Fusion Master</h3></div>
+          <div class="project-media grad-card-2 award-project-media" role="button" tabindex="0" aria-label="View proof: Runner-Up — Fusion Master" onclick="openImageModal('assets/awards/award-fusion2025.jpg', 'Runner-Up – Fusion Master (Impetus 2025)')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openImageModal('assets/awards/award-fusion2025.jpg', 'Runner-Up – Fusion Master (Impetus 2025)')}">
+            <img src="assets/awards/award-fusion2025.jpg" alt="Runner-Up - Fusion Master 2025" class="project-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+            <div class="project-fallback-art" style="display:none"><div class="art-badge-icon" style="color:#4f46e5">🥈</div><span class="art-title">CAD Excellence</span></div>
+          </div>
+          <div class="project-body"><p class="project-subheading">3D CAD Modeling · Impetus 2025</p><p class="project-desc award-project-desc">National 3D CAD Modeling Championship</p>
+            <div class="project-card-actions"><span class="tag tag-featured">Runner-Up</span><button type="button" class="project-preview-btn" onclick="openImageModal('assets/awards/award-fusion2025.jpg', 'Runner-Up – Fusion Master (Impetus 2025)')">View Proof <span aria-hidden="true">↗</span></button></div>
+          </div>
+        </article>
+        <article class="project-card project-card-minimal award-project-card">
+          <div class="project-card-heading"><h3 class="project-name">Winner — E-CAD Mania</h3></div>
+          <div class="project-media grad-card-3 award-project-media" role="button" tabindex="0" aria-label="View proof: Winner — E-CAD Mania" onclick="openImageModal('assets/awards/award-ecad2025.jpg', 'Winner – E-CAD Mania (Innovation 2025)')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openImageModal('assets/awards/award-ecad2025.jpg', 'Winner – E-CAD Mania (Innovation 2025)')}">
+            <img src="assets/awards/award-ecad2025.jpg" alt="Winner - E-CAD Mania 2025" class="project-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+            <div class="project-fallback-art" style="display:none"><div class="art-badge-icon" style="color:#ea580c">⚡</div><span class="art-title">Electrical CAD Winner</span></div>
+          </div>
+          <div class="project-body"><p class="project-subheading">National First Place · Innovation 2025</p><p class="project-desc award-project-desc">National Level Electrical CAD Competition</p>
+            <div class="project-card-actions"><span class="tag tag-featured">National First Place</span><button type="button" class="project-preview-btn" onclick="openImageModal('assets/awards/award-ecad2025.jpg', 'Winner – E-CAD Mania (Innovation 2025)')">View Proof <span aria-hidden="true">↗</span></button></div>
+          </div>
+        </article>
+        <article class="project-card project-card-minimal award-project-card">
+          <div class="project-card-heading"><h3 class="project-name">Winner — Deutsch Presentation</h3></div>
+          <div class="project-media grad-card-4 award-project-media" role="button" tabindex="0" aria-label="View proof: Winner — Deutsch Presentation" onclick="openImageModal('assets/awards/award-deutsch2025.jpg', 'Winner – Deutsch Presentation (VolksFest 2025)')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openImageModal('assets/awards/award-deutsch2025.jpg', 'Winner – Deutsch Presentation (VolksFest 2025)')}">
+            <img src="assets/awards/award-deutsch2025.jpg" alt="Winner - VolksFest Deutsch" class="project-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+            <div class="project-fallback-art" style="display:none"><div class="art-badge-icon" style="color:#9333ea">🗣️</div><span class="art-title">Deutsch Presentation</span></div>
+          </div>
+          <div class="project-body"><p class="project-subheading">VolksFest 2025 · German Club</p><p class="project-desc award-project-desc">German Club Technical Presentation</p>
+            <div class="project-card-actions"><span class="tag tag-featured">Competition Winner</span><button type="button" class="project-preview-btn" onclick="openImageModal('assets/awards/award-deutsch2025.jpg', 'Winner – Deutsch Presentation (VolksFest 2025)')">View Proof <span aria-hidden="true">↗</span></button></div>
+          </div>
+        </article>
+        <article class="project-card project-card-minimal award-project-card">
+          <div class="project-card-heading"><h3 class="project-name">Runner-Up — Robo Soccer</h3></div>
+          <div class="project-media grad-card-5 award-project-media" role="button" tabindex="0" aria-label="View proof: Runner-Up — Robo Soccer" onclick="openImageModal('assets/awards/award-robosoccer.jpg', 'Runner-Up – Robo Soccer (Impetus 2023)')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openImageModal('assets/awards/award-robosoccer.jpg', 'Runner-Up – Robo Soccer (Impetus 2023)')}">
+            <img src="assets/awards/award-robosoccer.jpg" alt="Robo Soccer 2023" class="project-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+            <div class="project-fallback-art" style="display:none"><div class="art-badge-icon" style="color:#059669">⚽</div><span class="art-title">Robo Soccer Arena</span></div>
+          </div>
+          <div class="project-body"><p class="project-subheading">Impetus 2023 · Robotics</p><p class="project-desc award-project-desc">National Robotics Competition</p>
+            <div class="project-card-actions"><span class="tag tag-featured">Runner-Up</span><button type="button" class="project-preview-btn" onclick="openImageModal('assets/awards/award-robosoccer.jpg', 'Runner-Up – Robo Soccer (Impetus 2023)')">View Proof <span aria-hidden="true">↗</span></button></div>
+          </div>
+        </article>
+        <article class="project-card project-card-minimal award-project-card">
+          <div class="project-card-heading"><h3 class="project-name">Robo Sumo</h3></div>
+          <div class="project-media grad-card-6 award-project-media" role="button" tabindex="0" aria-label="View proof: Robo Sumo" onclick="openImageModal('assets/awards/award-robosumo.jpg', 'Robo Sumo – 2nd Runner-Up')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openImageModal('assets/awards/award-robosumo.jpg', 'Robo Sumo – 2nd Runner-Up')}">
+            <img src="assets/awards/award-robosumo.jpg" alt="Robo Sumo" class="project-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+            <div class="project-fallback-art" style="display:none"><div class="art-badge-icon" style="color:#0284c7">🤖</div><span class="art-title">Combat Robotics</span></div>
+          </div>
+          <div class="project-body"><p class="project-subheading">National Level · Autonomous &amp; RC Robotics</p><p class="project-desc award-project-desc">Robotics Combat Competition</p>
+            <div class="project-card-actions"><span class="tag tag-featured">2nd Runner-Up</span><button type="button" class="project-preview-btn" onclick="openImageModal('assets/awards/award-robosumo.jpg', 'Robo Sumo – 2nd Runner-Up')">View Proof <span aria-hidden="true">↗</span></button></div>
+          </div>
+        </article>
       </div>
     </div>
   </section>
