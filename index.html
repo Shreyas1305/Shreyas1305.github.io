@@ -134,19 +134,94 @@
       z-index: 2;
     }
 
+    /* Rotation adapted from https://github.com/stevenf7/stevenf7.github.io (MIT).
+       Copyright (c) 2020-2026 Ji Yuan (Steven) Feng
+
+       Permission is hereby granted, free of charge, to any person obtaining a copy
+       of this software and associated documentation files (the "Software"), to deal
+       in the Software without restriction, including without limitation the rights
+       to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+       copies of the Software, and to permit persons to whom the Software is
+       furnished to do so, subject to the following conditions:
+
+       The above copyright notice and this permission notice shall be included in all
+       copies or substantial portions of the Software.
+
+       THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+       IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+       FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+       AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+       LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+       OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+       SOFTWARE.
+    */
     /* ==========================================================================
-       DYNAMIC CANVAS BACKGROUND & SCROLL PROGRESS TRACER
+       ROBOT WALLPAPER & SCROLL PROGRESS TRACER
        ========================================================================== */
-    #bg-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
+    #robot-wallpaper {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
       pointer-events: none;
+      user-select: none;
       z-index: 1;
-      opacity: 0.85;
     }
+
+    #robot-wallpaper img {
+      position: absolute;
+      opacity: 0.22;
+      object-fit: contain;
+      aspect-ratio: 1;
+      animation: robot-turn 60s linear infinite;
+    }
+    [data-theme="dark"] #robot-wallpaper img {
+      opacity: 0.16;
+      filter: brightness(.95) contrast(1.05);
+    }
+    @keyframes robot-turn {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #robot-wallpaper img { animation: none; }
+    }
+    @media print {
+      #robot-wallpaper { display: none; }
+    }
+
+    /* The two-pixel SVG viewport is the mounting point for the articulated links. */
+    .theme-mount { position: relative; flex: none; }
+    #theme-arm {
+      position: absolute;
+      top: calc(100% - 1px);
+      left: calc(50% - 1px);
+      overflow: visible;
+      pointer-events: none;
+      transform-origin: 50% 0;
+      filter: drop-shadow(0 2px 2px #1f245538);
+    }
+    #theme-arm .jaw { transition: transform 90ms ease-out; transform-origin: 0 0; }
+    #theme-arm .jaw { transform: rotate(-18deg); }
+    .grip-closed #theme-arm .jaw { transform: rotate(0deg); }
+    .nav-links.show + .nav-right-actions #theme-arm { visibility: hidden; }
+    @media (max-width: 1260px), (max-height: 640px) {
+      #theme-arm { transform: scale(.75); }
+    }
+    @media (max-width: 768px), (pointer: coarse) {
+      #theme-arm { transform: scale(.52); }
+    }
+    @media (any-pointer: fine) {
+      html.gripper, html.gripper *, html.gripper dialog::backdrop {
+        cursor: var(--grip-open, auto) !important;
+      }
+      html.gripper.grip-closed, html.gripper.grip-closed *, html.gripper.grip-closed dialog::backdrop {
+        cursor: var(--grip-shut, auto) !important;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #theme-arm .jaw { transition: none; }
+    }
+    @media print { #theme-arm { display: none; } }
 
     .scroll-tracer-bar {
       position: fixed;
@@ -1518,8 +1593,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
   <!-- Dynamic Scroll Reading Progress Beam -->
   <div class="scroll-tracer-bar" id="scrollTracer"></div>
 
-  <!-- Interactive Dynamic Robotics Grid Canvas (Reacts to Scroll, Mouse & Theme) -->
-  <canvas id="bg-canvas"></canvas>
+  <div id="robot-wallpaper" aria-hidden="true"></div>
 
   <!-- Ambient Light Gradients Background -->
   <div class="ambient-glow ambient-glow--1"></div>
@@ -1549,6 +1623,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
 
       <div class="nav-right-actions">
         <!-- Bright / Dark Mode Switcher -->
+        <div class="theme-mount">
         <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle Bright/Dark Mode" title="Toggle Theme">
           <!-- Moon Icon (shown in bright mode) -->
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1567,6 +1642,55 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
             <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
           </svg>
         </button>
+          <svg id="theme-arm" width="2" height="2" viewBox="-1 0 2 2" aria-hidden="true" focusable="false"
+               stroke="#182441" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" fill="#f7faff">
+            <defs>
+              <linearGradient id="arm-ceramic" x2="0" y2="1">
+                <stop stop-color="#ffffff"/><stop offset=".56" stop-color="#e9efff"/><stop offset="1" stop-color="#9aaacb"/>
+              </linearGradient>
+              <linearGradient id="arm-indigo" x2="0" y2="1">
+                <stop stop-color="#9893ff"/><stop offset="1" stop-color="#4338ca"/>
+              </linearGradient>
+              <g id="arm-hub">
+                <circle r="9.3" fill="url(#arm-ceramic)"/>
+                <circle r="6.6" fill="url(#arm-indigo)" stroke-width="1.1"/>
+                <circle r="3" fill="#a5f3fc" stroke-width="1.15"/>
+                <path d="M0 -7v2" stroke="white" stroke-width="1.4"/>
+              </g>
+            </defs>
+            <!-- Clamp fixed to the underside of the theme switch -->
+            <rect x="-6" y="-1" width="12" height="15" rx="2" fill="#435375"/>
+            <rect x="-12.5" y="4" width="25" height="6.5" rx="2.5" fill="url(#arm-ceramic)"/>
+            <path d="M-8 7h.2M8 7h.2" stroke-width="2.5"/>
+            <g transform="translate(0 18)">
+              <g id="arm-shoulder" transform="rotate(70)">
+                <path d="M1-6Q19-18 37-5" fill="none" stroke="#28365d" stroke-width="2.4"/>
+                <path d="M0-7h19l19 2v10L19 7H0Z" fill="url(#arm-ceramic)"/>
+                <path d="M10-3h12l7 3-7 3H10Z" fill="url(#arm-indigo)" stroke-width="1"/>
+                <path d="M13 0h6" stroke="#83f6ff"/>
+                <g transform="translate(38 0)">
+                  <g id="arm-elbow" transform="rotate(97)">
+                    <path d="M0-5.5h17l16 1.8v7.4L17 5.5H0Z" fill="url(#arm-ceramic)"/>
+                    <path d="M11-2.2h6l6 2.2-6 2.2h-6Z" fill="#5a50e5" stroke-width="1"/>
+                    <path d="M8 6q14 7 24-1" fill="none" stroke-width="2"/>
+                    <g transform="translate(33 0)">
+                      <g id="arm-wrist" transform="rotate(-85)">
+                        <rect x="0" y="-4" width="20" height="8" rx="2" fill="url(#arm-indigo)"/>
+                        <path d="M8-4v8m4-8v8" stroke="#c8d5ff" stroke-width="1.3"/>
+                        <g transform="translate(20 0)">
+                          <g id="arm-tool" transform="rotate(48)"></g>
+                        </g>
+                        <use href="#arm-hub" transform="scale(.74)"/>
+                      </g>
+                    </g>
+                    <use href="#arm-hub" transform="scale(.94)"/>
+                  </g>
+                </g>
+                <use href="#arm-hub"/>
+              </g>
+            </g>
+          </svg>
+        </div>
 
         <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation" aria-expanded="false">
           ☰
@@ -2320,7 +2444,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
   </div>
 
   <!-- ==========================================================================
-       DYNAMIC ENGINE: CANVAS GRID, THEME SWITCHER, 3D TILT & COUNTERS
+       DYNAMIC ENGINE: ROBOT WALLPAPER, THEME SWITCHER, 3D TILT & COUNTERS
        ========================================================================== -->
   <script>
     // --- 0. BRIGHT / DARK MODE CONTROLLER & LOCALSTORAGE PERSISTENCE ---
@@ -2347,154 +2471,236 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
       });
     }
 
-    // --- 1. DYNAMIC ROBOTICS / CAD GRID & SENSOR NODE CANVAS (THEME ADAPTIVE) ---
-    const canvas = document.getElementById('bg-canvas');
-    const ctx = canvas.getContext('2d');
-    let width, height;
-    let scrollY = window.scrollY;
-    let targetScrollY = scrollY;
-    let mouse = { x: -1000, y: -1000, active: false };
+    // The same two-jaw tool is used for the wrist and the native mouse cursor.
+    (() => {
+      const arm = document.getElementById('theme-arm');
+      const axes = ['shoulder','elbow','wrist','tool'].map(id => document.getElementById('arm-' + id));
+      const root = document.documentElement;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      const fine = matchMedia('(any-pointer: fine)');
 
-    function resizeCanvas() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = window.innerWidth;
-      height = window.innerHeight;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.scale(dpr, dpr);
-    }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
+      function tool(angle) {
+        const jaw = `<g transform="translate(4 -3.5)">
+            <g class="jaw" transform="rotate(${-angle})">
+              <path d="M0-2.5h10l8 4v3h-3l-6-3H0Z" fill="#dce7ff"/>
+              <path d="M14 2.5l3 1" stroke="#4f46e5" stroke-width="1.8"/>
+            </g></g>`;
+        return `<g stroke="#182441" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+          ${jaw}<g transform="scale(1 -1)">${jaw}</g>
+          <rect x="-6" y="-5" width="9" height="10" rx="2" fill="#6061df"/>
+          <rect x="0" y="-7.2" width="6.5" height="14.4" rx="2" fill="#929cf4"/>
+          <path d="M3.3-3.8v7.6" stroke="#a5f3fc" stroke-width="2.2"/>
+        </g>`;
+      }
+      axes[3].innerHTML = tool(18);
 
-    // Floating Sensor Network Nodes
-    const NODE_COUNT = Math.min(42, Math.floor(window.innerWidth / 30));
-    const nodes = [];
-    for (let i = 0; i < NODE_COUNT; i++) {
-      nodes.push({
-        x: Math.random() * window.innerWidth,
-        y: Math.random() * window.innerHeight,
-        vx: (Math.random() - 0.5) * 0.45,
-        vy: (Math.random() - 0.5) * 0.45,
-        radius: Math.random() * 2 + 1.5,
-        depth: Math.random() * 0.6 + 0.4
-      });
-    }
+      // Native cursors retain the same hotspot across links, scrolling and modal dialogs.
+      function cursor(angle) {
+        const image = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+          <g transform="translate(22 22) rotate(-135)">
+            <path d="M-9-3h6v6h-6z" fill="#eef3ff" stroke="#15234b" stroke-width="1.4"/>
+            ${tool(angle)}
+          </g>
+          ${angle ? '<circle cx="6.5" cy="6.5" r="2" fill="#4f46e5" stroke="white" stroke-width="1"/>' : ''}
+        </svg>`;
+        return `url("data:image/svg+xml,${encodeURIComponent(image)}") 6 6, auto`;
+      }
+      root.style.setProperty('--grip-open', cursor(18));
+      root.style.setProperty('--grip-shut', cursor(0));
+      function syncPointer() { root.classList.toggle('gripper', fine.matches); }
+      syncPointer();
+      fine.addEventListener('change', syncPointer);
 
-    window.addEventListener('mousemove', (e) => {
-      mouse.x = e.clientX;
-      mouse.y = e.clientY;
-      mouse.active = true;
-    });
+      const clamp = (x, low, high) => Math.max(low, Math.min(x, high));
+      const angles = [70, 97, -85, 48].map(a => a * Math.PI / 180);
+      const idle = angles.slice();
+      let goal = idle, frame = 0, lastFrame = 0, pointer = null, dirty = false;
+      let releaseTimer, pressedAt = 0;
 
-    window.addEventListener('mouseleave', () => {
-      mouse.active = false;
-    });
+      // Resolve the 38 and 33 unit links by inverse kinematics. The third
+      // link bends the wrist and the fourth pivot aims the jaws at the mouse.
+      function solve() {
+        if (!pointer || reduce.matches) return idle;
+        const matrix = arm.getScreenCTM();
+        if (!matrix || !matrix.a || !matrix.d) return idle;
+        const dx = (pointer.x - matrix.e) / matrix.a;
+        const dy = (pointer.y - matrix.f) / matrix.d - 18;
+        const distance = Math.hypot(dx, dy);
+        const extension = 1 - Math.exp(-distance / 580);
+        const aim = Math.atan2(Math.max(0, dy) + 38, dx);
+        const bearing = clamp(aim, 1.37, 2.58);
+        const reach = 37 + 32 * extension;
+        const elbow = Math.acos((reach*reach - 38*38 - 33*33) / (2*38*33));
+        const shoulder = bearing - Math.atan2(33*Math.sin(elbow), 38 + 33*Math.cos(elbow));
+        const wristPitch = clamp(aim - .82 + .48 * extension, .83, 2.62);
+        const tipX = reach * Math.cos(bearing) + 20 * Math.cos(wristPitch);
+        const tipY = reach * Math.sin(bearing) + 20 * Math.sin(wristPitch);
+        const toolAim = distance < 100 ? aim : Math.atan2(dy - tipY, dx - tipX);
+        const toolPitch = clamp(toolAim < -Math.PI/2 ? toolAim + Math.PI*2 : toolAim, 1.16, 3.62);
+        return [shoulder, elbow, wristPitch - shoulder - elbow, toolPitch - wristPitch];
+      }
+      function move(now) {
+        if (dirty) { goal = solve(); dirty = false; }
+        const dt = clamp(now - lastFrame, 1, 36);
+        lastFrame = now;
+        let moving = false;
+        axes.forEach((axis, i) => {
+          const error = goal[i] - angles[i];
+          if (reduce.matches || Math.abs(error) < .001) angles[i] = goal[i];
+          else {
+            angles[i] += error * (1 - Math.exp(-dt / (82 - i * 10)));
+            moving = true;
+          }
+          axis.setAttribute('transform', `rotate(${angles[i] * 180 / Math.PI})`);
+        });
+        frame = moving ? requestAnimationFrame(move) : 0;
+      }
+      function track(event) {
+        pointer = event ? { x: event.clientX, y: event.clientY } : null;
+        dirty = true;
+        if (!frame) frame = requestAnimationFrame(move);
+      }
+      function release() {
+        clearTimeout(releaseTimer);
+        // Let even a quick tap visibly close the jaws.
+        releaseTimer = setTimeout(() => root.classList.remove('grip-closed'),
+                                  Math.max(0, 175 - (performance.now() - pressedAt)));
+      }
+      function rest() { release(); track(null); }
+      window.addEventListener('pointermove', event => {
+        if (event.isPrimary && event.pointerType !== 'touch' && !reduce.matches) track(event);
+      }, {passive:true});
+      window.addEventListener('pointerdown', event => {
+        if (!event.isPrimary || event.button !== 0) return;
+        clearTimeout(releaseTimer);
+        pressedAt = performance.now();
+        root.classList.add('grip-closed');
+        track(event);
+      }, true);
+      window.addEventListener('pointerup', event => {
+        if (!event.isPrimary || event.button !== 0) return;
+        release();
+        if (event.pointerType === 'touch') track(null);
+      }, true);
+      window.addEventListener('pointercancel', rest);
+      document.documentElement.addEventListener('pointerleave', rest);
+      window.addEventListener('blur', rest);
+      window.addEventListener('resize', rest);
+      reduce.addEventListener('change', rest);
+    })();
+
+    // --- 1. Randomly scattered robot wallpaper ---
+    (() => {
+      // Icon source: https://stevenf7.github.io/ (third-party artwork).
+      // Pin the upstream revision so a change to its build filenames won't break the icons.
+      const base = 'https://raw.githubusercontent.com/stevenf7/stevenf7.github.io/acb464067d1bee8b45cc1a43007415c1a8adcf7f/src/images/backgroundIcons/';
+      const icons = [
+        'robot.svg', 'robot2.svg', 'robot3.svg', 'robot4.png', 'robot5.png',
+        'robot6.svg', 'robot-assistant.png', 'robot-alien.svg', 'pet-robot.svg',
+        'pet.svg', 'arm.svg', 'arms.svg', 'hand1.svg', 'hand2.svg', 'hand3.svg',
+        'rover1.svg', 'rover2.svg', 'aerial-imaging.svg', 'aerial.svg'
+      ];
+      const layer = document.getElementById('robot-wallpaper');
+      const seed = Math.floor(Math.random() * 4294967296);
+      const items = [];
+      let lastSize = '';
+
+      // Reuse the seed on resize. Scrolling, switching theme and opening cards
+      // must not shuffle the wallpaper or restart the rotation.
+      function arrange() {
+        const width = layer.clientWidth;
+        const height = layer.clientHeight;
+        const sizeKey = width + '/' + height;
+        if (!width || !height || lastSize === sizeKey) return;
+        lastSize = sizeKey;
+        const origin = layer.getBoundingClientRect();
+        const occupied = Array.from(document.querySelectorAll(
+          '.hero-text-col, .hero-card, .metrics-grid, .section > .container > *, .footer'
+        ), el => {
+          const r = el.getBoundingClientRect();
+          return {left: r.left - origin.left, right: r.right - origin.left,
+                  top: r.top - origin.top, bottom: r.bottom - origin.top};
+        });
+        const size = width <= 576 ? 30 : width <= 768 ? 48 : 88;
+        const spacing = width <= 768 ? 240 : 420;
+        const placed = [];
+        let state = seed;
+        function random() {
+          state = (Math.imul(1664525, state) + 1013904223) >>> 0;
+          return state / 4294967296;
+        }
+
+        // Sample points across the full document, leaving room for rotation,
+        // headings, controls and nearby illustrations. No scroll-time layout.
+        const band = width <= 768 ? 580 : 780;
+        const count = Math.ceil(width / spacing);
+        for (let start = 72; start < height; start += band) {
+          for (let n = 0; n < count; n++) {
+            for (let attempt = 0; attempt < 140; attempt++) {
+              const d = attempt < 42 ? size : Math.round(size * .76);
+              const margin = d * .6 + 4;
+              // Favor opposite sides before trying the entire width.
+              let u = random();
+              if (attempt < 100 && n < 2) {
+                u = attempt < 65 ? u / 2 : u * .06;
+                if (n === 1) u = 1 - u;
+              }
+              const x = margin + u * (width - margin * 2);
+              const y = start + margin + random() * (band - margin * 2);
+              if (y + margin > height) continue;
+              if (x + margin > width - 210 && y - margin < 210) continue;
+              if (occupied.some(r => x + margin > r.left && x - margin < r.right &&
+                                     y + margin > r.top && y - margin < r.bottom)) continue;
+              if (placed.some(p => Math.hypot(x - p.x, y - p.y) < spacing * .52)) continue;
+              placed.push({x, y, d});
+              break;
+            }
+          }
+        }
+
+        placed.forEach(({x, y, d}, i) => {
+          let img = items[i];
+          if (!img) {
+            if (i % icons.length === 0) {
+              for (let j = icons.length - 1; j > 0; --j) {
+                const k = Math.floor(Math.random() * (j + 1));
+                [icons[j], icons[k]] = [icons[k], icons[j]];
+              }
+            }
+            // Start with a robot, then mix in rovers, grippers and drones.
+            if (!i) {
+              const robot = icons.findIndex(name => name.startsWith('robot'));
+              [icons[0], icons[robot]] = [icons[robot], icons[0]];
+            }
+            img = new Image();
+            img.alt = '';
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            img.referrerPolicy = 'no-referrer';
+            img.draggable = false;
+            img.onerror = () => { img.style.display = 'none'; };
+            img.src = base + icons[i % icons.length];
+            items.push(img);
+          }
+          img.width = img.height = d;
+          img.style.left = Math.round(x - d / 2) + 'px';
+          img.style.top = Math.round(y - d / 2) + 'px';
+          if (!img.isConnected) layer.appendChild(img);
+        });
+        while (layer.childElementCount > placed.length) layer.lastChild.remove();
+      }
+
+      arrange();
+      if ('ResizeObserver' in window) new ResizeObserver(arrange).observe(layer);
+      else window.addEventListener('resize', arrange);
+    })();
 
     window.addEventListener('scroll', () => {
-      targetScrollY = window.scrollY;
-      
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       const progress = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
       const tracer = document.getElementById('scrollTracer');
       if (tracer) tracer.style.width = progress + '%';
     }, { passive: true });
-
-    function renderCanvas() {
-      scrollY += (targetScrollY - scrollY) * 0.08;
-      ctx.clearRect(0, 0, width, height);
-
-      const isDark = htmlEl.getAttribute('data-theme') === 'dark';
-
-      // --- Draw Dynamic Coordinate Grid (Adapts to Bright/Dark theme) ---
-      const gridSize = 64;
-      const offsetX = 0;
-      const offsetY = -(scrollY * 0.35) % gridSize;
-
-      ctx.beginPath();
-      ctx.lineWidth = 1;
-      // Grid line contrast calibrated per theme
-      ctx.strokeStyle = isDark ? 'rgba(99, 102, 241, 0.12)' : 'rgba(99, 102, 241, 0.055)';
-
-      for (let x = offsetX; x <= width; x += gridSize) {
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, height);
-      }
-      for (let y = offsetY; y <= height; y += gridSize) {
-        ctx.moveTo(0, y);
-        ctx.lineTo(width, y);
-      }
-      ctx.stroke();
-
-      // Crosshairs / Grid Intersection Marks
-      ctx.fillStyle = isDark ? 'rgba(129, 140, 248, 0.22)' : 'rgba(79, 70, 229, 0.12)';
-      for (let x = offsetX; x <= width; x += gridSize * 2) {
-        for (let y = offsetY; y <= height; y += gridSize * 2) {
-          ctx.beginPath();
-          ctx.arc(x, y, 1.8, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      // --- Floating Sensor Nodes & Data Connections ---
-      for (let i = 0; i < nodes.length; i++) {
-        const node = nodes[i];
-
-        node.x += node.vx;
-        node.y += node.vy;
-
-        if (node.x < 0) node.x = width;
-        if (node.x > width) node.x = 0;
-        if (node.y < 0) node.y = height;
-        if (node.y > height) node.y = 0;
-
-        const drawY = (node.y - (scrollY * node.depth * 0.15)) % height;
-        const finalY = drawY < 0 ? drawY + height : drawY;
-
-        ctx.beginPath();
-        ctx.arc(node.x, finalY, node.radius, 0, Math.PI * 2);
-        ctx.fillStyle = isDark ? 'rgba(129, 140, 248, 0.55)' : 'rgba(79, 70, 229, 0.38)';
-        ctx.fill();
-
-        for (let j = i + 1; j < nodes.length; j++) {
-          const other = nodes[j];
-          const otherY = (other.y - (scrollY * other.depth * 0.15)) % height;
-          const finalOtherY = otherY < 0 ? otherY + height : otherY;
-
-          const dx = node.x - other.x;
-          const dy = finalY - finalOtherY;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          if (dist < 130) {
-            ctx.beginPath();
-            ctx.moveTo(node.x, finalY);
-            ctx.lineTo(other.x, finalOtherY);
-            const alpha = (1 - dist / 130) * (isDark ? 0.25 : 0.14);
-            ctx.strokeStyle = `rgba(6, 182, 212, ${alpha})`;
-            ctx.lineWidth = 0.8;
-            ctx.stroke();
-          }
-        }
-
-        if (mouse.active) {
-          const mdx = node.x - mouse.x;
-          const mdy = finalY - mouse.y;
-          const mDist = Math.sqrt(mdx * mdx + mdy * mdy);
-
-          if (mDist < 160) {
-            ctx.beginPath();
-            ctx.moveTo(node.x, finalY);
-            ctx.lineTo(mouse.x, mouse.y);
-            const mAlpha = (1 - mDist / 160) * (isDark ? 0.42 : 0.28);
-            ctx.strokeStyle = `rgba(236, 72, 153, ${mAlpha})`;
-            ctx.lineWidth = 1.1;
-            ctx.stroke();
-          }
-        }
-      }
-
-      requestAnimationFrame(renderCanvas);
-    }
-    requestAnimationFrame(renderCanvas);
 
     // --- 2. INTERACTIVE 3D PERSPECTIVE TILT ON PROJECT CARDS ---
     const tiltElements = document.querySelectorAll('.data-tilt');
