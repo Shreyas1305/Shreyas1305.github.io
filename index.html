@@ -134,59 +134,18 @@
       z-index: 2;
     }
 
-    /* Rotation adapted from https://github.com/stevenf7/stevenf7.github.io (MIT).
-       Copyright (c) 2020-2026 Ji Yuan (Steven) Feng
-
-       Permission is hereby granted, free of charge, to any person obtaining a copy
-       of this software and associated documentation files (the "Software"), to deal
-       in the Software without restriction, including without limitation the rights
-       to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-       copies of the Software, and to permit persons to whom the Software is
-       furnished to do so, subject to the following conditions:
-
-       The above copyright notice and this permission notice shall be included in all
-       copies or substantial portions of the Software.
-
-       THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-       IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-       FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-       AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-       LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-       OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-       SOFTWARE.
-    */
     /* ==========================================================================
-       ROBOT WALLPAPER & SCROLL PROGRESS TRACER
+       DYNAMIC CANVAS BACKGROUND & SCROLL PROGRESS TRACER
        ========================================================================== */
-    #robot-wallpaper {
-      position: absolute;
-      inset: 0;
-      overflow: hidden;
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
       pointer-events: none;
-      user-select: none;
       z-index: 1;
-    }
-
-    #robot-wallpaper img {
-      position: absolute;
-      opacity: 0.22;
-      object-fit: contain;
-      aspect-ratio: 1;
-      animation: robot-turn 60s linear infinite;
-    }
-    [data-theme="dark"] #robot-wallpaper img {
-      opacity: 0.16;
-      filter: brightness(.95) contrast(1.05);
-    }
-    @keyframes robot-turn {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      #robot-wallpaper img { animation: none; }
-    }
-    @media print {
-      #robot-wallpaper { display: none; }
+      opacity: 0.85;
     }
 
     /* The two-pixel SVG viewport is the mounting point for the articulated links. */
@@ -1586,6 +1545,70 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
       .profile-img-container{height:320px}
     }
 
+
+    #home {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 10rem 1rem max(4vh, 1.6rem);
+      text-align: center;
+      color: white;
+      background: #101725;
+      isolation: isolate;
+      clip-path: inset(0);
+    }
+    #home .scene {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 63% 43%;
+    }
+    #home::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg,#07101e36,transparent 26%,transparent 46%,#050b1855 60%,#050a16ed 100%);
+    }
+    .photo-copy { text-shadow: 0 2px 14px #0009; }
+    .photo-copy h1 { font: 700 clamp(2rem,4.3vw,3.7rem)/1.1 var(--font-display); letter-spacing: -.04em; }
+    .photo-copy p { font-weight: 500; font-size: clamp(.98rem,1.6vw,1.26rem); margin: .65rem 0 1.3rem; text-wrap: balance; }
+    .photo-copy div { display:flex; flex-wrap:wrap; justify-content:center; gap: .7rem; }
+    .photo-copy a { color: white; background: #0f172acc; border: 1px solid #ffffff66; border-radius: 12px; padding: .72rem 1.25rem; font-weight: 700; font-size: .91rem; backdrop-filter: blur(12px); transition: transform .2s, background .2s; }
+    .photo-copy a:hover { transform: translateY(-3px); background: #0f172a; }
+    .photo-copy > * { animation: photo-rise .7s ease-out backwards; }
+    .photo-copy p { animation-delay: .12s; }
+    .photo-copy div { animation-delay: .24s; }
+    @keyframes photo-rise { from { opacity:0; transform:translateY(20px); } }
+    @media(max-width:640px) {
+      #home .scene { object-position: 65% 40%; }
+      .photo-copy a { font-size:.8rem; padding:.7rem .92rem; }
+      .photo-copy p { max-width: 22rem; }
+    }
+    @media(max-height:500px) { #home { padding: 7rem 1rem .8rem; } .photo-copy p {margin:.25rem 0 .6rem;} }
+    @media(prefers-reduced-motion:reduce) {
+      #home .scene { position:absolute; }
+      .photo-copy > * { animation:none; }
+    }
+    #about { min-height:0; padding-top:6rem; }
+    .navbar { z-index: 999; }
+    #robot-choices {position:fixed;z-index:998;top:86px;left:50%;transform:translateX(-50%);padding:16px;width:min(94vw,690px);border-radius:21px;background:var(--bg-surface);box-shadow:0 12px 45px #0003;text-align:center}
+    #robot-choices header {display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-weight:700}
+    #robot-choices header a {color:var(--text-main);padding:0 8px;font-size:1.3rem}
+    #robot-choices .options {display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    #robot-choices button {font:600 .8rem var(--font-body);color:var(--text-main);background:var(--bg-chip);border:2px solid var(--border-color);border-radius:14px;padding:8px 2px 12px}
+    #robot-choices button[aria-pressed=true]{border-color:var(--primary);background:var(--primary-glow)}
+    #robot-choices svg {display:block;width:100%;height:114px;overflow:visible;margin-bottom:6px}
+    #robot-choices p {font-size:.8rem;margin-top:12px;color:var(--text-muted)}
+    @media(max-width:950px){ #robot-choices {top:135px;max-height:calc(100svh - 155px);overflow:auto} }
+    @media(max-width:600px){ #robot-choices .options {grid-template-columns:1fr 1fr} #robot-choices svg{height:85px} }
 </style>
 </head>
 <body>
@@ -1593,7 +1616,8 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
   <!-- Dynamic Scroll Reading Progress Beam -->
   <div class="scroll-tracer-bar" id="scrollTracer"></div>
 
-  <div id="robot-wallpaper" aria-hidden="true"></div>
+  <!-- Interactive Dynamic Robotics Grid Canvas (Reacts to Scroll, Mouse & Theme) -->
+  <canvas id="bg-canvas"></canvas>
 
   <!-- Ambient Light Gradients Background -->
   <div class="ambient-glow ambient-glow--1"></div>
@@ -1700,7 +1724,15 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
   </header>
 
   <!-- Hero Section -->
-  <section class="hero" id="home">
+  <section id="home" aria-label="Introduction">
+    <img class="scene" src="assets/campus.webp" width="810" height="452" fetchpriority="high" alt="Shreyas Patil speaking with guests at a campus event">
+    <div class="photo-copy">
+      <h1>Hi, I’m Shreyas Patil</h1>
+      <p>Robotics Engineer at Girnar Precision Technologies</p>
+      <div><a href="#about">About me ↓</a><a href="#projects">Explore projects</a></div>
+    </div>
+  </section>
+  <section class="hero" id="about">
     <div class="container">
       <div class="hero-grid">
         <div class="hero-text-col">
@@ -1709,9 +1741,9 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
             <span>Robotics Engineer at Girnar Precision Technologies Limited</span>
           </div>
           
-          <h1 class="hero-title">
+          <h2 class="hero-title">
             Engineering the Future with <span class="gradient-text">Robotics &amp; Automation</span>
-          </h1>
+          </h2>
 
           <p class="hero-subtitle">
             Hi, I’m <strong>Shreyas Patil</strong> — a <strong>Robotics Engineer</strong> and B.Tech graduate in Automation &amp; Robotics (CGPA: 8.16/10). My experience spans industrial robot simulation, electromechanical prototyping, embedded control, CNN-based machine vision, and PLC/SCADA. I am interested in reliable automation, mathematical modelling, and intelligent robotic systems.
@@ -2444,7 +2476,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
   </div>
 
   <!-- ==========================================================================
-       DYNAMIC ENGINE: ROBOT WALLPAPER, THEME SWITCHER, 3D TILT & COUNTERS
+       DYNAMIC ENGINE: CANVAS GRID, THEME SWITCHER, 3D TILT & COUNTERS
        ========================================================================== -->
   <script>
     // --- 0. BRIGHT / DARK MODE CONTROLLER & LOCALSTORAGE PERSISTENCE ---
@@ -2495,7 +2527,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
       axes[3].innerHTML = tool(18);
 
       // Native cursors retain the same hotspot across links, scrolling and modal dialogs.
-      function cursor(angle) {
+      function cursor(angle,i) {
         const image = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
           <g transform="translate(22 22) rotate(-135)">
             <path d="M-9-3h6v6h-6z" fill="#eef3ff" stroke="#15234b" stroke-width="1.4"/>
@@ -2503,7 +2535,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
           </g>
           ${angle ? '<circle cx="6.5" cy="6.5" r="2" fill="#4f46e5" stroke="white" stroke-width="1"/>' : ''}
         </svg>`;
-        return `url("data:image/svg+xml,${encodeURIComponent(image)}") 6 6, auto`;
+        return `url("data:image/svg+xml,${encodeURIComponent(i == null ? image : paint(image,i))}") 6 6, auto`;
       }
       root.style.setProperty('--grip-open', cursor(18));
       root.style.setProperty('--grip-shut', cursor(0));
@@ -2587,120 +2619,209 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
       window.addEventListener('blur', rest);
       window.addEventListener('resize', rest);
       reduce.addEventListener('change', rest);
-    })();
 
-    // --- 1. Randomly scattered robot wallpaper ---
-    (() => {
-      // Icon source: https://stevenf7.github.io/ (third-party artwork).
-      // Pin the upstream revision so a change to its build filenames won't break the icons.
-      const base = 'https://raw.githubusercontent.com/stevenf7/stevenf7.github.io/acb464067d1bee8b45cc1a43007415c1a8adcf7f/src/images/backgroundIcons/';
-      const icons = [
-        'robot.svg', 'robot2.svg', 'robot3.svg', 'robot4.png', 'robot5.png',
-        'robot6.svg', 'robot-assistant.png', 'robot-alien.svg', 'pet-robot.svg',
-        'pet.svg', 'arm.svg', 'arms.svg', 'hand1.svg', 'hand2.svg', 'hand3.svg',
-        'rover1.svg', 'rover2.svg', 'aerial-imaging.svg', 'aerial.svg'
+      const themes = [
+        ['A · Factory', '#ffc348','#ff7400','#323845','#1b2437','#fff4a8','#101925'],
+        ['B · Cyber', '#475569','#111827','#55ffe7','#00a8b8','#b8ffff','#071832'],
+        ['C · Orbit', '#ffffff','#c5dafa','#498df5','#2753a3','#e1ffff','#243653'],
+        ['D · Brass', '#ffd68c','#b7672a','#526155','#214040','#fff2b3','#3f2418']
       ];
-      const layer = document.getElementById('robot-wallpaper');
-      const seed = Math.floor(Math.random() * 4294967296);
-      const items = [];
-      let lastSize = '';
-
-      // Reuse the seed on resize. Scrolling, switching theme and opening cards
-      // must not shuffle the wallpaper or restart the rotation.
-      function arrange() {
-        const width = layer.clientWidth;
-        const height = layer.clientHeight;
-        const sizeKey = width + '/' + height;
-        if (!width || !height || lastSize === sizeKey) return;
-        lastSize = sizeKey;
-        const origin = layer.getBoundingClientRect();
-        const occupied = Array.from(document.querySelectorAll(
-          '.hero-text-col, .hero-card, .metrics-grid, .section > .container > *, .footer'
-        ), el => {
-          const r = el.getBoundingClientRect();
-          return {left: r.left - origin.left, right: r.right - origin.left,
-                  top: r.top - origin.top, bottom: r.bottom - origin.top};
-        });
-        const size = width <= 576 ? 30 : width <= 768 ? 48 : 88;
-        const spacing = width <= 768 ? 240 : 420;
-        const placed = [];
-        let state = seed;
-        function random() {
-          state = (Math.imul(1664525, state) + 1013904223) >>> 0;
-          return state / 4294967296;
-        }
-
-        // Sample points across the full document, leaving room for rotation,
-        // headings, controls and nearby illustrations. No scroll-time layout.
-        const band = width <= 768 ? 580 : 780;
-        const count = Math.ceil(width / spacing);
-        for (let start = 72; start < height; start += band) {
-          for (let n = 0; n < count; n++) {
-            for (let attempt = 0; attempt < 140; attempt++) {
-              const d = attempt < 42 ? size : Math.round(size * .76);
-              const margin = d * .6 + 4;
-              // Favor opposite sides before trying the entire width.
-              let u = random();
-              if (attempt < 100 && n < 2) {
-                u = attempt < 65 ? u / 2 : u * .06;
-                if (n === 1) u = 1 - u;
-              }
-              const x = margin + u * (width - margin * 2);
-              const y = start + margin + random() * (band - margin * 2);
-              if (y + margin > height) continue;
-              if (x + margin > width - 210 && y - margin < 210) continue;
-              if (occupied.some(r => x + margin > r.left && x - margin < r.right &&
-                                     y + margin > r.top && y - margin < r.bottom)) continue;
-              if (placed.some(p => Math.hypot(x - p.x, y - p.y) < spacing * .52)) continue;
-              placed.push({x, y, d});
-              break;
-            }
+      function paint(markup,i) {
+        const [,light,deep,accent,shade,led,ink]=themes[i];
+        let art=markup;
+        for(const [key,value] of Object.entries({'#182441':ink,'#15234b':ink,'#ffffff':light,'#e9efff':light,'#9aaacb':deep,'#9893ff':accent,'#4338ca':shade,'#6061df':shade,'#929cf4':accent,'#a5f3fc':led,'#83f6ff':led,'#5a50e5':accent,'#4f46e5':shade,'#dce7ff':light}))art=art.replaceAll(key,value);
+        return art;
+      }
+      const template=arm.innerHTML;
+      function design(i) {
+        let drawing=template;
+        const shells=[
+          '<path d="M6-8h21l5 4v8l-5 4H6Z" fill="#9aaacb"/><path d="M13 4l4-8m2 8 4-8m2 8 4-8" stroke-width="3"/>',
+          '<path d="M6-8h18l8 6v6l-8 4H6z" fill="#16243b"/><path d="M10 3h11l6-6H15z" fill="#9893ff" stroke="none"/>',
+          '<rect x="4" y="-10" width="32" height="20" rx="10" fill="#ffffff"/><rect x="11" y="-5" width="17" height="10" rx="5" fill="#243653"/><path d="M16-1v2m7-2v2" stroke="#83f6ff" stroke-width="2.6"/>',
+          '<rect x="5" y="-9" width="28" height="18" rx="3" fill="#4338ca"/><path d="M12-6v12m5-12v12m5-12v12m5-12v12" stroke="#ffffff" stroke-width="2.5"/>'
+        ];
+        drawing=drawing.replace('<g transform="translate(38 0)">',shells[i]+'<g transform="translate(38 0)">');
+        if(i===2)drawing=drawing.replace('M0-5.5h17l16 1.8v7.4L17 5.5H0Z','M0-7H28Q37 0 28 7H0Z');
+        if(i===3)drawing=drawing.replace('<circle r="9.3"', '<path d="M-11-4L-4-11H4L11-4V4L4 11H-4L-11 4Z" fill="#9aaacb"/><circle r="9.3"');
+        if(i===1)drawing=drawing.replaceAll('#435375','#55ffe7').replace('M8 6q14 7 24-1','M8 7h14l9-4').replace('stroke-width="2"/>','stroke-width="2"/>');
+        return paint(drawing,i)
+      }
+      function choose(i){
+        arm.innerHTML=design(i);
+        axes.splice(0,4,...['shoulder','elbow','wrist','tool'].map(id=>arm.querySelector('#arm-'+id)));
+        root.style.setProperty('--grip-open',cursor(18,i));
+        root.style.setProperty('--grip-shut',cursor(0,i));
+        track(null);
+      }
+      if(new URLSearchParams(location.search).get('robot')==='choose'){
+        const box=document.createElement('aside');
+        box.id='robot-choices';
+        box.innerHTML='<header>Try a robot arm <a href="/" aria-label="Close">×</a></header><div class="options"></div><p>Pick a design, move your mouse and click to close the gripper. Changes last until you reload.</p>';
+        document.body.appendChild(box);
+        themes.forEach(([label],i)=>{
+          const btn=document.createElement('button');
+          const drawing=design(i).replaceAll('arm-',`sample${i}-`);
+          btn.innerHTML=`<svg viewBox="-73 -6 110 129" aria-hidden="true" stroke="${themes[i][6]}" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="#fff">${drawing}</svg>${label}`;
+          btn.onclick=()=>{
+            choose(i);
+            box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
           }
-        }
-
-        placed.forEach(({x, y, d}, i) => {
-          let img = items[i];
-          if (!img) {
-            if (i % icons.length === 0) {
-              for (let j = icons.length - 1; j > 0; --j) {
-                const k = Math.floor(Math.random() * (j + 1));
-                [icons[j], icons[k]] = [icons[k], icons[j]];
-              }
-            }
-            // Start with a robot, then mix in rovers, grippers and drones.
-            if (!i) {
-              const robot = icons.findIndex(name => name.startsWith('robot'));
-              [icons[0], icons[robot]] = [icons[robot], icons[0]];
-            }
-            img = new Image();
-            img.alt = '';
-            img.loading = 'lazy';
-            img.decoding = 'async';
-            img.referrerPolicy = 'no-referrer';
-            img.draggable = false;
-            img.onerror = () => { img.style.display = 'none'; };
-            img.src = base + icons[i % icons.length];
-            items.push(img);
-          }
-          img.width = img.height = d;
-          img.style.left = Math.round(x - d / 2) + 'px';
-          img.style.top = Math.round(y - d / 2) + 'px';
-          if (!img.isConnected) layer.appendChild(img);
+          box.querySelector('.options').appendChild(btn)
         });
-        while (layer.childElementCount > placed.length) layer.lastChild.remove();
       }
 
-      arrange();
-      if ('ResizeObserver' in window) new ResizeObserver(arrange).observe(layer);
-      else window.addEventListener('resize', arrange);
     })();
 
+
+    // --- 1. DYNAMIC ROBOTICS / CAD GRID & SENSOR NODE CANVAS (THEME ADAPTIVE) ---
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let scrollY = window.scrollY;
+    let targetScrollY = scrollY;
+    let mouse = { x: -1000, y: -1000, active: false };
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.scale(dpr, dpr);
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    // Floating Sensor Network Nodes
+    const NODE_COUNT = Math.min(42, Math.floor(window.innerWidth / 30));
+    const nodes = [];
+    for (let i = 0; i < NODE_COUNT; i++) {
+      nodes.push({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        radius: Math.random() * 2 + 1.5,
+        depth: Math.random() * 0.6 + 0.4
+      });
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      mouse.active = true;
+    });
+
+    window.addEventListener('mouseleave', () => {
+      mouse.active = false;
+    });
+
     window.addEventListener('scroll', () => {
+      targetScrollY = window.scrollY;
+      
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       const progress = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
       const tracer = document.getElementById('scrollTracer');
       if (tracer) tracer.style.width = progress + '%';
     }, { passive: true });
+
+    function renderCanvas() {
+      scrollY += (targetScrollY - scrollY) * 0.08;
+      ctx.clearRect(0, 0, width, height);
+
+      const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+
+      // --- Draw Dynamic Coordinate Grid (Adapts to Bright/Dark theme) ---
+      const gridSize = 64;
+      const offsetX = 0;
+      const offsetY = -(scrollY * 0.35) % gridSize;
+
+      ctx.beginPath();
+      ctx.lineWidth = 1;
+      // Grid line contrast calibrated per theme
+      ctx.strokeStyle = isDark ? 'rgba(99, 102, 241, 0.12)' : 'rgba(99, 102, 241, 0.055)';
+
+      for (let x = offsetX; x <= width; x += gridSize) {
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+      }
+      for (let y = offsetY; y <= height; y += gridSize) {
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+      }
+      ctx.stroke();
+
+      // Crosshairs / Grid Intersection Marks
+      ctx.fillStyle = isDark ? 'rgba(129, 140, 248, 0.22)' : 'rgba(79, 70, 229, 0.12)';
+      for (let x = offsetX; x <= width; x += gridSize * 2) {
+        for (let y = offsetY; y <= height; y += gridSize * 2) {
+          ctx.beginPath();
+          ctx.arc(x, y, 1.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // --- Floating Sensor Nodes & Data Connections ---
+      for (let i = 0; i < nodes.length; i++) {
+        const node = nodes[i];
+
+        node.x += node.vx;
+        node.y += node.vy;
+
+        if (node.x < 0) node.x = width;
+        if (node.x > width) node.x = 0;
+        if (node.y < 0) node.y = height;
+        if (node.y > height) node.y = 0;
+
+        const drawY = (node.y - (scrollY * node.depth * 0.15)) % height;
+        const finalY = drawY < 0 ? drawY + height : drawY;
+
+        ctx.beginPath();
+        ctx.arc(node.x, finalY, node.radius, 0, Math.PI * 2);
+        ctx.fillStyle = isDark ? 'rgba(129, 140, 248, 0.55)' : 'rgba(79, 70, 229, 0.38)';
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const other = nodes[j];
+          const otherY = (other.y - (scrollY * other.depth * 0.15)) % height;
+          const finalOtherY = otherY < 0 ? otherY + height : otherY;
+
+          const dx = node.x - other.x;
+          const dy = finalY - finalOtherY;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(node.x, finalY);
+            ctx.lineTo(other.x, finalOtherY);
+            const alpha = (1 - dist / 130) * (isDark ? 0.25 : 0.14);
+            ctx.strokeStyle = `rgba(6, 182, 212, ${alpha})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+
+        if (mouse.active) {
+          const mdx = node.x - mouse.x;
+          const mdy = finalY - mouse.y;
+          const mDist = Math.sqrt(mdx * mdx + mdy * mdy);
+
+          if (mDist < 160) {
+            ctx.beginPath();
+            ctx.moveTo(node.x, finalY);
+            ctx.lineTo(mouse.x, mouse.y);
+            const mAlpha = (1 - mDist / 160) * (isDark ? 0.42 : 0.28);
+            ctx.strokeStyle = `rgba(236, 72, 153, ${mAlpha})`;
+            ctx.lineWidth = 1.1;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(renderCanvas);
+    }
+    requestAnimationFrame(renderCanvas);
 
     // --- 2. INTERACTIVE 3D PERSPECTIVE TILT ON PROJECT CARDS ---
     const tiltElements = document.querySelectorAll('.data-tilt');
@@ -3025,7 +3146,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
     })();
     function syncActiveSection() {
       const scrollPos = window.scrollY + 190;
-      const sections = [...document.querySelectorAll('section[id]')];
+      const sections = [...document.querySelectorAll('section[id]:not(#about)')];
       let current = sections[0];
       for (const section of sections) { if (section.offsetTop <= scrollPos) current = section; else break; }
       if (current) {
