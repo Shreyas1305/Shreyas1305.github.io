@@ -1580,7 +1580,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
     .photo-copy { text-shadow: 0 2px 14px #0009; }
     .photo-copy h1 { font: 700 clamp(2rem,4.3vw,3.7rem)/1.1 var(--font-display); letter-spacing: -.04em; }
     .photo-copy p { font-weight: 500; font-size: clamp(.98rem,1.6vw,1.26rem); margin: .65rem 0 1.3rem; text-wrap: balance; }
-    .photo-copy div { display:flex; flex-wrap:wrap; justify-content:center; gap: .7rem; }
+    .photo-copy div { margin-top:1.3rem; display:flex; flex-wrap:wrap; justify-content:center; gap: .7rem; }
     .photo-copy a { color: white; background: #0f172acc; border: 1px solid #ffffff66; border-radius: 12px; padding: .72rem 1.25rem; font-weight: 700; font-size: .91rem; backdrop-filter: blur(12px); transition: transform .2s, background .2s; }
     .photo-copy a:hover { transform: translateY(-3px); background: #0f172a; }
     .photo-copy > * { animation: photo-rise .7s ease-out backwards; }
@@ -1702,7 +1702,14 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
                         <rect x="0" y="-4" width="20" height="8" rx="2" fill="url(#arm-indigo)"/>
                         <path d="M8-4v8m4-8v8" stroke="#c8d5ff" stroke-width="1.3"/>
                         <g transform="translate(20 0)">
-                          <g id="arm-tool" transform="rotate(48)"><g id="arm-roll"></g><rect x="-5" y="-6" width="4.5" height="12" rx="1.7" fill="#435375"/><circle id="arm-pin" cx="-2.7" cy="0" r="1.4" fill="#83f6ff" stroke="none"/></g>
+                          <g id="arm-tool" transform="rotate(48)">
+                            <g id="arm-extension">
+                              <path d="M0-4H12L19-3V3L12 4H0Z" fill="url(#arm-ceramic)"/>
+                              <path d="M6 0h7" stroke="#83f6ff" stroke-width="2"/>
+                              <use href="#arm-hub" transform="scale(.56)"/>
+                            </g>
+                            <g transform="translate(22 0)"><g id="arm-roll"></g><rect x="-5" y="-6" width="4.5" height="12" rx="1.7" fill="#435375"/><circle id="arm-pin" cx="-2.7" cy="0" r="1.4" fill="#83f6ff" stroke="none"/></g>
+                          </g>
                         </g>
                         <use href="#arm-hub" transform="scale(.74)"/>
                       </g>
@@ -1728,7 +1735,6 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
     <img class="scene" src="assets/campus.webp" width="810" height="452" fetchpriority="high" alt="Shreyas Patil speaking with guests at a campus event">
     <div class="photo-copy">
       <h1>Hi, I’m Shreyas Patil</h1>
-      <p>Robotics Engineer at Girnar Precision Technologies</p>
       <div><a href="#about">About me ↓</a><a href="#projects">Explore projects</a></div>
     </div>
   </section>
@@ -1736,11 +1742,6 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
     <div class="container">
       <div class="hero-grid">
         <div class="hero-text-col">
-          <div class="status-pill">
-            <span class="status-dot"></span>
-            <span>Robotics Engineer at Girnar Precision Technologies Limited</span>
-          </div>
-          
           <h2 class="hero-title">
             Engineering the Future with <span class="gradient-text">Robotics &amp; Automation</span>
           </h2>
@@ -2671,7 +2672,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
         root.style.setProperty('--grip-shut',cursor(0,i));
         track(null);
       }
-      choose(0); // Factory
+      choose(1); // Cyber
       if(new URLSearchParams(location.search).get('robot')==='choose'){
         const box=document.createElement('aside');
         box.id='robot-choices';
@@ -2680,8 +2681,8 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
         themes.forEach(([label],i)=>{
           const btn=document.createElement('button');
           const drawing=design(i).replaceAll('arm-',`sample${i}-`);
-          btn.innerHTML=`<svg viewBox="-73 -6 110 129" aria-hidden="true" stroke="${themes[i][6]}" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="#fff">${drawing}</svg>${label}`;
-          btn.setAttribute('aria-pressed',String(i===0));
+          btn.innerHTML=`<svg viewBox="-84 -6 121 151" aria-hidden="true" stroke="${themes[i][6]}" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="#fff">${drawing}</svg>${label}`;
+          btn.setAttribute('aria-pressed',String(i===1));
           btn.onclick=()=>{
             choose(i);
             box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
