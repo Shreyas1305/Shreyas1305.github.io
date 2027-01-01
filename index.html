@@ -2671,6 +2671,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
         root.style.setProperty('--grip-shut',cursor(0,i));
         track(null);
       }
+      choose(0); // Factory
       if(new URLSearchParams(location.search).get('robot')==='choose'){
         const box=document.createElement('aside');
         box.id='robot-choices';
@@ -2680,6 +2681,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
           const btn=document.createElement('button');
           const drawing=design(i).replaceAll('arm-',`sample${i}-`);
           btn.innerHTML=`<svg viewBox="-73 -6 110 129" aria-hidden="true" stroke="${themes[i][6]}" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" fill="#fff">${drawing}</svg>${label}`;
+          btn.setAttribute('aria-pressed',String(i===0));
           btn.onclick=()=>{
             choose(i);
             box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
