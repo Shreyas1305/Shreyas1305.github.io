@@ -2,206 +2,175 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shreyas Patil | Robotics Engineer</title>
     <meta
       name="description"
-      content="Shreyas Patil, robotics and automation engineer in Belagavi, India. Explore industrial robot simulation, computer vision and embedded systems projects."
+      content="Shreyas Patil, robotics engineer in Belagavi. Explore my industrial robot simulations, embedded systems, machine vision projects and engineering experience."
     />
-    <meta name="robots" content="noindex,nofollow" />
-    <meta name="theme-color" content="#000000" />
-    <title>Shreyas Patil | Robotics &amp; Automation Engineer</title>
-    <link rel="icon" href="mac/icon.svg" type="image/svg+xml" />
-    <link rel="preload" href="mac/font.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="mac/desktop.css" />
-    <script defer src="mac/portfolio.js"></script>
-    <script defer src="mac/desktop.js"></script>
+    <meta name="robots" content="noindex" />
+    <link rel="preload" href="../profile.jpg" as="image" fetchpriority="high" />
+    <link rel="preload" href="montserrat.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="robot.svg" type="image/svg+xml" />
+    <link rel="license" href="credits.txt" />
+    <script>
+      try {
+        if (localStorage.getItem('sp-preview-theme') === 'dark')
+          document.documentElement.dataset.theme = 'dark';
+        if (localStorage.getItem('sp-preview-lang') === 'de') document.documentElement.lang = 'de';
+      } catch {}
+    </script>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="data.js"></script>
+    <script defer src="app.js"></script>
   </head>
   <body>
-    <a class="skip" href="#content">Skip to content</a>
-    <header class="menu">
-      <a class="logo" href="#home" aria-label="Shreyas Patil home"
-        ><img src="mac/icon.svg" width="44" height="44" alt=""
-      /></a>
-      <button
-        type="button"
-        class="menu-button"
-        aria-label="Open menu"
-        aria-controls="nav"
-        aria-expanded="false"
-      >
+    <a href="#experience" class="skip" data-de="Zum Inhalt">Skip to content</a>
+    <nav aria-label="Portfolio">
+      <button class="solid" data-open="resume" data-de="Lebenslauf">Resume</button>
+      <div class="links" id="links">
+        <a href="#home" data-de="Start">Home</a>
+        <a href="#experience" data-de="Erfahrung">Experience</a>
+        <a href="#education" data-de="Ausbildung">Education</a>
+        <a href="#awards" data-de="Preise">Awards</a>
+        <a href="#projects" data-de="Projekte">Projects</a>
+        <a href="#contact" data-de="Kontakt">Contact</a>
+      </div>
+      <button class="pill" id="lang" lang="de" aria-label="Deutsch">DE</button>
+      <button class="pill" id="theme" aria-label="Dark mode">🌙</button>
+      <button class="pill" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links">
         <span></span>
       </button>
-      <nav id="nav" aria-label="Portfolio">
-        <a href="#projects">Projects</a>
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#gallery">Gallery</a>
-        <div class="dropdown">
-          <button id="find" aria-expanded="false" aria-controls="social">Find me</button>
-          <div id="social" hidden>
-            <a href="#contact">Contact me</a>
-            <a href="https://github.com/Shreyas1305" target="_blank" rel="noopener noreferrer"
-              >On GitHub</a
-            >
-            <a
-              href="https://www.linkedin.com/in/shreyaspatil13/"
-              target="_blank"
-              rel="noopener noreferrer"
-              >On LinkedIn</a
-            >
-            <a href="https://in.pinterest.com/shreyas_le/" target="_blank" rel="noopener noreferrer"
-              >On Pinterest</a
-            >
-            <a href="mailto:pshreyas016@gmail.com">By email</a>
-          </div>
+    </nav>
+    <header id="home">
+      <div class="portrait" aria-hidden="true">
+        <div class="scene">
+          <img fetchpriority="high" alt="" width="1075" height="1344" src="../profile.jpg" />
         </div>
-      </nav>
-    </header>
-    <div class="desk" tabindex="-1">
-      <main id="content" tabindex="-1">
-        <section class="intro">
-          <div class="wrap">
-            <div class="hero">
-              <div class="greeting">
-                <h1>Hello.<br /><span>I'm Shreyas.</span></h1>
-                <p class="lead">
-                  I'm a <a href="#about">robotics &amp; automation engineer</a> based in Belagavi, India.
-                </p>
-                <a class="button" href="#featured">Explore my projects</a>
-              </div>
-              <svg
-                class="mascot"
-                viewBox="0 0 480 380"
-                role="img"
-                aria-label="A smiling, one-eyed desktop robot holding a wrench"
-              >
-                <g
-                  stroke="#000"
-                  stroke-width="4.6"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  fill="white"
-                >
-                  <!-- Tool, arm and articulated fingers -->
-                  <path d="M151 286 116 324 75 283 64 320 108 365 198 312Z" fill="#000" />
-                  <g fill="#c4c4c4">
-                    <circle cx="34" cy="10" r="8" />
-                    <circle cx="81" cy="27" r="6.8" />
-                    <circle cx="7" cy="61" r="5.7" />
-                    <circle cx="117" cy="53" r="5.7" />
-                  </g>
-                  <path
-                    d="M42 57H55V107H78V56H90Q121 76 113 115Q110 135 90 149L82 163V353Q82 375 61 375H39L40 149Q14 131 17 99Q18 73 42 57Z"
-                    fill="#000"
-                  />
-                  <path
-                    d="M42 57V106L58 116L77 106V56C93 67 103 85 103 104Q103 134 78 150L71 162V344Q71 374 43 374Q15 374 15 347Q15 336 28 321L28 162L21 150Q0 133 8 100Q13 75 42 57Z"
-                  />
-                  <path d="M28 164H71V344Q71 373 46 373H42L28 356Z" fill="#c4c4c4" />
-                  <path d="M41 182V295M24 150H76" />
-                  <path d="M44 323H62A25 25 0 0 1 62 373H44" fill="#000" />
-                  <circle cx="40" cy="348" r="25" />
-                  <path d="m40 335 11 6v14l-11 6-11-6v-14Z" fill="#000" />
-                  <path d="M61 216Q107 195 116 230L118 275Q115 307 63 304Z" fill="#000" />
-                  <rect x="12" y="221" width="70" height="28" rx="14" />
-                  <rect x="18" y="274" width="61" height="28" rx="14" />
-                  <ellipse cx="61" cy="288" rx="8" ry="6.6" fill="#c4c4c4" />
-                  <rect x="5" y="247" width="82" height="29" rx="14.5" />
-                  <ellipse cx="70" cy="261.5" rx="8.6" ry="6.6" fill="#c4c4c4" />
-                  <path
-                    d="M99 242Q112 215 87 212Q75 210 64 218L48 229Q35 238 45 248Q51 259 66 252L81 241Q94 246 99 242Z"
-                  />
-                  <path d="M48 229Q57 226 60 237L45 248" fill="#c4c4c4" />
-                  <!-- Case, inset glass and flexible cable -->
-                  <path
-                    d="M421 194C475 210 485 299 445 322C421 336 414 304 429 304C450 304 450 351 421 341Q406 335 391 342"
-                    fill="none"
-                  />
-                  <path
-                    d="M161 83H367A39 39 0 0 1 406 122V276Q406 315 381 315V360H135L133 294Z"
-                    fill="#08070c"
-                  />
-                  <path d="M398 143Q435 146 435 187V232Q435 268 398 276Z" fill="#000" />
-                  <rect x="126" y="83" width="232" height="232" rx="38" />
-                  <rect x="147" y="104" width="190" height="190" rx="24" fill="#c4c4c4" />
-                  <rect x="167" y="104" width="170" height="190" rx="24" fill="#000" />
-                  <g stroke="none">
-                    <circle cx="251" cy="178" r="42.5" />
-                    <g id="pupil">
-                      <circle cx="251" cy="178" r="21.5" fill="#000" />
-                      <circle cx="240" cy="166" r="10.5" />
-                    </g>
-                    <path d="M202 237Q251 268 300 237" stroke="#fff" fill="none" stroke-width="36" />
-                    <path d="M202 237Q251 268 300 237" stroke="#000" fill="none" stroke-width="5" />
-                  </g>
-                  <!-- Keyboard and mouse -->
-                  <path d="M106 355 149 328H350L322 375H122Q106 375 106 362Z" fill="#000" />
-                  <path d="M108 355H291V366Q291 375 283 375H116Q108 375 108 366Z" fill="#c4c4c4" />
-                  <path d="M108 355 149 328H332L291 355Z" />
-                  <path d="M171 342H251" />
-                  <path d="M331 356 358 336H398L414 350V374H332Z" fill="#000" />
-                  <path d="M331 356H374V367Q374 375 367 375H339Q331 375 331 367Z" fill="#c4c4c4" />
-                  <path d="M331 356 358 336H398L374 356Z" />
-                  <path d="M378 336 363 348" />
-                  <path d="M13 375H468" stroke-linecap="square" />
-                </g>
-              </svg>
-            </div>
-            <div class="quick">
-              <h2>Quick links</h2>
-              <div class="links">
-                <a href="#awards">Awards</a>
-                <a href="#projects">Projects</a>
-                <a href="#about">About</a>
-                <a href="#contact">Contact</a>
-              </div>
-            </div>
-          </div>
-        </section>
-        <section class="checkers showcase" id="featured" aria-labelledby="featured-title">
-          <div class="wrap pin">
-            <div class="section-head">
-              <h2 id="featured-title">Projects</h2>
-              <a href="#projects">View all 8 projects</a>
-            </div>
-            <div class="rail"></div>
-          </div>
-        </section>
-        <section class="more wrap">
-          <h2>More about me</h2>
-          <a href="#about">View my profile</a>
-          <div class="pile"></div>
-        </section>
-      </main>
-      <footer>
-        <div class="wrap">
-          <span>© 2027 Shreyas Patil</span>
-          <div>
-            <a href="#contact">Contact</a><a href="#home">Home</a
-            ><a href="https://mac-template.webflow.io/" target="_blank" rel="noopener noreferrer"
-              >Inspired by Mackenzie Child’s Mac</a
-            >
-          </div>
-        </div>
-      </footer>
-    </div>
-    <div class="track" aria-hidden="true"><div class="thumb"></div></div>
-    <dialog id="viewer" aria-labelledby="viewname">
-      <div class="titlebar">
-        <span id="viewname"></span
-        ><button class="close" id="close" aria-label="Close preview" autofocus>×</button>
       </div>
-      <div class="stage"></div>
-      <div class="toolbar">
-        <button id="prev" type="button" aria-label="Previous item">Prev</button
-        ><span id="counter" aria-live="polite"></span
-        ><button id="next" type="button" aria-label="Next item">Next</button>
-        <div class="zoom">
-          <button id="out" aria-label="Zoom out">−</button
-          ><button id="fit" aria-label="Reset zoom">100%</button
-          ><button id="in" aria-label="Zoom in">+</button>
+      <div class="intro">
+        <h1 data-de="Hallo, ich bin Shreyas Patil">Hi, I'm Shreyas Patil</h1>
+        <p class="role">
+          <span data-de="Ich bin">I am a</span>
+          <strong id="specialty" aria-hidden="true">Robotics Engineer</strong
+          ><span class="sr" data-de="Robotikingenieur">Robotics Engineer</span>
+        </p>
+        <p
+          class="summary"
+          data-de="Bei Girnar Precision Technologies entwickle ich Positioniersysteme. In meinen Projekten verbinde ich Robotik, Bildverarbeitung und eingebettete Systeme."
+        >
+          I build precision positioning systems at Girnar Precision Technologies and design robots that can
+          see, grasp and move.
+        </p>
+        <div class="actions">
+          <a href="#experience" data-de="Meine Arbeit">Explore My Work</a>
+          <button data-open="resume" data-de="Lebenslauf">View Resume</button>
+          <a href="https://www.linkedin.com/in/shreyaspatil13/" target="_blank" rel="noopener">LinkedIn</a>
         </div>
+      </div>
+    </header>
+    <main>
+      <div class="wall" aria-hidden="true"></div>
+      <section id="experience">
+        <h2 data-de="Berufserfahrung">Robotics &amp; Automation</h2>
+        <div id="career"></div>
+      </section>
+      <section id="education">
+        <h2 data-de="Ausbildung &amp; Engagement">Education &amp; Leadership</h2>
+        <div class="grid" id="academic"></div>
+      </section>
+      <section id="awards">
+        <h2 data-de="Auszeichnungen &amp; Zertifikate">Awards &amp; Certifications</h2>
+        <div class="grid" id="prizes"></div>
+        <div class="row center">
+          <button
+            class="outline"
+            data-disclose="prizes"
+            aria-expanded="false"
+            aria-controls="prizes"
+            data-de="Alle Preise"
+          >
+            All awards
+          </button>
+          <button class="outline" data-open="certs" data-de="Kurse &amp; Zertifikate">
+            Courses &amp; certificates
+          </button>
+        </div>
+      </section>
+      <section id="projects">
+        <h2 data-de="Technische Projekte">Engineering Projects</h2>
+        <div id="featured"></div>
+        <div class="grid" id="builds"></div>
+        <div class="row center">
+          <button
+            class="outline"
+            data-disclose="builds"
+            aria-expanded="false"
+            aria-controls="builds"
+            data-de="Alle Projekte"
+          >
+            All projects
+          </button>
+        </div>
+      </section>
+      <section id="skills">
+        <h2 data-de="Technische Kenntnisse">Technical Skills</h2>
+        <div id="tools"></div>
+      </section>
+      <section id="gallery">
+        <h2 data-de="Einblicke ins Hochschulleben">Beyond the Lab</h2>
+        <p
+          class="lead"
+          data-de="Eindrücke von Projektvorführungen, Workshops und studentischen Veranstaltungen."
+        >
+          A few moments from project demos, workshops and student events.
+        </p>
+        <div id="photos" class="grid"></div>
+        <div class="row center">
+          <button class="outline" data-open="gallery" data-de="Galerie öffnen">Open gallery</button>
+        </div>
+      </section>
+      <section id="contact">
+        <h2 data-de="Kontakt">Get in Touch</h2>
+        <p
+          class="lead"
+          data-de="Arbeitest du an einem Roboter, einer Steuerung oder einer Fertigungszelle? Schreib mir gerne."
+        >
+          Working on a robot, a control system or a production cell? I’d love to hear what you’re building.
+        </p>
+        <a href="mailto:pshreyas016@gmail.com" class="mail">pshreyas016@gmail.com</a>
+        <div id="social" class="row"></div>
+        <p
+          class="location"
+          data-de="Belagavi, Indien · Englisch, Marathi, Hindi, Kannada und Grundkenntnisse in Deutsch"
+        >
+          Belagavi, India · English, Marathi, Hindi, Kannada and basic German
+        </p>
+      </section>
+    </main>
+    <footer>
+      <span>© <span id="year"></span> Shreyas Patil</span
+      ><a href="#home" data-de="Nach oben ↑">Back to top ↑</a>
+    </footer>
+    <dialog id="details" aria-labelledby="title">
+      <div class="bar">
+        <h2 id="title"></h2>
+        <button class="close" aria-label="Close">×</button>
+      </div>
+      <div id="body"></div>
+    </dialog>
+    <dialog id="viewer" aria-labelledby="caption">
+      <div class="bar"><span id="caption"></span><button class="close" aria-label="Close">×</button></div>
+      <div id="slide"></div>
+      <div class="switches">
+        <button id="prev" aria-label="Previous">‹</button><span aria-live="polite" id="counter"></span
+        ><button id="next" aria-label="Next">›</button>
       </div>
     </dialog>
+    <noscript
+      ><p>
+        Please enable JavaScript for the projects and gallery. <a href="../">Read my main portfolio.</a>
+      </p></noscript
+    >
   </body>
 </html>
