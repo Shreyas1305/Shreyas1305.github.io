@@ -1507,6 +1507,8 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
 
     /* Compact sizing pass — reduce the footprint of cards throughout the portfolio */
     .projects-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1.15rem}
+    @media(min-width:1024px){#certifications .projects-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    #certifications .project-card-actions{flex-wrap:wrap}
     .project-card-minimal{border-radius:15px}
     .project-card-heading{padding:.85rem .95rem .1rem;min-height:4rem}
     .project-card-minimal .project-name{font-size:.94rem;line-height:1.35}
@@ -2213,159 +2215,116 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
         <p class="section-desc">Industry-accredited qualifications covering robotics simulation, IIoT, CAD modeling, and industrial automation.</p>
       </div>
 
-      <div class="achieve-grid">
-        
-        <!-- Cert 1 -->
-        <article class="achieve-card data-tilt">
-          <div class="project-media achieve-media grad-card-1">
+      <div class="projects-grid awards-projects-grid">
+        <article class="project-card project-card-minimal award-project-card">
+          <div class="project-card-heading"><h3 class="project-name">Industry 4.0 &amp; Industrial IoT (IIoT)</h3></div>
+          <div class="project-media grad-card-1">
             <img src="assets/certs/cert-industry4.jpg" alt="NPTEL: Industry 4.0 & IIoT" class="project-img" onerror="this.style.display='none'" />
             <div class="project-fallback-art">
               <div class="art-badge-icon">📜</div>
               <span class="art-title">NPTEL IIoT Credential</span>
             </div>
           </div>
-          <div class="achieve-body">
-            <div class="project-tags">
-              <span class="achieve-badge" style="background: #e0e7ff; color: var(--primary);">NPTEL Certified</span>
-              <span class="tag">Industry 4.0</span>
-            </div>
-            <div class="achieve-content">
-              <h4>Industry 4.0 &amp; Industrial IoT (IIoT)</h4>
-              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.1rem; flex-grow: 1;">National Programme on Technology Enhanced Learning</p>
-              <div class="project-footer">
-                <span style="font-size: 0.82rem; font-weight: 600; color: var(--primary);">Verified Certificate</span>
-                <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openImageModal('assets/certs/cert-industry4.jpg', 'NPTEL Certified: Industry 4.0 & IIoT')">Preview</button>
-              </div>
-            </div>
+          <div class="project-body">
+            <p class="project-subheading">NPTEL Certified · Industry 4.0</p>
+            <p class="project-desc award-project-desc">National Programme on Technology Enhanced Learning</p>
+            <div class="project-card-actions"><span class="tag tag-featured">Verified Certificate</span><button type="button" class="project-preview-btn" onclick="openImageModal('assets/certs/cert-industry4.jpg', 'NPTEL Certified: Industry 4.0 & IIoT')">Preview <span aria-hidden="true">↗</span></button></div>
           </div>
         </article>
-
-        <!-- Cert 2 -->
-        <article class="achieve-card data-tilt">
-          <div class="project-media achieve-media grad-card-7">
+        <article class="project-card project-card-minimal award-project-card">
+          <div class="project-card-heading"><h3 class="project-name">CAD for Mechanical Design Associate Prep</h3></div>
+          <div class="project-media grad-card-7">
             
             <div class="project-fallback-art">
               <div class="art-badge-icon">📐</div>
               <span class="art-title">Autodesk Mechanical CAD</span>
             </div>
           </div>
-          <div class="achieve-body">
-            <div class="project-tags">
-              <span class="achieve-badge" style="background: #e0f2fe; color: #0369a1;">Autodesk Course</span>
-              <span class="tag">Associate Prep</span>
-            </div>
-            <div class="achieve-content">
-              <h4>CAD for Mechanical Design Associate Prep</h4>
-              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.1rem; flex-grow: 1;">Mechanical design associate exam preparation curriculum</p>
-              <div class="project-footer">
-                <span style="font-size: 0.82rem; font-weight: 600; color: var(--primary);">Course / preparation</span>
-                
-              </div>
-            </div>
+          <div class="project-body">
+            <p class="project-subheading">Autodesk Course · Associate Prep</p>
+            <p class="project-desc award-project-desc">Mechanical design associate exam preparation curriculum</p>
+            <div class="project-card-actions"><span class="tag tag-featured">Course / preparation</span></div>
           </div>
         </article>
-
-        <!-- Cert 3 -->
-        <article class="achieve-card data-tilt">
-          <div class="project-media achieve-media grad-card-3">
+        <article class="project-card project-card-minimal award-project-card">
+          <div class="project-card-heading"><h3 class="project-name">Fusion 360 &amp; SolidWorks Design</h3></div>
+          <div class="project-media grad-card-3">
             <img src="assets/certs/cert-sourcecad.jpg" alt="Fusion 360 & SolidWorks Certification" class="project-img" onerror="this.style.display='none'" />
             <div class="project-fallback-art">
               <div class="art-badge-icon">🛠️</div>
               <span class="art-title">Fusion 360 &amp; SolidWorks</span>
             </div>
           </div>
-          <div class="achieve-body">
-            <div class="project-tags">
-              <span class="achieve-badge" style="background: #fef3c7; color: #b45309;">SourceCAD Certified</span>
-              <span class="tag">3D CAD</span>
-            </div>
-            <div class="achieve-content">
-              <h4>Fusion 360 &amp; SolidWorks Design</h4>
-              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.1rem; flex-grow: 1;">SourceCAD Professional Certification</p>
-              <div class="project-footer">
-                <span style="font-size: 0.82rem; font-weight: 600; color: var(--primary);">Verified Certificate</span>
-                <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openImageModal('assets/certs/cert-sourcecad.jpg', 'SourceCAD Certified: Fusion 360 & SolidWorks')">Preview</button>
-              </div>
-            </div>
+          <div class="project-body">
+            <p class="project-subheading">SourceCAD Certified · 3D CAD</p>
+            <p class="project-desc award-project-desc">SourceCAD Professional Certification</p>
+            <div class="project-card-actions"><span class="tag tag-featured">Verified Certificate</span><button type="button" class="project-preview-btn" onclick="openImageModal('assets/certs/cert-sourcecad.jpg', 'SourceCAD Certified: Fusion 360 & SolidWorks')">Preview <span aria-hidden="true">↗</span></button></div>
           </div>
         </article>
-
-        <!-- Cert 4 -->
-        <article class="achieve-card data-tilt">
-          <div class="project-media achieve-media grad-card-4">
+        <article class="project-card project-card-minimal award-project-card">
+          <div class="project-card-heading"><h3 class="project-name">Siemens Tecnomatix Plant Simulation</h3></div>
+          <div class="project-media grad-card-4">
             
             <div class="project-fallback-art">
               <div class="art-badge-icon">🏭</div>
               <span class="art-title">Siemens Tecnomatix</span>
             </div>
           </div>
-          <div class="achieve-body">
-            <div class="project-tags">
-              <span class="achieve-badge" style="background: #dcfce7; color: #15803d;">VAP Certified</span>
-              <span class="tag">Digital Factory</span>
-            </div>
-            <div class="achieve-content">
-              <h4>Siemens Tecnomatix Plant Simulation</h4>
-              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.1rem; flex-grow: 1;">Grapix Technologies · August 2025</p>
-              <div class="project-footer">
-                <span style="font-size: 0.82rem; font-weight: 600; color: var(--primary);">Training certificate</span>
-                
-              </div>
-            </div>
+          <div class="project-body">
+            <p class="project-subheading">VAP Certified · Digital Factory</p>
+            <p class="project-desc award-project-desc">Grapix Technologies · August 2025</p>
+            <div class="project-card-actions"><span class="tag tag-featured">Training certificate</span></div>
           </div>
         </article>
-
-        <!-- Cert 5 -->
-        <article class="achieve-card data-tilt">
-          <div class="project-media achieve-media grad-card-5">
+        <article class="project-card project-card-minimal award-project-card">
+          <div class="project-card-heading"><h3 class="project-name">E-PLAN Professional V8 &amp; PLC SCADA</h3></div>
+          <div class="project-media grad-card-5">
             <img src="assets/certs/cert-eplan.jpg" alt="E-PLAN Professional V8" class="project-img" onerror="this.style.display='none'" />
             <div class="project-fallback-art">
               <div class="art-badge-icon">⚡</div>
               <span class="art-title">E-PLAN &amp; PLC SCADA</span>
             </div>
           </div>
-          <div class="achieve-body">
-            <div class="project-tags">
-              <span class="achieve-badge" style="background: #f3e8ff; color: #7e22ce;">Automation VAP</span>
-              <span class="tag">PLC &amp; SCADA</span>
-            </div>
-            <div class="achieve-content">
-              <h4>E-PLAN Professional V8 &amp; PLC SCADA</h4>
-              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.1rem; flex-grow: 1;">Electrical Schematics &amp; Control Engineering</p>
-              <div class="project-footer">
-                <span style="font-size: 0.82rem; font-weight: 600; color: var(--primary);">Verified Certificate</span>
-                <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openPages(['assets/certs/cert-eplan.jpg','assets/certs/cert-plc-scada.jpg'], 'E-PLAN &amp; PLC SCADA')">Preview</button>
-              </div>
-            </div>
+          <div class="project-body">
+            <p class="project-subheading">Automation VAP · PLC &amp; SCADA</p>
+            <p class="project-desc award-project-desc">Electrical Schematics &amp; Control Engineering</p>
+            <div class="project-card-actions"><span class="tag tag-featured">Verified Certificate</span><button type="button" class="project-preview-btn" onclick="openPages(['assets/certs/cert-eplan.jpg','assets/certs/cert-plc-scada.jpg'], 'E-PLAN &amp; PLC SCADA')">Preview <span aria-hidden="true">↗</span></button></div>
           </div>
         </article>
-
-        <!-- Cert 6 -->
-        <article class="achieve-card data-tilt">
-          <div class="project-media achieve-media grad-card-2">
+        <article class="project-card project-card-minimal award-project-card">
+          <div class="project-card-heading"><h3 class="project-name">Soft Skills &amp; Professional Development</h3></div>
+          <div class="project-media grad-card-2">
             <img src="assets/certs/cert-softskills.jpg" alt="NPTEL Soft Skills Development" class="project-img" onerror="this.style.display='none'" />
             <div class="project-fallback-art">
               <div class="art-badge-icon">💡</div>
               <span class="art-title">Leadership &amp; Soft Skills</span>
             </div>
           </div>
-          <div class="achieve-body">
-            <div class="project-tags">
-              <span class="achieve-badge" style="background: #ecfeff; color: #0e7490;">NPTEL Certified</span>
-              <span class="tag">Communication</span>
-            </div>
-            <div class="achieve-content">
-              <h4>Soft Skills &amp; Professional Development</h4>
-              <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.1rem; flex-grow: 1;">Leadership, Collaboration &amp; Problem Solving</p>
-              <div class="project-footer">
-                <span style="font-size: 0.82rem; font-weight: 600; color: var(--primary);">Verified Certificate</span>
-                <button class="filter-btn" style="padding: 0.3rem 0.8rem; font-size: 0.75rem;" onclick="openImageModal('assets/certs/cert-softskills.jpg', 'NPTEL Certified: Soft Skills Development')">Preview</button>
-              </div>
-            </div>
+          <div class="project-body">
+            <p class="project-subheading">NPTEL Certified · Communication</p>
+            <p class="project-desc award-project-desc">Leadership, Collaboration &amp; Problem Solving</p>
+            <div class="project-card-actions"><span class="tag tag-featured">Verified Certificate</span><button type="button" class="project-preview-btn" onclick="openImageModal('assets/certs/cert-softskills.jpg', 'NPTEL Certified: Soft Skills Development')">Preview <span aria-hidden="true">↗</span></button></div>
           </div>
         </article>
-
-      <article class="achieve-card data-tilt"><div class="project-media achieve-media grad-card-4"><img src="assets/certs/cert-machine-learning.jpg" alt="Machine Learning" class="project-img" loading="lazy" onerror="this.style.display='none'"><div class="project-fallback-art"><div class="art-badge-icon">📜</div><span class="art-title">Machine Learning</span></div></div><div class="achieve-body"><div class="project-tags"><span class="achieve-badge">Training Certificate</span><span class="tag">AI</span></div><div class="achieve-content"><h4>Machine Learning</h4><p style="font-size:.9rem;color:var(--text-muted);margin-bottom:1.1rem;flex-grow:1;">Value-added training program</p><div class="project-footer"><span style="font-size:.82rem;font-weight:600;color:var(--primary);">Certificate</span><button class="filter-btn" style="padding:.3rem .8rem;font-size:.75rem;" onclick="openImageModal('assets/certs/cert-machine-learning.jpg','Machine Learning')">Preview</button></div></div></div></article><article class="achieve-card data-tilt"><div class="project-media achieve-media grad-card-4"><img src="assets/certs/cert-python-arduino.jpg" alt="Python Programming and Basic Arduino" class="project-img" loading="lazy" onerror="this.style.display='none'"><div class="project-fallback-art"><div class="art-badge-icon">📜</div><span class="art-title">Python Programming and Basic Arduino</span></div></div><div class="achieve-body"><div class="project-tags"><span class="achieve-badge">Training Certificate</span><span class="tag">Embedded</span></div><div class="achieve-content"><h4>Python Programming and Basic Arduino</h4><p style="font-size:.9rem;color:var(--text-muted);margin-bottom:1.1rem;flex-grow:1;">Hands-on training program</p><div class="project-footer"><span style="font-size:.82rem;font-weight:600;color:var(--primary);">Certificate</span><button class="filter-btn" style="padding:.3rem .8rem;font-size:.75rem;" onclick="openImageModal('assets/certs/cert-python-arduino.jpg','Python Programming and Basic Arduino')">Preview</button></div></div></div></article></div>
+        <article class="project-card project-card-minimal award-project-card">
+          <div class="project-card-heading"><h3 class="project-name">Machine Learning</h3></div>
+          <div class="project-media grad-card-4"><img src="assets/certs/cert-machine-learning.jpg" alt="Machine Learning" class="project-img" loading="lazy" onerror="this.style.display='none'"><div class="project-fallback-art"><div class="art-badge-icon">📜</div><span class="art-title">Machine Learning</span></div></div>
+          <div class="project-body">
+            <p class="project-subheading">Training Certificate · AI</p>
+            <p class="project-desc award-project-desc">Value-added training program</p>
+            <div class="project-card-actions"><span class="tag tag-featured">Certificate</span><button type="button" class="project-preview-btn" onclick="openImageModal('assets/certs/cert-machine-learning.jpg','Machine Learning')">Preview <span aria-hidden="true">↗</span></button></div>
+          </div>
+        </article>
+        <article class="project-card project-card-minimal award-project-card">
+          <div class="project-card-heading"><h3 class="project-name">Python Programming and Basic Arduino</h3></div>
+          <div class="project-media grad-card-4"><img src="assets/certs/cert-python-arduino.jpg" alt="Python Programming and Basic Arduino" class="project-img" loading="lazy" onerror="this.style.display='none'"><div class="project-fallback-art"><div class="art-badge-icon">📜</div><span class="art-title">Python Programming and Basic Arduino</span></div></div>
+          <div class="project-body">
+            <p class="project-subheading">Training Certificate · Embedded</p>
+            <p class="project-desc award-project-desc">Hands-on training program</p>
+            <div class="project-card-actions"><span class="tag tag-featured">Certificate</span><button type="button" class="project-preview-btn" onclick="openImageModal('assets/certs/cert-python-arduino.jpg','Python Programming and Basic Arduino')">Preview <span aria-hidden="true">↗</span></button></div>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -2937,7 +2896,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
     requestAnimationFrame(() => setActiveNav(document.querySelector('.nav-link.active') || document.querySelector('.nav-link[href="#home"]')));
 
     const filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
-    const projectCards = document.querySelectorAll('.project-card');
+    const projectCards = document.querySelectorAll('#projectsGrid .project-card');
 
     filterBtns.forEach(btn => {
       btn.addEventListener('click', () => {
