@@ -1686,7 +1686,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
             <rect x="-6" y="-1" width="12" height="15" rx="2" fill="#435375"/>
             <rect x="-12.5" y="4" width="25" height="6.5" rx="2.5" fill="url(#arm-ceramic)"/>
             <path d="M-8 7h.2M8 7h.2" stroke-width="2.5"/>
-            <g transform="translate(0 18)">
+            <rect x="-8" y="9" width="16" height="8" rx="3" fill="#435375"/><path id="arm-bearing" d="M0 10v5" stroke="#83f6ff" stroke-width="3"/><g id="arm-yaw" transform="translate(0 18)">
               <g id="arm-shoulder" transform="rotate(70)">
                 <path d="M1-6Q19-18 37-5" fill="none" stroke="#28365d" stroke-width="2.4"/>
                 <path d="M0-7h19l19 2v10L19 7H0Z" fill="url(#arm-ceramic)"/>
@@ -1702,7 +1702,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
                         <rect x="0" y="-4" width="20" height="8" rx="2" fill="url(#arm-indigo)"/>
                         <path d="M8-4v8m4-8v8" stroke="#c8d5ff" stroke-width="1.3"/>
                         <g transform="translate(20 0)">
-                          <g id="arm-tool" transform="rotate(48)"></g>
+                          <g id="arm-tool" transform="rotate(48)"><g id="arm-roll"></g><rect x="-5" y="-6" width="4.5" height="12" rx="1.7" fill="#435375"/><circle id="arm-pin" cx="-2.7" cy="0" r="1.4" fill="#83f6ff" stroke="none"/></g>
                         </g>
                         <use href="#arm-hub" transform="scale(.74)"/>
                       </g>
@@ -2506,7 +2506,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
     // The same two-jaw tool is used for the wrist and the native mouse cursor.
     (() => {
       const arm = document.getElementById('theme-arm');
-      const axes = ['shoulder','elbow','wrist','tool'].map(id => document.getElementById('arm-' + id));
+      const axes = ['shoulder','elbow','wrist','tool','yaw','roll'].map(id => document.getElementById('arm-' + id));
       const root = document.documentElement;
       const reduce = matchMedia('(prefers-reduced-motion: reduce)');
       const fine = matchMedia('(any-pointer: fine)');
@@ -2524,7 +2524,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
           <path d="M3.3-3.8v7.6" stroke="#a5f3fc" stroke-width="2.2"/>
         </g>`;
       }
-      axes[3].innerHTML = tool(18);
+      axes[5].innerHTML = tool(18);
 
       // Native cursors retain the same hotspot across links, scrolling and modal dialogs.
       function cursor(angle,i) {
@@ -2544,7 +2544,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
       fine.addEventListener('change', syncPointer);
 
       const clamp = (x, low, high) => Math.max(low, Math.min(x, high));
-      const angles = [70, 97, -85, 48].map(a => a * Math.PI / 180);
+      const angles = [70, 97, -85, 48, 0, 0].map(a => a * Math.PI / 180);
       const idle = angles.slice();
       let goal = idle, frame = 0, lastFrame = 0, pointer = null, dirty = false;
       let releaseTimer, pressedAt = 0;
@@ -2555,7 +2555,11 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
         if (!pointer || reduce.matches) return idle;
         const matrix = arm.getScreenCTM();
         if (!matrix || !matrix.a || !matrix.d) return idle;
-        const dx = (pointer.x - matrix.e) / matrix.a;
+        // Base yaw turns the linkage plane in depth. Unproject the mouse
+        // into that plane before solving the four flexion joints.
+        const yaw = clamp((pointer.x / innerWidth - .55) * 1.45, -.76, .65);
+        const roll = .60 * Math.sin(Math.PI * (pointer.y / innerHeight - .5));
+        const dx = (pointer.x - matrix.e) / (matrix.a * Math.cos(yaw));
         const dy = (pointer.y - matrix.f) / matrix.d - 18;
         const distance = Math.hypot(dx, dy);
         const extension = 1 - Math.exp(-distance / 580);
@@ -2569,7 +2573,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
         const tipY = reach * Math.sin(bearing) + 20 * Math.sin(wristPitch);
         const toolAim = distance < 100 ? aim : Math.atan2(dy - tipY, dx - tipX);
         const toolPitch = clamp(toolAim < -Math.PI/2 ? toolAim + Math.PI*2 : toolAim, 1.16, 3.62);
-        return [shoulder, elbow, wristPitch - shoulder - elbow, toolPitch - wristPitch];
+        return [shoulder, elbow, wristPitch - shoulder - elbow, toolPitch - wristPitch, yaw, roll];
       }
       function move(now) {
         if (dirty) { goal = solve(); dirty = false; }
@@ -2583,7 +2587,20 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
             angles[i] += error * (1 - Math.exp(-dt / (82 - i * 10)));
             moving = true;
           }
-          axis.setAttribute('transform', `rotate(${angles[i] * 180 / Math.PI})`);
+          if (i < 4) {
+            axis.setAttribute('transform', 'rotate(' + angles[i]*180/Math.PI + ')');
+          } else if (i === 4) {
+            axis.setAttribute('transform', 'translate(0 18) scale(' + Math.cos(angles[4]) + ' 1)');
+            arm.querySelector('#arm-bearing').setAttribute('transform', 'translate(' + 7*Math.sin(angles[4]) + ' 0)');
+          } else {
+            // Project the rolling gripper's lateral axis into the swivelled frame.
+            const pitch = angles[0]+angles[1]+angles[2]+angles[3];
+            const depth = Math.tan(angles[4])*Math.sin(angles[5]);
+            const c = Math.cos(pitch)*depth;
+            const d = Math.cos(angles[5])-Math.sin(pitch)*depth;
+            axis.setAttribute('transform', 'matrix(1 0 ' + c + ' ' + d + ' 0 0)');
+            arm.querySelector('#arm-pin').setAttribute('cy', 5*Math.sin(angles[5]));
+          }
         });
         frame = moving ? requestAnimationFrame(move) : 0;
       }
@@ -2649,7 +2666,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
       }
       function choose(i){
         arm.innerHTML=design(i);
-        axes.splice(0,4,...['shoulder','elbow','wrist','tool'].map(id=>arm.querySelector('#arm-'+id)));
+        axes.splice(0,6,...['shoulder','elbow','wrist','tool','yaw','roll'].map(id=>arm.querySelector('#arm-'+id)));
         root.style.setProperty('--grip-open',cursor(18,i));
         root.style.setProperty('--grip-shut',cursor(0,i));
         track(null);
@@ -2657,7 +2674,7 @@ button.role-pill-btn{cursor:pointer}button.role-pill-btn:hover{border-color:var(
       if(new URLSearchParams(location.search).get('robot')==='choose'){
         const box=document.createElement('aside');
         box.id='robot-choices';
-        box.innerHTML='<header>Try a robot arm <a href="/" aria-label="Close">×</a></header><div class="options"></div><p>Pick a design, move your mouse and click to close the gripper. Changes last until you reload.</p>';
+        box.innerHTML='<header>Try a six-axis robot arm <a href="/" aria-label="Close">×</a></header><div class="options"></div><p>Pick a design, move your mouse and click to close the gripper. Changes last until you reload.</p>';
         document.body.appendChild(box);
         themes.forEach(([label],i)=>{
           const btn=document.createElement('button');
